@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Your cat's happy home — care, play, food portions, safe-food checker and useful tools in one place. Made by Yasef.">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#0e8a7b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Coco &amp; Cats">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coco &amp; Cats">
+<meta property="og:title" content="Coco &amp; Cats 🐾">
+<meta property="og:description" content="Your cat's happy home — care, play, food portions, safe-food checker and useful tools in one place. Add it to your home screen, it opens like an app.">
+<meta property="og:image" content="assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Coco &amp; Cats 🐾">
+<meta name="twitter:description" content="Your cat's happy home — care, play, food portions and useful tools in one place.">
+<meta name="twitter:image" content="assets/icon-512.png">
+<title>Coco &amp; Cats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#173a4d;--teal:#0e8a7b;--teal2:#12b5a0;--coral:#ff7a59;--pink:#ff5d8f;--sky:#dff3fb;--mint:#dcf6ec;--sun:#fff3cf;--lav:#ece7ff;--card:#fff;--mut:#4d6b7a;--line:#cfe8f0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font-family:Rubik,system-ui,sans-serif;font-size:18px;color:var(--ink);background:linear-gradient(180deg,#e8f7fd 0,#eafaf2 55%,#fff6e8 100%);min-height:100vh;min-height:100dvh;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:620px;margin:0 auto;padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 26px max(14px,env(safe-area-inset-left,0px));text-align:center}
+button{font-family:inherit;cursor:pointer;border:0;min-height:56px}
+.langs{display:flex;gap:8px;justify-content:center;margin:2px 0 16px}
+.langs button{flex:1;min-width:0;padding:13px 2px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:16px;border:2px solid var(--line);box-shadow:0 2px 8px rgba(23,58,77,.06)}
+.langs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.hero{background:var(--card);border-radius:32px;overflow:hidden;box-shadow:0 14px 34px rgba(23,58,77,.13);border:2px solid #fff}
+.heroTop{display:flex;align-items:stretch;text-align:start}
+.hero img.main{width:44%;height:300px;object-fit:cover;object-position:center 22%;display:block;flex:none}
+.heroTxt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:14px 16px 8px;text-align:center}
+.hero h1{margin:0 4px 6px;font-size:46px;font-weight:900;letter-spacing:-.5px;line-height:1.05;overflow-wrap:anywhere}
+.hero h1 .amp{color:var(--coral)}
+.sub{margin:0 4px 8px;color:var(--mut);font-size:19px;font-weight:600;line-height:1.4}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 6px}
+.profile input{min-width:0;font-family:inherit;font-size:23px;font-weight:800;color:var(--ink);text-align:center;border:3px solid var(--line);border-radius:18px;padding:15px 10px;background:#f7fcfe;min-height:64px;width:100%}
+.photoBtn{background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;font-size:21px;font-weight:900;border-radius:18px;padding:16px 10px;min-height:64px;box-shadow:0 8px 18px rgba(255,93,143,.32)}
+.greet{font-size:22px;font-weight:900;margin:0 4px 4px;color:var(--teal)}
+.today{margin-top:18px;background:#fff;border-radius:30px;padding:22px 18px 20px;box-shadow:0 10px 26px rgba(23,58,77,.10)}
+.today h2{margin:0 0 4px;font-size:30px;font-weight:900;line-height:1.15}
+.today .hint{color:var(--mut);margin:0 0 6px;font-size:17px;font-weight:600}
+.todayHead{display:flex;align-items:center;gap:18px;text-align:start;margin-bottom:16px}
+.todayHeadTxt{flex:1;min-width:0}
+.ringRow{display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:18px}
+.ring{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal2) calc(var(--p)*1%),#e3f2f5 0);flex:none}
+.ring b{width:90px;height:90px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:25px}
+.ringTxt{text-align:start;font-size:21px;font-weight:800;line-height:1.35}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{border-radius:22px;padding:18px 6px 16px;font-size:21px;font-weight:900;color:var(--ink);background:var(--sky);border:3px solid transparent;line-height:1.25;min-height:104px}
+.chip .ic{display:block;font-size:40px;margin-bottom:5px}
+.chip.done{background:var(--mint);border-color:var(--teal2);color:#07685c}
+.chip.done .lbl::after{content:" ✓"}
+.menuHint{font-size:21px;font-weight:900;margin:26px 8px 14px}
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#menu .panel{grid-column:1/-1}
+.accBtn{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px 8px;font-size:21px;font-weight:900;color:var(--ink);border-radius:26px;margin:0;min-height:108px;box-shadow:0 8px 20px rgba(23,58,77,.11);border:2px solid #fff;line-height:1.2}
+.accBtn .ic{font-size:40px;flex:none;line-height:1.1}
+.accBtn .lbl{flex:1;min-width:0}
+.accBtn .chev{font-size:30px;flex:none;transition:transform .25s ease}
+.accBtn.on .chev{transform:rotate(180deg)}
+.accBtn.on{outline:4px solid var(--ink);outline-offset:-4px}
+.mStation{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff}
+.t1{background:#ffe3ec}.t2{background:#ffe9d6}.t3{background:var(--lav)}.t4{background:var(--mint)}.t5{background:var(--sun)}.t6{background:var(--sky)}.t7{background:#ffe9d6}
+.panel{scroll-margin-top:10px;margin:-4px 0 18px;background:#fff;border-radius:28px;padding:24px 20px;box-shadow:0 10px 26px rgba(23,58,77,.10);text-align:center;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}.dot,.accBtn .chev{transition:none!important}}
+.panel h2{margin:0 0 8px;font-size:29px;font-weight:900;line-height:1.2}
+.panel p{color:var(--mut);margin:0 0 18px;font-size:19px;font-weight:600;line-height:1.4}
+.bigBtns{display:grid;gap:14px}
+.bigBtn{border-radius:24px;padding:22px 8px;font-size:24px;font-weight:900;color:#fff;line-height:1.3;min-height:104px}
+.bigBtn .ic{display:block;font-size:44px;margin-bottom:4px}
+.bPink{background:linear-gradient(135deg,#ff7a59,#ff5d8f)}.bTeal{background:linear-gradient(135deg,#12b5a0,#0e8a7b)}.bBlue{background:linear-gradient(135deg,#3aa7e0,#2277c8)}
+.stopBtn{margin-top:16px;background:#eef6f8;color:var(--ink);font-weight:900;font-size:20px;border-radius:999px;padding:15px 34px;min-height:60px}
+.arena{position:relative;height:350px;border-radius:24px;background:radial-gradient(circle at 30% 20%,#274b63,#122c3d 75%);overflow:hidden;touch-action:manipulation}
+.dot{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#ff4d6d 42%,rgba(255,45,85,.25) 72%,transparent 75%);box-shadow:0 0 30px 12px rgba(255,45,85,.55);transition:left .45s ease,top .45s ease;padding:0;min-height:44px}
+.scoreRow{display:flex;justify-content:center;gap:30px;font-size:23px;font-weight:900;margin:16px 0;flex-wrap:wrap}
+.startBtn{background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;font-size:23px;font-weight:900;border-radius:999px;padding:18px 38px;min-height:68px;box-shadow:0 10px 22px rgba(255,93,143,.35)}
+label.f{display:block;font-weight:900;font-size:20px;margin:18px 0 8px}
+input[type=range]{width:100%;accent-color:var(--teal);height:52px}
+select,input[type=text],input[type=number],input[type=date]{font-family:inherit;font-size:20px;font-weight:700;color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:14px;background:#f7fcfe;min-height:62px}
+select{width:100%}
+.result{margin-top:20px;border-radius:22px;padding:20px;background:var(--mint);font-size:22px;font-weight:800;line-height:1.5}
+.result .huge{font-size:48px;font-weight:900;display:block;color:var(--teal);line-height:1.15}
+.result.warn{background:#fff0d6}.result.bad{background:#ffe0e0}
+.foodGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.food{border-radius:20px;background:#f2f9fb;padding:18px 6px 16px;font-size:19px;font-weight:900;color:var(--ink);line-height:1.3;border:3px solid transparent;min-height:112px}
+.food .ic{display:block;font-size:40px;margin-bottom:5px}
+.food.sel{border-color:var(--teal);background:var(--mint)}
+.row2{display:grid;gap:6px}
+.addBtn{background:var(--teal);color:#fff;font-weight:900;font-size:21px;border-radius:18px;padding:17px 22px;width:100%;min-height:64px}
+.logList{text-align:start;margin-top:14px}
+.logList div{display:flex;justify-content:space-between;padding:11px 8px;border-bottom:1px solid var(--line);font-weight:800;font-size:19px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:84px;justify-content:center;margin-top:16px}
+.bars i{display:block;width:34px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,var(--teal2),var(--teal))}
+.devices{display:grid;gap:18px}
+.device{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 26px rgba(23,58,77,.10);text-align:center;padding-bottom:10px;border:2px solid #eef6f8}
+.device img{width:100%;height:310px;object-fit:cover;object-position:center 62%;display:block}
+.device h3{margin:16px 12px 4px;font-size:27px;font-weight:900}
+.device .dsub{color:var(--mut);margin:0 16px 14px;font-size:18px;font-weight:600;line-height:1.4}
+.task{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 14px 12px;background:#f2f9fb;border-radius:20px;padding:14px;text-align:start}
+.task .tt{flex:1 1 170px;min-width:0}
+.task .tt b{display:block;font-size:20px}
+.task .tt span{font-size:16px;color:var(--mut);font-weight:700;line-height:1.4}
+.task .tt span.due{color:#c2410c;font-weight:900}
+.doneBtn{background:var(--teal);color:#fff;font-weight:900;font-size:19px;border-radius:999px;padding:14px 20px;min-height:60px;flex:1 1 100%}
+.doneBtn:active{transform:scale(.96)}
+.careRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f2f9fb;border-radius:20px;padding:14px;margin-bottom:12px;text-align:start}
+.careRow .ic{font-size:36px;flex:none}
+.careRow .tt{flex:1 1 180px;min-width:0}
+.careRow .tt b{display:block;font-size:20px}
+.careRow .tt span{font-size:16px;color:var(--mut);font-weight:700}
+.careRow input[type=text]{width:100%;margin-top:8px;font-size:17px;padding:11px;min-height:52px}
+.remForm{display:grid;gap:12px}
+.remItem{display:flex;align-items:center;gap:12px;background:var(--sun);border-radius:20px;padding:16px;margin-top:12px;text-align:start;font-weight:900;font-size:19px}
+.remItem span{flex:1;min-width:0}
+.remItem small{display:block;color:var(--mut);font-weight:800}
+.del{background:#fff;color:#c2410c;font-weight:900;border-radius:999px;width:54px;height:54px;min-height:54px;font-size:21px;flex:none}
+.weightCard{background:var(--mint);border-radius:26px;padding:22px 18px;margin-bottom:22px}
+.weightCard h3{margin:0 0 6px;font-size:28px;font-weight:900}
+.weightCard>p{margin:0 0 16px;font-size:18px}
+.weightEntry{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
+.weightEntry input{width:190px;font-size:42px;font-weight:900;text-align:center;padding:12px 8px;border-radius:20px;border:3px solid var(--teal2);background:#fff;color:var(--ink);min-height:76px}
+.weightEntry span{font-size:27px;font-weight:900}
+.wLatest{font-size:46px;font-weight:900;color:var(--teal);line-height:1.15;margin-top:16px}
+.wLatest small{font-size:20px;color:var(--mut);display:block;font-weight:800}
+.wTrend{font-size:21px;font-weight:900;margin:4px 0 12px}
+.wFood{background:#fff;border-radius:20px;padding:16px;font-size:21px;font-weight:800;line-height:1.5}
+.wFood b{color:var(--teal);font-size:26px}
+.wHistTitle{font-size:22px;font-weight:900;margin:18px 0 4px}
+.wRow{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid rgba(14,138,123,.25);font-weight:800;font-size:19px;text-align:start}
+.wRow span{flex:1}
+.wDel{background:#fff;color:#c2410c;font-weight:900;border-radius:999px;width:46px;height:46px;min-height:46px;font-size:18px;flex:none}
+.visitsBox{background:#fff;border-radius:22px;padding:18px 14px;margin-top:18px}
+.device .visitsBox{background:#f2f9fb;margin:4px 14px 14px}
+.visitsBox h4{margin:0 0 4px;font-size:24px;font-weight:900}
+.visitsBox p{margin:0 0 14px;font-size:17px;color:var(--mut);font-weight:700}
+.visitsRow{display:flex;align-items:center;justify-content:center;gap:12px}
+.visitsRow button{width:68px;height:68px;min-height:68px;flex:none;border-radius:50%;font-size:36px;font-weight:900;background:var(--teal);color:#fff;line-height:1}
+.visitsRow button.minus{background:#eef6f8;color:var(--ink)}
+.visitsRow input{width:104px;font-size:40px;font-weight:900;text-align:center;padding:10px 4px;border-radius:18px;border:3px solid var(--teal2);background:#fff;color:var(--ink);min-height:72px}
+.foodTabs{position:sticky;top:8px;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 4px;background:#fff;padding:8px 0}
+.foodTabBtn{border-radius:20px;padding:12px 4px;font-size:20px;font-weight:900;background:#eef6f8;color:var(--ink);border:3px solid var(--line);min-height:78px;line-height:1.2}
+.foodTabBtn .ic{display:block;font-size:32px;margin-bottom:2px;line-height:1.1}
+.foodTabBtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.foodPane{margin-top:14px!important}
+.foodPane[hidden]{display:none!important}
+.brandBox{margin-top:26px;background:var(--sun);border-radius:26px;padding:22px 16px}
+.brandBox h3{margin:0 0 6px;font-size:28px;font-weight:900;line-height:1.2}
+.brandBox>p{margin:0 0 16px;font-size:18px}
+.brandSearch{width:100%;margin-bottom:12px;text-align:center;font-size:22px!important;scroll-margin-top:14px}
+.brandSuggest{margin:0 0 14px;background:#fff;border-radius:20px;overflow:hidden;text-align:start;box-shadow:0 12px 28px rgba(23,58,77,.18);border:3px solid var(--teal2)}
+.brandSuggest button{display:flex;align-items:center;gap:14px;width:100%;padding:15px 18px;font-size:22px;font-weight:900;color:var(--ink);background:#fff;border-bottom:2px solid #eef6f8;min-height:64px;text-align:start}
+.brandSuggest button:last-child{border-bottom:0}
+.brandSuggest button:active{background:var(--mint)}
+.brandSuggest .ic{font-size:32px;flex:none;line-height:1}
+.brandSuggest mark{background:var(--sun);color:inherit;border-radius:6px;padding:0 2px}
+.brandSuggest .none{padding:18px;font-size:19px;font-weight:800;color:var(--mut);text-align:center;line-height:1.4}
+.brandCount{font-size:18px!important;font-weight:900;color:var(--teal)}
+.brandGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:340px;overflow-y:auto;padding:6px 2px;scrollbar-width:thin}
+.treatCat{grid-column:1/-1;font-size:22px;font-weight:900;text-align:start;margin:8px 2px 0;color:var(--teal)}
+.treatGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:340px;overflow-y:auto;padding:6px 2px;scrollbar-width:thin}
+.brandRes{position:sticky;top:8px;z-index:5;box-shadow:0 8px 20px rgba(23,58,77,.16)}
+.brandBtn{border-radius:20px;background:#fff;padding:18px 8px;font-size:20px;font-weight:900;color:var(--ink);line-height:1.25;border:3px solid transparent;min-height:96px}
+.brandBtn .ic{display:block;font-size:36px;margin-bottom:4px}
+.brandBtn.sel{border-color:var(--teal);background:var(--mint);color:#07685c}
+.brandBtn.wide{grid-column:1/-1;min-height:84px}
+.brandRes{margin:0 0 14px;background:#fff;border-radius:22px;padding:20px 16px;font-size:21px;font-weight:800;line-height:1.55}
+.brandRes .bname{font-size:26px;font-weight:900;color:var(--teal);display:block;margin-bottom:8px}
+.brandRes .amt{font-size:34px;font-weight:900;color:var(--ink)}
+#brandRes{position:static}
+.feedMeta{font-size:19px;color:var(--mut);font-weight:800;margin-bottom:6px}
+.feedIntro{font-size:19px;color:var(--ink);font-weight:800;margin-bottom:14px;line-height:1.45}
+.feedCards{display:grid;gap:12px;text-align:start}
+.feedCard{border-radius:22px;padding:18px 16px 16px;border:3px solid transparent}
+.feedCard.dry{background:var(--sun)}
+.feedCard.half{background:var(--mint);border-color:var(--teal)}
+.feedCard.wet{background:var(--sky)}
+.feedCard h4{margin:0 0 6px;font-size:25px;font-weight:900;line-height:1.25;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.feedCard .badge{background:var(--teal);color:#fff;border-radius:999px;padding:5px 14px;font-size:16px;font-weight:900}
+.feedTotal{font-size:29px;font-weight:900;line-height:1.3}
+.feedTotal small{display:block;font-size:17px;color:var(--mut);font-weight:800;margin-top:2px}
+.feedNote{font-size:16px;color:var(--mut);font-weight:700;margin-top:6px;line-height:1.4}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.split div{background:rgba(255,255,255,.8);border-radius:16px;padding:12px;font-size:21px;font-weight:900;line-height:1.35}
+.split span{display:block;font-size:16px;color:var(--mut);font-weight:800;margin-bottom:2px}
+.whyBox{margin-top:14px;background:#fff8e6;border:3px dashed #e8b64c;border-radius:22px;padding:18px 16px;text-align:start;font-size:20px;font-weight:700;line-height:1.55}
+.whyBox b{display:block;font-size:22px;font-weight:900;margin-bottom:6px}
+.whyBox p{margin:0 0 10px;color:var(--ink);font-size:20px}
+.whyBox p:last-child{margin-bottom:0}
+.warnBox{margin-top:14px;background:#fff0f0;border:3px dashed var(--coral);border-radius:22px;padding:18px 16px;text-align:start;font-size:20px;font-weight:700;line-height:1.55}
+.warnBox b{display:block;font-size:23px;font-weight:900;margin-bottom:6px;color:#c2410c}
+.warnBox p{margin:0;color:var(--ink);font-size:20px}
+.brandNote{margin:14px 4px 0!important;font-size:17px!important}
+.feederBox{margin-top:26px;background:linear-gradient(180deg,#fff8e6,var(--mint));border:3px solid var(--teal2);border-radius:22px;padding:16px 14px;text-align:center;scroll-margin-top:14px}
+.feederBox h3{margin:0 0 4px;font-size:24px;font-weight:900;line-height:1.2}
+.feederBox>p{margin:0 0 10px;font-size:16px}
+.feedSteps{display:grid;text-align:start}
+.feedSteps div{background:rgba(255,255,255,.85);border-radius:14px;padding:10px 12px;font-size:16px;font-weight:700;line-height:1.4}
+.feedSteps b{color:var(--teal)}
+.feedFields{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.feedField{min-width:0}
+.feedField:first-child{grid-column:1/-1}
+.feedField label.f{margin:12px 0 6px;font-size:17px;min-height:42px;display:flex;align-items:flex-end;justify-content:center}
+.feedField:first-child label.f{min-height:0}
+.feedInputRow{display:flex;gap:6px;align-items:stretch;justify-content:center}
+.feedInputRow input{flex:1 1 40px;min-width:0;max-width:170px;font-size:25px;font-weight:900;text-align:center;padding:8px 2px;border-radius:14px;border:3px solid var(--teal2);background:#fff;color:var(--ink);min-height:56px}
+.feedStepBtn{flex:none;width:44px;min-height:56px;border-radius:14px;background:var(--teal);color:#fff;font-size:28px;font-weight:900;line-height:1}
+.feedStepBtn.minus{background:#eef6f8;color:var(--ink)}
+.segRow{display:flex;gap:8px;justify-content:center;margin:8px auto 0;flex-wrap:wrap;max-width:430px}
+.segBtn{flex:1 1 64px;min-width:0;border-radius:999px;padding:9px 4px;background:#fff;color:var(--ink);font-size:16px;font-weight:900;border:3px solid var(--line);min-height:50px;line-height:1.25}
+.segBtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.feedRes{margin-top:12px;background:#fff;border-radius:18px;padding:14px 12px;font-size:17px;font-weight:800;line-height:1.45}
+.feedRes .one{font-size:24px;font-weight:900;color:var(--teal);display:block;line-height:1.25}
+.feedRes .tot{font-size:26px;font-weight:900;display:block;line-height:1.25;margin-top:4px}
+.feedVerdict{margin-top:10px;border-radius:14px;padding:11px 12px;font-size:18px;font-weight:900;line-height:1.4}
+.feedVerdict.good{background:var(--mint);color:#07685c}
+.feedVerdict.over{background:#ffe0e0;color:#8a1f1f}
+.feedVerdict.under{background:#fff0d6;color:#8a5a00}
+.feedNote{margin:10px 2px 0!important;font-size:15px!important}
+.feedJump{width:calc(100% - 28px);margin:0 14px 12px;background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;font-size:18px;font-weight:900;border-radius:16px;padding:13px 12px;min-height:56px;line-height:1.3;box-shadow:0 8px 18px rgba(255,93,143,.30)}
+.made{margin:28px 0 6px;font-size:21px;font-weight:900;color:var(--mut)}
+.tip{font-size:17px;color:var(--mut);font-weight:600;margin:0 12px;line-height:1.45}
+.sndNote{font-size:16px!important;background:#f2f9fb;border-radius:16px;padding:12px 14px}
+.gameGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.gameBtn{border-radius:22px;padding:16px 6px 14px;font-size:20px;font-weight:900;color:var(--ink);background:#f2f9fb;border:3px solid transparent;line-height:1.25;min-height:104px}
+.gameBtn .ic{display:block;font-size:42px;margin-bottom:4px;line-height:1.15}
+.gameBtn.on{border-color:var(--teal);background:var(--mint);color:#07685c}
+.gameBtn.wide{grid-column:1/-1;min-height:92px}
+.arena{height:380px}
+.arena.laser{background:radial-gradient(circle at 30% 20%,#274b63,#122c3d 75%)}
+.arena.mouse{background:linear-gradient(180deg,#f7e8c9 0 62%,#d9a066 62% 100%)}
+.arena.fish{background:linear-gradient(180deg,#7fd4f2,#1b7fb8 80%)}
+.arena.feather{background:linear-gradient(180deg,#bfe9ff,#eafaf2 85%)}
+.arena.bug{background:linear-gradient(180deg,#b9e8a8,#5da653 90%)}
+.target{position:absolute;width:118px;height:118px;margin:-59px;border-radius:50%;background:transparent;font-size:74px;line-height:1;display:grid;place-items:center;padding:0;min-height:118px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));will-change:left,top,transform;z-index:2}
+.target.laserDot{width:96px;height:96px;margin:-48px;min-height:96px;font-size:0;background:radial-gradient(circle,#fff 0 16%,#ff4d6d 40%,rgba(255,45,85,.28) 70%,transparent 74%);box-shadow:0 0 34px 14px rgba(255,45,85,.55)}
+.burst{position:absolute;font-size:34px;pointer-events:none;z-index:3;animation:burst .8s ease-out forwards;transform:translate(-50%,-50%)}
+@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-160%) scale(1.5)}}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.7);pointer-events:none;animation:rise 3.4s linear infinite}
+@keyframes rise{from{transform:translateY(30px)}to{transform:translateY(-380px)}}
+@media(prefers-reduced-motion:reduce){.burst,.bubble{animation:none}}
+@media(min-width:760px){
+ .gameGrid{grid-template-columns:repeat(3,1fr)}
+ .gameBtn.wide{grid-column:auto}
+ .arena{height:430px}
+ .wrap{max-width:920px}
+ #menu{grid-template-columns:repeat(4,1fr)}
+ .hero img.main{height:380px}
+ .hero h1{font-size:56px}
+ .chips{grid-template-columns:repeat(3,1fr)}
+ .devices{grid-template-columns:repeat(3,1fr)}
+ .device img{height:270px}
+ .bigBtns{grid-template-columns:repeat(3,1fr)}
+ .foodGrid{grid-template-columns:repeat(4,1fr)}
+ .row2{grid-template-columns:1fr 1fr;gap:18px}
+ .remForm{grid-template-columns:1.4fr 1fr auto}
+ .addBtn{width:auto}
+}
+
+/* ---- phone fit (iPhone + Android): whole front screen, no scrolling
+   to reach a category. Big tap targets stay big; only the empty
+   height goes away. ---- */
+@media(max-width:759px){
+ .wrap{padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:16px}
+ .langs{gap:7px;margin:0 0 9px}
+ .langs button{min-height:44px;padding:8px 2px;font-size:15px}
+ .hero{border-radius:26px}
+ .hero img.main{width:126px;height:140px}
+ .heroTxt{padding:10px 10px 6px}
+ .hero h1{font-size:33px;margin-bottom:4px}
+ .sub{font-size:15px;line-height:1.3;margin-bottom:6px}
+ .greet{font-size:18px}
+ .profile{gap:9px;padding:10px 12px 12px}
+ .profile input{font-size:19px;min-height:52px;padding:9px 6px;border-radius:15px}
+ .photoBtn{font-size:16px;min-height:52px;padding:9px 4px;border-radius:15px}
+ .today{margin-top:11px;padding:13px 12px;border-radius:26px}
+ .todayHead{gap:13px;margin-bottom:11px}
+ .today h2{font-size:24px}
+ .today .hint{font-size:15px;margin-bottom:3px}
+ .ring{width:76px;height:76px}
+ .ring b{width:59px;height:59px;font-size:19px}
+ .ringTxt{font-size:17px}
+ .chips{grid-template-columns:repeat(3,1fr);gap:8px}
+ .chip{min-height:67px;padding:9px 2px 7px;font-size:16px;border-radius:18px}
+ .chip .ic{font-size:28px;margin-bottom:2px}
+ .menuHint{font-size:18px;margin:14px 4px 9px}
+ #menu{grid-template-columns:repeat(4,1fr);gap:8px}
+ .accBtn{min-height:87px;padding:9px 3px;font-size:14.5px;border-radius:20px;gap:4px}
+ .accBtn .ic{font-size:31px}
+ .panel{padding:20px 14px;border-radius:24px}
+ .made{margin:15px 0 2px;font-size:18px}
+ .tip{font-size:14.5px;margin:0 6px}
+ .arena{height:330px}
+ .device img{height:240px}
+}
+@media(max-width:759px) and (max-height:740px){
+ .hero img.main{height:126px}
+ .hero h1{font-size:30px}
+ .sub{display:none}
+ .chip{min-height:64px}
+ .accBtn{min-height:82px}
+ .ring{width:68px;height:68px}.ring b{width:53px;height:53px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <nav class="langs" aria-label="Language">
+    <button data-lang="en" class="on">English</button>
+    <button data-lang="tr">Türkçe</button>
+    <button data-lang="he">עברית</button>
+    <button data-lang="es">Español</button>
+  </nav>
+
+  <header class="hero">
+    <div class="heroTop">
+      <img class="main" id="catPic" src="assets/coco-black.webp" alt="Coco, a happy black cat illustration">
+      <div class="heroTxt">
+        <h1>Coco <span class="amp">&amp;</span> Cats</h1>
+        <p class="sub" data-i="sub"></p>
+        <p class="greet" id="greet"></p>
+      </div>
+    </div>
+    <div class="profile">
+      <input id="catName" type="text" value="Coco" maxlength="24" aria-label="Cat name" autocomplete="off">
+      <button class="photoBtn" id="photoBtn" data-i="addPhoto"></button>
+      <input id="photoFile" type="file" accept="image/*" hidden>
+    </div>
+  </header>
+
+  <section class="today">
+    <div class="todayHead">
+      <div class="ring" id="ring" style="--p:0"><b id="ringTxt">0/6</b></div>
+      <div class="todayHeadTxt">
+        <h2 id="todayTitle"></h2>
+        <p class="hint" data-i="todayHint"></p>
+        <div class="ringTxt" id="ringMsg"></div>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <p class="menuHint" id="menuHint"></p>
+  <div id="menu"></div>
+
+  <p class="made">Made by Yasef ❤️</p>
+  <p class="tip" data-i="tip"></p>
+</div>
+
+<script>
+"use strict";
+var L={
+en:{sub:"Your cat's happy home — care, play and useful tools in one place 🐾",addPhoto:"📷 My cat photo",hello:"Hello",todayTitle:"Today with {n}",todayHint:"Tap each one when it's done",ring0:"Let's start the day together!",ringMid:"Great care — keep going!",ringAll:"Perfect day! {n} is one happy cat 🎉",chips:["Food","Water","Litter","Play","Brush","Medicine"],tools:["Sounds","Laser Play","Cat Age","Safe Food?","Food & Portion","Care & Vet"],sndT:"Cat Sounds",sndP:"Tap a sound — cats love to answer!",purr:"Purr",meow:"Meow",chirp:"Happy chirp",stop:"■ Stop",playT:"Laser Play",playP:"Catch the red dot! Tap it as many times as you can.",score:"Score",time:"Time",start:"▶ Start 30 seconds",again:"▶ Play again",playEnd:"Time! Great hunting 🎉",ageT:"Cat Age → Human Years",ageP:"How old is {n}?",years:"Years",months:"Months",ageRes:"That's about",humanYears:"human years",lifeStages:["Kitten 🐱","Young adult 😺","Adult 😸","Mature 😻","Senior 💛"],foodT:"Safe Food Checker",foodP:"Tap a food — can a cat eat it?",safe:"✅ Safe in small amounts",caution:"⚠️ Careful — only a little, rarely",danger:"🚫 Dangerous — never give this",fwT:"Food & Portion for {n}",fwP:"Daily food guide by weight",weight:"Weight",activity:"Activity",act:["Indoor / neutered","Active / outdoor","Kitten / growing","Senior / diet"],perDay:"per day",dryFood:"dry food ≈",cups:"cups",grams:"g",cal:"calories",guide:"Guide only — your vet knows best.",saved:"Saved ✓",careT:"Care & Vet Tracker",careTitle:"Care & Vet Tracker for {n}",careSub:"Tap Done today, or pick the last date",care:["Vet visit","Vaccines","Flea treatment","Medicine","Last seen at home"],lastSeenPh:"Where? Sofa, bedroom…",doneToday:"Done today",notYet:"Not recorded yet",lastDone:"Last done",nextDue:"next",today:"Today",tomorrow:"Tomorrow",inDays:"in {d} days",overdue:"due now!",remTitle:"Reminders",remSub:"Vet, food order, new toy — write it here",remPh:"Reminder… e.g. Buy cat food",add:"＋ Add",stationTitle:"🏠 Home Station",stationSub:"Your high-tech helpers — tap Done and the app remembers the date",devices:[["Electronic Feeder","Programmable meals, right on time"],["Water Fountain","Fresh flowing water all day"],["Automatic Litter","Clean box, happy cat"]],tasks:[["Refill food","every ~14 days",14],["Clean the bowl","every ~7 days",7],["Clean fountain","every ~7 days",7],["Change filter","every ~30 days",30],["Empty / change bag","every ~7 days",7],["Add fresh litter","every ~14 days",14]],tip:"Tip: add this page to your home screen and it opens like an app.",foods:["Cooked chicken","Tuna","Milk","Chocolate","Onion & garlic","Grapes","Cooked salmon","Cooked egg","Cheese","Bones","Carrot","Pumpkin","Avocado","Coffee","Bread","Lily plant"]},
+tr:{sub:"Kedinizin mutlu evi — bakım, oyun ve faydalı araçlar tek yerde 🐾",addPhoto:"📷 Kedi fotoğrafım",hello:"Merhaba",todayTitle:"Bugün {n} ile",todayHint:"Bitirdikçe her birine dokunun",ring0:"Güne birlikte başlayalım!",ringMid:"Harika bakım — devam edin!",ringAll:"Mükemmel gün! {n} çok mutlu bir kedi 🎉",chips:["Mama","Su","Kum","Oyun","Tarama","İlaç"],tools:["Sesler","Lazer Oyunu","Kedi Yaşı","Güvenli mi?","Mama & Porsiyon","Bakım & Veteriner"],sndT:"Kedi Sesleri",sndP:"Bir sese dokunun — kediler cevap vermeyi sever!",purr:"Mırlama",meow:"Miyav",chirp:"Mutlu ses",stop:"■ Durdur",playT:"Lazer Oyunu",playP:"Kırmızı noktayı yakalayın! Olabildiğince çok dokunun.",score:"Puan",time:"Süre",start:"▶ 30 saniye başlat",again:"▶ Tekrar oyna",playEnd:"Süre doldu! Harika av 🎉",ageT:"Kedi Yaşı → İnsan Yılı",ageP:"{n} kaç yaşında?",years:"Yıl",months:"Ay",ageRes:"Yaklaşık",humanYears:"insan yılı",lifeStages:["Yavru 🐱","Genç yetişkin 😺","Yetişkin 😸","Olgun 😻","Yaşlı 💛"],foodT:"Güvenli Mama Kontrolü",foodP:"Bir yiyeceğe dokunun — kedi yiyebilir mi?",safe:"✅ Az miktarda güvenli",caution:"⚠️ Dikkat — sadece azıcık, nadiren",danger:"🚫 Tehlikeli — asla vermeyin",fwT:"{n} için Mama & Porsiyon",fwP:"Kiloya göre günlük mama rehberi",weight:"Kilo",activity:"Aktivite",act:["Ev kedisi / kısır","Aktif / dışarı çıkan","Yavru / büyüyen","Yaşlı / diyet"],perDay:"günde",dryFood:"kuru mama ≈",cups:"su bardağı",grams:"g",cal:"kalori",guide:"Sadece rehberdir — en iyisini veterineriniz bilir.",saved:"Kaydedildi ✓",careT:"Bakım & Veteriner",careTitle:"{n} için Bakım & Veteriner Takibi",careSub:"Bugün yapıldıya dokunun veya son tarihi seçin",care:["Veteriner ziyareti","Aşılar","Pire tedavisi","İlaç","Evde son görülen yer"],lastSeenPh:"Nerede? Kanepe, yatak odası…",doneToday:"Bugün yapıldı",notYet:"Henüz kaydedilmedi",lastDone:"Son yapılış",nextDue:"sonraki",today:"Bugün",tomorrow:"Yarın",inDays:"{d} gün içinde",overdue:"şimdi zamanı!",remTitle:"Hatırlatıcılar",remSub:"Veteriner, mama siparişi, yeni oyuncak — buraya yazın",remPh:"Hatırlatma… örn. Kedi maması al",add:"＋ Ekle",stationTitle:"🏠 Ev İstasyonu",stationSub:"Yüksek teknolojili yardımcılarınız — Yapıldı'ya dokunun, uygulama tarihi hatırlar",devices:[["Elektronik Mama Kabı","Programlanabilir öğünler, tam zamanında"],["Su Pınarı","Bütün gün taze akan su"],["Otomatik Kum Kabı","Temiz kutu, mutlu kedi"]],tasks:[["Mamayı doldur","~14 günde bir",14],["Kabı temizle","~7 günde bir",7],["Pınarı temizle","~7 günde bir",7],["Filtreyi değiştir","~30 günde bir",30],["Torbatı boşalt / değiştir","~7 günde bir",7],["Taze kum ekle","~14 günde bir",14]],tip:"İpucu: bu sayfayı ana ekranınıza ekleyin, uygulama gibi açılır.",foods:["Pişmiş tavuk","Ton balığı","Süt","Çikolata","Soğan & sarımsak","Üzüm","Pişmiş somon","Pişmiş yumurta","Peynir","Kemik","Havuç","Balkabağı","Avokado","Kahve","Ekmek","Zambak"]},
+he:{sub:"הבית השמח של החתול — טיפול, משחק וכלים שימושיים במקום אחד 🐾",addPhoto:"📷 תמונת החתול שלי",hello:"שלום",todayTitle:"היום עם {n}",todayHint:"הקישו על כל אחד כשסיימתם",ring0:"בואו נתחיל את היום יחד!",ringMid:"טיפול נהדר — המשיכו!",ringAll:"יום מושלם! {n} חתול מאושר 🎉",chips:["אוכל","מים","חול","משחק","הברשה","תרופה"],tools:["צלילים","משחק לייזר","גיל החתול","אוכל בטוח?","אוכל ומנה","טיפול ווטרינר"],sndT:"צלילי חתול",sndP:"הקישו על צליל — חתולים אוהבים לענות!",purr:"גרגור",meow:"מיאו",chirp:"ציוץ שמח",stop:"■ עצור",playT:"משחק לייזר",playP:"תפסו את הנקודה האדומה! הקישו כמה שיותר.",score:"נקודות",time:"זמן",start:"▶ התחל 30 שניות",again:"▶ שחק שוב",playEnd:"הזמן נגמר! ציד נהדר 🎉",ageT:"גיל חתול ← שנות אדם",ageP:"בן כמה {n}?",years:"שנים",months:"חודשים",ageRes:"זה בערך",humanYears:"שנות אדם",lifeStages:["גור 🐱","בוגר צעיר 😺","בוגר 😸","בשל 😻","מבוגר 💛"],foodT:"בודק אוכל בטוח",foodP:"הקישו על מאכל — האם חתול יכול לאכול?",safe:"✅ בטוח בכמות קטנה",caution:"⚠️ זהירות — רק מעט, לעתים רחוקות",danger:"🚫 מסוכן — לעולם לא לתת",fwT:"אוכל ומנה ל{n}",fwP:"מדריך אוכל יומי לפי משקל",weight:"משקל",activity:"פעילות",act:["ביתי / מעוקר","פעיל / יוצא החוצה","גור / גדל","מבוגר / דיאטה"],perDay:"ליום",dryFood:"אוכל יבש ≈",cups:"כוסות",grams:"גרם",cal:"קלוריות",guide:"מדריך בלבד — הווטרינר יודע הכי טוב.",saved:"נשמר ✓",careT:"טיפול ווטרינר",careTitle:"מעקב טיפול ווטרינר ל{n}",careSub:"הקישו נעשה היום, או בחרו תאריך אחרון",care:["ביקור וטרינר","חיסונים","טיפול בפרעושים","תרופה","נראה לאחרונה בבית"],lastSeenPh:"איפה? ספה, חדר שינה…",doneToday:"נעשה היום",notYet:"עדיין לא נרשם",lastDone:"בוצע לאחרונה",nextDue:"הבא",today:"היום",tomorrow:"מחר",inDays:"בעוד {d} ימים",overdue:"הגיע הזמן!",remTitle:"תזכורות",remSub:"וטרינר, הזמנת אוכל, צעצוע חדש — כתבו כאן",remPh:"תזכורת… למשל לקנות אוכל לחתול",add:"＋ הוסף",stationTitle:"🏠 תחנת הבית",stationSub:"העוזרים החכמים שלכם — הקישו נעשה והאפליקציה זוכרת את התאריך",devices:[["מאכיל אלקטרוני","ארוחות מתוכנתות, בדיוק בזמן"],["מזרקת מים","מים זורמים וטריים כל היום"],["ארגז חול אוטומטי","ארגז נקי, חתול מאושר"]],tasks:[["מלא אוכל","כל ~14 יום",14],["נקה את הקערה","כל ~7 ימים",7],["נקה מזרקה","כל ~7 ימים",7],["החלף מסנן","כל ~30 יום",30],["רוקן / החלף שקית","כל ~7 ימים",7],["הוסף חול טרי","כל ~14 יום",14]],tip:"טיפ: הוסיפו דף זה למסך הבית והוא ייפתח כמו אפליקציה.",foods:["עוף מבושל","טונה","חלב","שוקולד","בצל ושום","ענבים","סלמון מבושל","ביצה מבושלת","גבינה","עצמות","גזר","דלעת","אבוקדו","קפה","לחם","שושן"]},
+es:{sub:"El hogar feliz de tu gato — cuidado, juego y herramientas útiles en un lugar 🐾",addPhoto:"📷 Foto de mi gato",hello:"Hola",todayTitle:"Hoy con {n}",todayHint:"Toca cada uno cuando esté listo",ring0:"¡Empecemos el día juntos!",ringMid:"¡Gran cuidado, sigue así!",ringAll:"¡Día perfecto! {n} es un gato feliz 🎉",chips:["Comida","Agua","Arena","Juego","Cepillo","Medicina"],tools:["Sonidos","Juego Láser","Edad del Gato","¿Comida Segura?","Comida y Porción","Cuidado y Vet"],sndT:"Sonidos de Gato",sndP:"Toca un sonido — ¡a los gatos les encanta responder!",purr:"Ronroneo",meow:"Maullido",chirp:"Trino feliz",stop:"■ Parar",playT:"Juego Láser",playP:"¡Atrapa el punto rojo! Tócalo todas las veces que puedas.",score:"Puntos",time:"Tiempo",start:"▶ Empezar 30 segundos",again:"▶ Jugar otra vez",playEnd:"¡Tiempo! Gran caza 🎉",ageT:"Edad del Gato → Años Humanos",ageP:"¿Cuántos años tiene {n}?",years:"Años",months:"Meses",ageRes:"Eso es como",humanYears:"años humanos",lifeStages:["Gatito 🐱","Adulto joven 😺","Adulto 😸","Maduro 😻","Mayor 💛"],foodT:"Comida Segura",foodP:"Toca un alimento — ¿puede comerlo un gato?",safe:"✅ Seguro en poca cantidad",caution:"⚠️ Cuidado — solo un poco, rara vez",danger:"🚫 Peligroso — nunca se lo des",fwT:"Comida y Porción de {n}",fwP:"Guía diaria de comida por peso",weight:"Peso",activity:"Actividad",act:["Interior / castrado","Activo / sale fuera","Gatito / creciendo","Mayor / dieta"],perDay:"por día",dryFood:"comida seca ≈",cups:"tazas",grams:"g",cal:"calorías",guide:"Solo una guía — tu veterinario sabe mejor.",saved:"Guardado ✓",careT:"Cuidado y Vet",careTitle:"Cuidado y Veterinario de {n}",careSub:"Toca Hecho hoy, o elige la última fecha",care:["Visita al vet","Vacunas","Tratamiento pulgas","Medicina","Visto por última vez en casa"],lastSeenPh:"¿Dónde? Sofá, dormitorio…",doneToday:"Hecho hoy",notYet:"Aún sin registrar",lastDone:"Última vez",nextDue:"siguiente",today:"Hoy",tomorrow:"Mañana",inDays:"en {d} días",overdue:"¡toca ahora!",remTitle:"Recordatorios",remSub:"Vet, pedir comida, juguete nuevo — escríbelo aquí",remPh:"Recordatorio… ej. Comprar comida",add:"＋ Añadir",stationTitle:"🏠 Estación del Hogar",stationSub:"Tus ayudantes de alta tecnología — toca Hecho y la app recuerda la fecha",devices:[["Comedero Electrónico","Comidas programables, justo a tiempo"],["Fuente de Agua","Agua fresca fluyendo todo el día"],["Arena Automática","Caja limpia, gato feliz"]],tasks:[["Rellenar comida","cada ~14 días",14],["Limpiar el cuenco","cada ~7 días",7],["Limpiar la fuente","cada ~7 días",7],["Cambiar el filtro","cada ~30 días",30],["Vaciar / cambiar bolsa","cada ~7 días",7],["Añadir arena fresca","cada ~14 días",14]],tip:"Consejo: añade esta página a tu pantalla de inicio y se abre como una app.",foods:["Pollo cocido","Atún","Leche","Chocolate","Cebolla y ajo","Uvas","Salmón cocido","Huevo cocido","Queso","Huesos","Zanahoria","Calabaza","Aguacate","Café","Pan","Lirio"]}
+};
+L.en.menuHint="Tap a big button to open 👇";
+L.tr.menuHint="Açmak için büyük düğmeye dokunun 👇";
+L.he.menuHint="הקישו על כפתור גדול כדי לפתוח 👇";
+L.es.menuHint="Toca un botón grande para abrir 👇";
+L.en.menuHint="Tap a category 👇";L.tr.menuHint="Bir kategori seçin 👇";L.he.menuHint="הקישו על קטגוריה 👇";L.es.menuHint="Toca una categoría 👇";
+L.en.foodTabs=["Brands","Feeder","Treats"];L.tr.foodTabs=["Markalar","Mama Kabı","Ödüller"];L.he.foodTabs=["מותגים","מאכיל","חטיפים"];L.es.foodTabs=["Marcas","Comedero","Premios"];
+L.en.weightTitle="⚖️ {n}'s Weight";L.en.weightSub="Your automatic litter box weighs {n} — type that number here";L.en.saveWeight="💾 Save weight";L.en.latestW="Latest weight";L.en.sinceLast="since last time";L.en.firstWeight="First weight saved ✓";L.en.noWeight="No weight yet — enter the litter-box number above 👆";L.en.foodForWeight="Food for this weight";L.en.weightHistory="Weight history";
+L.tr.weightTitle="⚖️ {n} — Kilo";L.tr.weightSub="Otomatik kum kabınız {n} adlı kedinizi tartar — sayıyı buraya yazın";L.tr.saveWeight="💾 Kiloyu kaydet";L.tr.latestW="Son kilo";L.tr.sinceLast="son seferden beri";L.tr.firstWeight="İlk kilo kaydedildi ✓";L.tr.noWeight="Henüz kilo yok — yukarıya kum kabındaki sayıyı yazın 👆";L.tr.foodForWeight="Bu kiloya göre mama";L.tr.weightHistory="Kilo geçmişi";
+L.he.weightTitle="⚖️ המשקל של {n}";L.he.weightSub="ארגז החול האוטומטי שוקל את {n} — כתבו כאן את המספר";L.he.saveWeight="💾 שמור משקל";L.he.latestW="משקל אחרון";L.he.sinceLast="מהפעם הקודמת";L.he.firstWeight="המשקל הראשון נשמר ✓";L.he.noWeight="עדיין אין משקל — כתבו למעלה את המספר מארגז החול 👆";L.he.foodForWeight="אוכל לפי המשקל הזה";L.he.weightHistory="היסטוריית משקל";
+L.es.weightTitle="⚖️ Peso de {n}";L.es.weightSub="Tu arenera automática pesa a {n} — escribe ese número aquí";L.es.saveWeight="💾 Guardar peso";L.es.latestW="Último peso";L.es.sinceLast="desde la última vez";L.es.firstWeight="Primer peso guardado ✓";L.es.noWeight="Aún sin peso — escribe arriba el número de la arenera 👆";L.es.foodForWeight="Comida para este peso";L.es.weightHistory="Historial de peso";
+L.en.visitsTitle="🚽 Litter visits today";L.en.visitsSub="How many times did {n} use the litter box today? Tap + each time, or type the number.";
+L.tr.visitsTitle="🚽 Bugünkü kum ziyaretleri";L.tr.visitsSub="{n} bugün kum kabını kaç kez kullandı? Her seferinde + düğmesine dokunun veya sayıyı yazın.";
+L.he.visitsTitle="🚽 ביקורים בארגז החול היום";L.he.visitsSub="כמה פעמים {n} השתמש בארגז החול היום? הקישו + בכל פעם, או כתבו את המספר.";
+L.es.visitsTitle="🚽 Visitas a la arenera hoy";L.es.visitsSub="¿Cuántas veces usó {n} la arenera hoy? Toca + cada vez, o escribe el número.";
+L.en.tools[1]="Games for {n}";L.tr.tools[1]="{n} için Oyunlar";L.he.tools[1]="משחקים ל{n}";L.es.tools[1]="Juegos para {n}";
+L.en.gamesT="🎮 Games for {n}";L.en.gamesP="Put the phone down flat and let {n} tap the screen with a paw!";L.en.games=["Laser Dot","Mouse Chase","Fish Swim","Feather Flutter","Bug Crawl"];L.en.caught="Caught";L.en.tapHint="Tap a game to start — tap the animal to catch it!";
+L.tr.gamesT="🎮 {n} için Oyunlar";L.tr.gamesP="Telefonu düz koyun ve {n} patisiyle ekrana dokunsun!";L.tr.games=["Lazer Noktası","Fare Kovalamaca","Balık Yüzme","Tüy Uçuşma","Böcek Yürüyüşü"];L.tr.caught="Yakalandı";L.tr.tapHint="Başlamak için bir oyuna dokunun — yakalamak için hayvana dokunun!";
+L.he.gamesT="🎮 משחקים ל{n}";L.he.gamesP="הניחו את הטלפון שטוח ותנו ל{n} להקיש על המסך עם הכפה!";L.he.games=["נקודת לייזר","מרדף עכבר","דג שוחה","נוצה מתנופפת","חרק זוחל"];L.he.caught="נתפס";L.he.tapHint="הקישו על משחק כדי להתחיל — הקישו על החיה כדי לתפוס!";
+L.es.gamesT="🎮 Juegos para {n}";L.es.gamesP="¡Pon el teléfono plano y deja que {n} toque la pantalla con su pata!";L.es.games=["Punto Láser","Perseguir Ratón","Pez Nadando","Pluma Volando","Bicho Caminando"];L.es.caught="Atrapado";L.es.tapHint="Toca un juego para empezar — ¡toca el animal para atraparlo!";
+L.en.sndNote="These are real cat recordings (free / public-domain), not a recording of {n}. The purr loops — tap Stop when you are done. Turn the volume up a little, a purr is soft and low. On iPhone, make sure the silent switch is off.";
+L.tr.sndNote="Bunlar gerçek kedi kayıtlarıdır (ücretsiz / kamu malı), {n} adlı kedinizin kaydı değil. Mırlama tekrar eder — bitince Durdur düğmesine dokunun. Sesi biraz açın, mırlama yumuşak ve alçaktır. iPhone'da sessiz düğmesinin kapalı olduğundan emin olun.";
+L.he.sndNote="אלה הקלטות אמיתיות של חתולים (חינם / נחלת הכלל), לא הקלטה של {n}. הגרגור חוזר בלולאה — הקישו עצור כשסיימתם. הגבירו מעט את הווליום, גרגור הוא רך ונמוך. באייפון, ודאו שמתג ההשתקה כבוי.";
+L.es.sndNote="Estas son grabaciones reales de gatos (gratis / dominio público), no una grabación de {n}. El ronroneo se repite — toca Parar cuando termines. Sube un poco el volumen, el ronroneo es suave y bajo. En iPhone, asegúrate de que el interruptor de silencio esté apagado.";
+L.en.caution="⚠️ Little only — small amount, rarely";L.tr.caution="⚠️ Sadece azıcık — küçük miktar, nadiren";L.he.caution="⚠️ רק מעט — כמות קטנה, לעתים רחוקות";L.es.caution="⚠️ Solo un poco — poca cantidad, rara vez";
+L.en.foods=["Cooked chicken","Cooked turkey (plain)","Cooked beef (plain)","Cooked lamb (plain)","Cooked salmon","Cooked egg","Pumpkin","Carrot","Peas","Blueberries","Banana","Green beans","Sweet potato","Apple (no seeds)","Tuna","Cheese","Plain yogurt","Milk","Plain popcorn","Bread","Plain cake","Avocado","Raw meat","Chocolate","Coffee","Onion & garlic","Grapes & raisins","Alcohol","Xylitol (sugar-free gum)","Macadamia nuts","Raw dough","Bones","Lily plant"];
+L.tr.foods=["Pişmiş tavuk","Pişmiş hindi (sade)","Pişmiş dana eti (sade)","Pişmiş kuzu eti (sade)","Pişmiş somon","Pişmiş yumurta","Balkabağı","Havuç","Bezelye","Yaban mersini","Muz","Yeşil fasulye","Tatlı patates","Elma (çekirdeksiz)","Ton balığı","Peynir","Sade yoğurt","Süt","Sade patlamış mısır","Ekmek","Sade kek","Avokado","Çiğ et","Çikolata","Kahve","Soğan & sarımsak","Üzüm & kuru üzüm","Alkol","Ksilitol (şekersiz sakız)","Makadamya fındığı","Çiğ hamur","Kemik","Zambak"];
+L.he.foods=["עוף מבושל","הודו מבושל (פשוט)","בקר מבושל (פשוט)","כבש מבושל (פשוט)","סלמון מבושל","ביצה מבושלת","דלעת","גזר","אפונה","אוכמניות","בננה","שעועית ירוקה","בטטה","תפוח (בלי גרעינים)","טונה","גבינה","יוגורט טבעי","חלב","פופקורן טבעי","לחם","עוגה פשוטה","אבוקדו","בשר נא","שוקולד","קפה","בצל ושום","ענבים וצימוקים","אלכוהול","קסיליטול (מסטיק ללא סוכר)","אגוזי מקדמיה","בצק נא","עצמות","שושן"];
+L.es.foods=["Pollo cocido","Pavo cocido (simple)","Ternera cocida (simple)","Cordero cocido (simple)","Salmón cocido","Huevo cocido","Calabaza","Zanahoria","Guisantes","Arándanos","Plátano","Judías verdes","Batata","Manzana (sin semillas)","Atún","Queso","Yogur natural","Leche","Palomitas naturales","Pan","Pastel simple","Aguacate","Carne cruda","Chocolate","Café","Cebolla y ajo","Uvas y pasas","Alcohol","Xilitol (chicle sin azúcar)","Nueces de macadamia","Masa cruda","Huesos","Lirio"];
+L.en.foodP="Tap a food — can a cat eat it? Meat plain only: no onion, garlic or bones.";
+L.tr.foodP="Bir yiyeceğe dokunun — kedi yiyebilir mi? Et sadece sade: soğan, sarımsak veya kemik yok.";
+L.he.foodP="הקישו על מאכל — האם חתול יכול לאכול? בשר פשוט בלבד: בלי בצל, שום או עצמות.";
+L.es.foodP="Toca un alimento — ¿puede comerlo un gato? Carne simple solamente: sin cebolla, ajo ni huesos.";
+L.en.brandTitle="🏷️ Famous brands — how much to give?";L.en.brandSub="Tap your brand. Amounts below are about, for one day, for a {w} lb cat.";L.en.brandDry="Dry only";L.en.brandWet="Wet only";L.en.brandHalf="Half dry + half wet";L.en.cupsDay="cups a day";L.en.cansDay="cans a day";L.en.brandNote="Approximate only — every flavor is a little different. Always check the feeding guide on your bag or can, and ask your vet if you are unsure. Fresh water always 💧";
+L.tr.brandTitle="🏷️ Ünlü markalar — ne kadar verilmeli?";L.tr.brandSub="Markanıza dokunun. Aşağıdaki miktarlar {w} lb kedi için bir günlük yaklaşık miktardır.";L.tr.brandDry="Sadece kuru";L.tr.brandWet="Sadece yaş";L.tr.brandHalf="Yarı kuru + yarı yaş";L.tr.cupsDay="su bardağı / gün";L.tr.cansDay="kutu / gün";L.tr.brandNote="Sadece yaklaşık — her çeşit biraz farklıdır. Her zaman torbanızdaki veya kutunuzdaki besleme rehberine bakın, emin değilseniz veterinerinize sorun. Her zaman taze su 💧";
+L.he.brandTitle="🏷️ מותגים מפורסמים — כמה לתת?";L.he.brandSub="הקישו על המותג שלכם. הכמויות למטה הן בערך, ליום אחד, לחתול של {w} lb.";L.he.brandDry="יבש בלבד";L.he.brandWet="רטוב בלבד";L.he.brandHalf="חצי יבש + חצי רטוב";L.he.cupsDay="כוסות ליום";L.he.cansDay="קופסאות ליום";L.he.brandNote="בערך בלבד — כל טעם קצת שונה. תמיד בדקו את מדריך ההאכלה על השקית או הקופסה, ושאלו את הווטרינר אם אינכם בטוחים. תמיד מים טריים 💧";
+L.es.brandTitle="🏷️ Marcas famosas — ¿cuánto dar?";L.es.brandSub="Toca tu marca. Las cantidades son aproximadas, para un día, para un gato de {w} lb.";L.es.brandDry="Solo seca";L.es.brandWet="Solo húmeda";L.es.brandHalf="Mitad seca + mitad húmeda";L.es.cupsDay="tazas al día";L.es.cansDay="latas al día";L.es.brandNote="Solo aproximado — cada sabor es un poco diferente. Revisa siempre la guía en tu bolsa o lata, y pregunta a tu veterinario si no estás seguro. Agua fresca siempre 💧";
+
+L.en.brandSearch="🔍 Search brand… e.g. Royal";L.en.brandCount="{c} brands A–Z — scroll or search, tap yours";L.en.noBrand="No brand with that name — try fewer letters";L.en.treatTitle="🍬 Treats — how many a day?";L.en.treatSub="Treats are extra love, not dinner: keep all treats together under 10% of the day's calories (about {k} cal for {n}). Tap a treat:";L.en.treatMax="up to about";L.en.treatDay="a day";L.en.pieces="pieces";L.en.tubes="tubes";L.en.pouches="pouches";L.en.treatNote="Approximate only — check the calories on your treat bag. If you give treats, give a little less dinner. 🦷 Dental treats help teeth, but they still count as treats.";
+L.tr.brandSearch="🔍 Marka ara… örn. Royal";L.tr.brandCount="{c} marka A–Z — kaydırın veya arayın, sizinkine dokunun";L.tr.noBrand="Bu isimde marka yok — daha az harf deneyin";L.tr.treatTitle="🍬 Ödül maması — günde kaç tane?";L.tr.treatSub="Ödüller akşam yemeği değil, ekstra sevgidir: tüm ödülleri günün kalorilerinin %10'unun altında tutun ({n} için yaklaşık {k} kalori). Bir ödüle dokunun:";L.tr.treatMax="yaklaşık en fazla";L.tr.treatDay="/ gün";L.tr.pieces="adet";L.tr.tubes="tüp";L.tr.pouches="poşet";L.tr.treatNote="Sadece yaklaşık — ödül torbanızdaki kalorilere bakın. Ödül verirseniz akşam yemeğini biraz azaltın. 🦷 Diş ödülleri dişlere yardım eder ama yine de ödül sayılır.";
+L.he.brandSearch="🔍 חיפוש מותג… למשל Royal";L.he.brandCount="{c} מותגים A–Z — גללו או חפשו, הקישו על שלכם";L.he.noBrand="אין מותג בשם הזה — נסו פחות אותיות";L.he.treatTitle="🍬 חטיפים — כמה ביום?";L.he.treatSub="חטיפים הם אהבה נוספת, לא ארוחת ערב: שמרו את כל החטיפים יחד מתחת ל-10% מהקלוריות היומיות (בערך {k} קלוריות ל{n}). הקישו על חטיף:";L.he.treatMax="עד בערך";L.he.treatDay="ליום";L.he.pieces="יחידות";L.he.tubes="שפופרות";L.he.pouches="שקיות";L.he.treatNote="בערך בלבד — בדקו את הקלוריות על שקית החטיפים. אם נותנים חטיפים, תנו קצת פחות ארוחת ערב. 🦷 חטיפי שיניים עוזרים לשיניים, אבל הם עדיין נחשבים חטיפים.";
+L.es.brandSearch="🔍 Buscar marca… ej. Royal";L.es.brandCount="{c} marcas A–Z — desplaza o busca, toca la tuya";L.es.noBrand="Ninguna marca con ese nombre — prueba con menos letras";L.es.treatTitle="🍬 Premios — ¿cuántos al día?";L.es.treatSub="Los premios son amor extra, no la cena: mantén todos los premios juntos por debajo del 10% de las calorías del día (unas {k} cal para {n}). Toca un premio:";L.es.treatMax="hasta unos";L.es.treatDay="al día";L.es.pieces="piezas";L.es.tubes="tubos";L.es.pouches="bolsitas";L.es.treatNote="Solo aproximado — revisa las calorías en tu bolsa de premios. Si das premios, da un poco menos de cena. 🦷 Los premios dentales ayudan a los dientes, pero igual cuentan como premios.";
+L.en.treatCats=["👅 Lickable","🍪 Dry crunchy","🦷 Dental","❄️ Freeze-dried"];
+L.tr.treatCats=["👅 Yalanan","🍪 Kuru çıtır","🦷 Diş","❄️ Dondurularak kurutulmuş"];
+L.he.treatCats=["👅 לליקוק","🍪 יבש ופריך","🦷 לשיניים","❄️ מיובש בהקפאה"];
+L.es.treatCats=["👅 Para lamer","🍪 Secos crujientes","🦷 Dentales","❄️ Liofilizados"];
+L.en.brandTitle="🏷️ All the brands A–Z — how much to give?";L.tr.brandTitle="🏷️ Tüm markalar A–Z — ne kadar verilmeli?";L.he.brandTitle="🏷️ כל המותגים A–Z — כמה לתת?";L.es.brandTitle="🏷️ Todas las marcas A–Z — ¿cuánto dar?";
+/* clear feeding: 3 choices, whole-day total split morning + evening */
+L.en.brandSub="Tap your brand. Amounts are for a {w} lb cat — total for one WHOLE day.";L.en.wholeDay="for the WHOLE day — morning + evening together";L.en.pickBrand="👇 Pick your brand below: Dry only / Half + half / Wet only, morning + evening";L.en.feedIntro="Pick ONE way to feed. Every amount is the total for the whole day, split into morning + evening:";L.en.mostCats="⭐ Most cats eat like this";L.en.totalWhole="total for the WHOLE day";L.en.morning="🌅 Morning";L.en.evening="🌙 Evening";L.en.cans="cans";L.en.can1="can";L.en.packs="packs";L.en.pack1="pack";L.en.cup1="cup";L.en.metaLine="{n} · {w} lb · needs about {cal} calories for the whole day";L.en.whyTitle="💡 Why wet only looks like so many cans:";L.en.whyWet="Each can ({size}) is only about {canCal} calories. {n} needs about {cal} calories for the whole day, so wet food ONLY = about {cans} {canWord} total all day — NOT {cans} at one meal! Split it: {meal} in the morning + {meal} in the evening.";L.en.whyHalf="Most cats don't eat wet only. Half dry + half wet is the usual way: about {halfCans} {halfCanWord} + {halfCups} {cupWord} dry for the whole day. 🐾";L.en.typicalDry="(This brand is wet only — the dry amount is for a typical dry food.)";L.en.typicalWet="(No cans for this brand here — the wet amount is for a typical small 3 oz can.)";
+L.tr.brandSub="Markanıza dokunun. Miktarlar {w} lb kedi içindir — BÜTÜN bir günün toplamı.";L.tr.wholeDay="BÜTÜN gün için — sabah + akşam birlikte";L.tr.pickBrand="👇 Aşağıdan markanızı seçin: Sadece kuru / Yarı yarıya / Sadece yaş, sabah + akşam";L.tr.feedIntro="Beslemenin BİR yolunu seçin. Her miktar bütün günün toplamıdır, sabah + akşam bölünür:";L.tr.mostCats="⭐ Çoğu kedi böyle yer";L.tr.totalWhole="BÜTÜN günün toplamı";L.tr.morning="🌅 Sabah";L.tr.evening="🌙 Akşam";L.tr.cans="kutu";L.tr.can1="kutu";L.tr.packs="paket";L.tr.pack1="paket";L.tr.cup1="su bardağı";L.tr.metaLine="{n} · {w} lb · bütün gün için yaklaşık {cal} kaloriye ihtiyacı var";L.tr.whyTitle="💡 Sadece yaş neden bu kadar çok kutu görünüyor:";L.tr.whyWet="Her kutu ({size}) sadece yaklaşık {canCal} kalori. {n} bütün gün için yaklaşık {cal} kaloriye ihtiyaç duyar, yani SADECE yaş mama = bütün gün toplam yaklaşık {cans} {canWord} — tek öğünde {cans} DEĞİL! Bölün: sabah {meal} + akşam {meal}.";L.tr.whyHalf="Çoğu kedi sadece yaş mama yemez. Yarı kuru + yarı yaş olağan yoldur: bütün gün için yaklaşık {halfCans} {halfCanWord} + {halfCups} {cupWord} kuru mama. 🐾";L.tr.typicalDry="(Bu marka sadece yaş mama — kuru miktarı tipik bir kuru mama içindir.)";L.tr.typicalWet="(Bu marka için burada kutu yok — yaş miktarı tipik küçük 3 oz kutu içindir.)";
+L.he.brandSub="הקישו על המותג שלכם. הכמויות הן לחתול של {w} lb — סך הכול ליום שלם אחד.";L.he.wholeDay="ליום שלם — בוקר + ערב יחד";L.he.pickBrand="👇 הקישו על המותג למטה: יבש בלבד / חצי חצי / רטוב בלבד, בוקר + ערב";L.he.feedIntro="בחרו דרך אחת להאכיל. כל כמות היא הסך הכול ליום שלם, מחולק לבוקר + ערב:";L.he.mostCats="⭐ רוב החתולים אוכלים ככה";L.he.totalWhole="סך הכול ליום שלם";L.he.morning="🌅 בוקר";L.he.evening="🌙 ערב";L.he.cans="קופסאות";L.he.can1="קופסה";L.he.packs="חבילות";L.he.pack1="חבילה";L.he.cup1="כוס";L.he.metaLine="{n} · {w} lb · צריך בערך {cal} קלוריות ליום שלם";L.he.whyTitle="💡 למה רטוב בלבד נראה כמו כל כך הרבה קופסאות:";L.he.whyWet="כל קופסה ({size}) היא רק בערך {canCal} קלוריות. {n} צריך בערך {cal} קלוריות ליום שלם, אז אוכל רטוב בלבד = בערך {cans} {canWord} בסך הכול כל היום — לא {cans} בארוחה אחת! חלקו: {meal} בבוקר + {meal} בערב.";L.he.whyHalf="רוב החתולים לא אוכלים רק רטוב. חצי יבש + חצי רטוב זו הדרך הרגילה: בערך {halfCans} {halfCanWord} + {halfCups} {cupWord} יבש ליום שלם. 🐾";L.he.typicalDry="(המותג הזה רטוב בלבד — כמות היבש היא לאוכל יבש רגיל.)";L.he.typicalWet="(אין כאן קופסאות למותג הזה — כמות הרטוב היא לקופסה קטנה רגילה של 3 oz.)";
+L.es.brandSub="Toca tu marca. Las cantidades son para un gato de {w} lb — total de un día COMPLETO.";L.es.wholeDay="para TODO el día — mañana + noche juntas";L.es.pickBrand="👇 Toca tu marca abajo: Solo seca / Mitad y mitad / Solo húmeda, mañana + noche";L.es.feedIntro="Elige UNA forma de alimentar. Cada cantidad es el total de todo el día, dividido en mañana + noche:";L.es.mostCats="⭐ La mayoría de los gatos comen así";L.es.totalWhole="total de TODO el día";L.es.morning="🌅 Mañana";L.es.evening="🌙 Noche";L.es.cans="latas";L.es.can1="lata";L.es.packs="paquetes";L.es.pack1="paquete";L.es.cup1="taza";L.es.metaLine="{n} · {w} lb · necesita unas {cal} calorías para todo el día";L.es.whyTitle="💡 Por qué solo húmeda parece tantas latas:";L.es.whyWet="Cada lata ({size}) tiene solo unas {canCal} calorías. {n} necesita unas {cal} calorías para todo el día, así que comida húmeda SOLA = unas {cans} {canWord} en total todo el día — ¡NO {cans} en una sola comida! Divídelo: {meal} en la mañana + {meal} en la noche.";L.es.whyHalf="La mayoría de los gatos no comen solo húmeda. Mitad seca + mitad húmeda es lo normal: unas {halfCans} {halfCanWord} + {halfCups} {cupWord} de seca para todo el día. 🐾";L.es.typicalDry="(Esta marca es solo húmeda — la cantidad seca es para una comida seca típica.)";L.es.typicalWet="(No hay latas de esta marca aquí — la cantidad húmeda es para una lata pequeña típica de 3 oz.)";
+L.en.dryWord="dry";L.tr.dryWord="kuru mama";L.he.dryWord="יבש";L.es.dryWord="seca";
+L.en.tbsp="tablespoons";L.en.tbsp1="tablespoon";L.tr.tbsp="yemek kaşığı";L.tr.tbsp1="yemek kaşığı";L.he.tbsp="כפות";L.he.tbsp1="כף";L.es.tbsp="cucharadas";L.es.tbsp1="cucharada";
+L.en.whyHalf="Most cats don't eat wet only. A typical day is about {halfCans} {halfCanWord} + {tbsp} {tbspWord} measured dry food, in 2 meals — morning and evening. 🐾";L.en.whyHalf2="Most cats don't eat wet only. A typical day is about {halfCans} {halfCanWord} with a little measured dry food, in 2 meals — morning and evening. 🐾";L.en.warnTitle="⚠️ Please don't overfeed";L.en.warnBody="These amounts are approximate only. Always check the feeding guide on your bag or can, and ask your vet — every cat is different. Treats count too: if you give treats, give a little less dinner.";L.en.brandNote="Fresh water always 💧";
+L.tr.whyHalf="Çoğu kedi sadece yaş mama yemez. Tipik bir gün yaklaşık {halfCans} {halfCanWord} + {tbsp} {tbspWord} ölçülü kuru mama, 2 öğün — sabah ve akşam. 🐾";L.tr.whyHalf2="Çoğu kedi sadece yaş mama yemez. Tipik bir gün yaklaşık {halfCans} {halfCanWord} ve biraz ölçülü kuru mama, 2 öğün — sabah ve akşam. 🐾";L.tr.warnTitle="⚠️ Lütfen fazla beslemeyin";L.tr.warnBody="Bu miktarlar sadece yaklaşıktır. Her zaman torbanızdaki veya kutunuzdaki besleme rehberine bakın ve veterinerinize sorun — her kedi farklıdır. Ödüller de sayılır: ödül verirseniz akşam yemeğini biraz azaltın.";L.tr.brandNote="Her zaman taze su 💧";
+L.he.whyHalf="רוב החתולים לא אוכלים רק רטוב. יום רגיל הוא בערך {halfCans} {halfCanWord} + {tbsp} {tbspWord} אוכל יבש מדוד, ב-2 ארוחות — בוקר וערב. 🐾";L.he.whyHalf2="רוב החתולים לא אוכלים רק רטוב. יום רגיל הוא בערך {halfCanWord} {halfCans} עם קצת אוכל יבש מדוד, ב-2 ארוחות — בוקר וערב. 🐾";L.he.warnTitle="⚠️ בבקשה לא להאכיל יותר מדי";L.he.warnBody="הכמויות האלה הן בערך בלבד. תמיד בדקו את מדריך ההאכלה על השקית או הקופסה, ושאלו את הווטרינר — כל חתול שונה. גם חטיפים נחשבים: אם נותנים חטיפים, תנו קצת פחות ארוחת ערב.";L.he.brandNote="תמיד מים טריים 💧";
+L.es.whyHalf="La mayoría de los gatos no comen solo húmeda. Un día típico es unas {halfCans} {halfCanWord} + {tbsp} {tbspWord} de comida seca medida, en 2 comidas — mañana y noche. 🐾";L.es.whyHalf2="La mayoría de los gatos no comen solo húmeda. Un día típico es unas {halfCans} {halfCanWord} con un poco de comida seca medida, en 2 comidas — mañana y noche. 🐾";L.es.warnTitle="⚠️ Por favor no sobrealimentes";L.es.warnBody="Estas cantidades son solo aproximadas. Revisa siempre la guía en tu bolsa o lata, y pregunta a tu veterinario — cada gato es diferente. Los premios también cuentan: si das premios, da un poco menos de cena.";L.es.brandNote="Agua fresca siempre 💧";
+/* auto feeder portion helper: portion size is different on every feeder,
+   so the user measures ONE portion once (spoon or scale) and the app
+   does the whole-day math from there */
+L.en.feedTitle="🤖 Auto Feeder — how much is 1 portion?";L.en.feedSub="Nobody can know from outside — every feeder is different. Measure ONE portion, one time only, and the app does the math for you:";L.en.feedSteps=["<b>1.</b> Put an empty cup or bowl under the feeder.","<b>2.</b> Press the feeder's manual-feed button ONE time — 1 portion comes out.","<b>3.</b> Count it with a kitchen spoon: how many level tablespoons? (16 tablespoons = 1 cup.) Or weigh it in grams if you have a kitchen scale."];L.en.feedOne="🥄 1 portion =";L.en.feedUnitT="tablespoons";L.en.feedUnitG="grams";L.en.feedPerDay="🤖 Portions per day (all day total)";L.en.feedWet="🥫 Wet cans per day";L.en.feedSmallCan="Small can 3 oz";L.en.feedLargeCan="Large can 5.5 oz";L.en.feedExample="Example only — change the numbers to your measure:";L.en.feedYours="Your feeder:";L.en.feedMeasureFirst="Measure 1 portion with a spoon and type it above 👆";L.en.feedPortionWord="1 portion";L.en.feedPortionsWord="portions/day";L.en.feedDryCal="dry";L.en.feedTotalDay="Total ≈ {cal} calories/day";L.en.feedNeeds="{n} needs ≈ {cal} calories/day";L.en.feedGood="✅ Good — close to what {n} needs. Keep it like this!";L.en.feedTooMuch="⚠️ Too much — about {d} calories over. Try about {p} portions/day instead.";L.en.feedTooLittle="⚠️ Too little — about {d} calories under. Try about {p} portions/day instead.";L.en.feedWetAlone="⚠️ The wet food alone is already over — give less wet, or 0 dry portions.";L.en.feedNote="Approximate: dry food ≈ {dryKcal} cal/cup and the can ≈ {wetKcal} cal ({src}). Kibble size changes the spoon count a little — if {n} gains or loses weight, adjust by 1 portion and check the bag/can guide or ask your vet.";L.en.feedTypical="typical food — pick your brand below for its numbers";L.en.feedBrandSrc="your brand in the Brands tab";L.en.feedJump="🥄 How much is 1 portion? Measure once & calculate →";
+L.tr.feedTitle="🤖 Otomatik Mama Kabı — 1 porsiyon ne kadar?";L.tr.feedSub="Dışarıdan kimse bilemez — her mama kabı farklıdır. BİR porsiyonu, sadece bir kez ölçün, uygulama hesabı sizin için yapsın:";L.tr.feedSteps=["<b>1.</b> Mama kabının altına boş bir bardak veya kase koyun.","<b>2.</b> Mama kabının manuel besleme düğmesine BİR kez basın — 1 porsiyon çıkar.","<b>3.</b> Mutfak kaşığıyla sayın: kaç silme yemek kaşığı? (16 yemek kaşığı = 1 su bardağı.) Veya mutfak teraziniz varsa gramla tartın."];L.tr.feedOne="🥄 1 porsiyon =";L.tr.feedUnitT="yemek kaşığı";L.tr.feedUnitG="gram";L.tr.feedPerDay="🤖 Günde porsiyon (bütün gün toplamı)";L.tr.feedWet="🥫 Günde yaş mama kutusu";L.tr.feedSmallCan="Küçük kutu 3 oz";L.tr.feedLargeCan="Büyük kutu 5.5 oz";L.tr.feedExample="Sadece örnek — sayıları kendi ölçünüzle değiştirin:";L.tr.feedYours="Sizin mama kabınız:";L.tr.feedMeasureFirst="1 porsiyonu kaşıkla ölçün ve yukarıya yazın 👆";L.tr.feedPortionWord="1 porsiyon";L.tr.feedPortionsWord="porsiyon/gün";L.tr.feedDryCal="kuru mama";L.tr.feedTotalDay="Toplam ≈ {cal} kalori/gün";L.tr.feedNeeds="{n} günde ≈ {cal} kaloriye ihtiyaç duyar";L.tr.feedGood="✅ İyi — {n} adlı kedinizin ihtiyacına yakın. Böyle devam edin!";L.tr.feedTooMuch="⚠️ Fazla — yaklaşık {d} kalori fazla. Bunun yerine günde yaklaşık {p} porsiyon deneyin.";L.tr.feedTooLittle="⚠️ Az — yaklaşık {d} kalori eksik. Bunun yerine günde yaklaşık {p} porsiyon deneyin.";L.tr.feedWetAlone="⚠️ Yaş mama tek başına bile fazla — daha az yaş mama verin veya 0 kuru porsiyon.";L.tr.feedNote="Yaklaşık: kuru mama ≈ {dryKcal} kalori/su bardağı ve kutu ≈ {wetKcal} kalori ({src}). Mama tanesi büyüklüğü kaşık sayısını biraz değiştirir — {n} kilo alır veya verirse 1 porsiyon ayarlayın ve torba/kutu rehberine bakın veya veterinerinize sorun.";L.tr.feedTypical="tipik mama — sayıları için aşağıdan markanızı seçin";L.tr.feedBrandSrc="yukarıdaki markanız";L.tr.feedJump="🥄 1 porsiyon ne kadar? Bir kez ölçün & hesaplayın →";
+L.he.feedTitle="🤖 מאכיל אוטומטי — כמה זו מנה אחת?";L.he.feedSub="אף אחד לא יכול לדעת מבחוץ — כל מאכיל שונה. מדדו מנה אחת, פעם אחת בלבד, והאפליקציה תעשה את החשבון בשבילכם:";L.he.feedSteps=["<b>1.</b> שימו כוס או קערה ריקה מתחת למאכיל.","<b>2.</b> לחצו על כפתור ההאכלה הידנית של המאכיל פעם אחת — יוצאת מנה אחת.","<b>3.</b> ספרו עם כף מטבח: כמה כפות שטוחות? (16 כפות = כוס אחת.) או שקלו בגרמים אם יש לכם משקל מטבח."];L.he.feedOne="🥄 מנה אחת =";L.he.feedUnitT="כפות";L.he.feedUnitG="גרם";L.he.feedPerDay="🤖 מנות ליום (סך הכול כל היום)";L.he.feedWet="🥫 קופסאות רטוב ליום";L.he.feedSmallCan="קופסה קטנה 3 oz";L.he.feedLargeCan="קופסה גדולה 5.5 oz";L.he.feedExample="דוגמה בלבד — שנו את המספרים למדידה שלכם:";L.he.feedYours="המאכיל שלכם:";L.he.feedMeasureFirst="מדדו מנה אחת עם כף וכתבו למעלה 👆";L.he.feedPortionWord="מנה אחת";L.he.feedPortionsWord="מנות/יום";L.he.feedDryCal="יבש";L.he.feedTotalDay="סך הכול ≈ {cal} קלוריות/יום";L.he.feedNeeds="{n} צריך ≈ {cal} קלוריות/יום";L.he.feedGood="✅ טוב — קרוב למה ש{n} צריך. המשיכו ככה!";L.he.feedTooMuch="⚠️ יותר מדי — בערך {d} קלוריות מעל. נסו בערך {p} מנות/יום במקום.";L.he.feedTooLittle="⚠️ מעט מדי — בערך {d} קלוריות מתחת. נסו בערך {p} מנות/יום במקום.";L.he.feedWetAlone="⚠️ האוכל הרטוב לבדו כבר מעל — תנו פחות רטוב, או 0 מנות יבש.";L.he.feedNote="בערך: אוכל יבש ≈ {dryKcal} קלוריות/כוס והקופסה ≈ {wetKcal} קלוריות ({src}). גודל הגרגרים משנה מעט את ספירת הכפות — אם {n} עולה או יורד במשקל, התאימו במנה אחת ובדקו את המדריך על השקית/קופסה או שאלו את הווטרינר.";L.he.feedTypical="אוכל רגיל — הקישו על המותג למטה למספרים שלו";L.he.feedBrandSrc="המותג שלכם למעלה";L.he.feedJump="🥄 כמה זו מנה אחת? מדדו פעם אחת וחשבו ←";
+L.es.feedTitle="🤖 Comedero Automático — ¿cuánto es 1 porción?";L.es.feedSub="Nadie puede saberlo desde fuera — cada comedero es diferente. Mide UNA porción, una sola vez, y la app hace las cuentas por ti:";L.es.feedSteps=["<b>1.</b> Pon una taza o cuenco vacío debajo del comedero.","<b>2.</b> Pulsa el botón de alimentación manual UNA vez — sale 1 porción.","<b>3.</b> Cuéntala con una cuchara de cocina: ¿cuántas cucharadas rasas? (16 cucharadas = 1 taza.) O pésala en gramos si tienes báscula de cocina."];L.es.feedOne="🥄 1 porción =";L.es.feedUnitT="cucharadas";L.es.feedUnitG="gramos";L.es.feedPerDay="🤖 Porciones por día (total de todo el día)";L.es.feedWet="🥫 Latas húmedas por día";L.es.feedSmallCan="Lata pequeña 3 oz";L.es.feedLargeCan="Lata grande 5.5 oz";L.es.feedExample="Solo un ejemplo — cambia los números por tu medida:";L.es.feedYours="Tu comedero:";L.es.feedMeasureFirst="Mide 1 porción con una cuchara y escríbela arriba 👆";L.es.feedPortionWord="1 porción";L.es.feedPortionsWord="porciones/día";L.es.feedDryCal="seca";L.es.feedTotalDay="Total ≈ {cal} calorías/día";L.es.feedNeeds="{n} necesita ≈ {cal} calorías/día";L.es.feedGood="✅ Bien — cerca de lo que {n} necesita. ¡Sigue así!";L.es.feedTooMuch="⚠️ Demasiado — unas {d} calorías de más. Prueba unas {p} porciones/día en su lugar.";L.es.feedTooLittle="⚠️ Muy poco — unas {d} calorías de menos. Prueba unas {p} porciones/día en su lugar.";L.es.feedWetAlone="⚠️ La comida húmeda sola ya es demasiado — da menos húmeda, o 0 porciones secas.";L.es.feedNote="Aproximado: comida seca ≈ {dryKcal} cal/taza y la lata ≈ {wetKcal} cal ({src}). El tamaño de la croqueta cambia un poco la cuenta de cucharas — si {n} sube o baja de peso, ajusta 1 porción y revisa la guía de la bolsa/lata o pregunta a tu veterinario.";L.es.feedTypical="comida típica — toca tu marca abajo para sus números";L.es.feedBrandSrc="tu marca arriba";L.es.feedJump="🥄 ¿Cuánto es 1 porción? Mide una vez y calcula →";
+/* Sheba is not a can: a twin-pack of two joined 1.32 oz plastic tray
+   halves you snap apart — amounts are counted in tray halves */
+L.en.tray1="tray half";L.en.trays="tray halves";L.en.trayNote="Twin-pack: two 1.32 oz plastic tray halves joined together — snap one half off. Not a can.";L.en.whyTitleTray="💡 Why wet only looks like so many tray halves:";L.en.whyWetTray="Each tray half ({size}) is only about {canCal} calories. Two halves are joined in one twin-pack. {n} needs about {cal} calories for the whole day, so wet food ONLY = about {cans} {canWord} total all day — NOT {cans} at one meal! Split it: {meal} in the morning + {meal} in the evening.";L.en.feedWetTray="🍱 Wet tray halves per day";L.en.feedTraySize="Tray half 1.32 oz";L.en.feedNoteTray="Approximate: dry food ≈ {dryKcal} cal/cup and each tray half ≈ {wetKcal} cal ({src}). Kibble size changes the spoon count a little — if {n} gains or loses weight, adjust by 1 portion and check the package guide or ask your vet.";L.en.warnBodyTray="These amounts are approximate only. Always check the feeding guide on your bag or tray package, and ask your vet — every cat is different. Treats count too: if you give treats, give a little less dinner.";
+L.tr.tray1="tepsi yarısı";L.tr.trays="tepsi yarısı";L.tr.trayNote="İkili paket: birbirine bağlı iki 1.32 oz plastik tepsi yarısı — bir yarıyı koparıp ayırın. Kutu değil.";L.tr.whyTitleTray="💡 Sadece yaş neden bu kadar çok tepsi yarısı görünüyor:";L.tr.whyWetTray="Her tepsi yarısı ({size}) sadece yaklaşık {canCal} kalori. İki yarı tek ikili pakette birbirine bağlıdır. {n} bütün gün için yaklaşık {cal} kaloriye ihtiyaç duyar, yani SADECE yaş mama = bütün gün toplam yaklaşık {cans} {canWord} — tek öğünde {cans} DEĞİL! Bölün: sabah {meal} + akşam {meal}.";L.tr.feedWetTray="🍱 Günde yaş mama tepsi yarısı";L.tr.feedTraySize="Tepsi yarısı 1.32 oz";L.tr.feedNoteTray="Yaklaşık: kuru mama ≈ {dryKcal} kalori/su bardağı ve her tepsi yarısı ≈ {wetKcal} kalori ({src}). Mama tanesi büyüklüğü kaşık sayısını biraz değiştirir — {n} kilo alır veya verirse 1 porsiyon ayarlayın ve paket rehberine bakın veya veterinerinize sorun.";L.tr.warnBodyTray="Bu miktarlar sadece yaklaşıktır. Her zaman torbanızdaki veya tepsi paketinizdeki besleme rehberine bakın ve veterinerinize sorun — her kedi farklıdır. Ödüller de sayılır: ödül verirseniz akşam yemeğini biraz azaltın.";
+L.he.tray1="חצי מגש";L.he.trays="חצאי מגש";L.he.trayNote="מארז זוגי: שני חצאי מגש פלסטיק של 1.32 oz מחוברים יחד — שוברים חצי אחד. לא קופסה.";L.he.whyTitleTray="💡 למה רטוב בלבד נראה כמו כל כך הרבה חצאי מגש:";L.he.whyWetTray="כל חצי מגש ({size}) הוא רק בערך {canCal} קלוריות. שני חצאים מחוברים במארז זוגי אחד. {n} צריך בערך {cal} קלוריות ליום שלם, אז אוכל רטוב בלבד = בערך {cans} {canWord} בסך הכול כל היום — לא {cans} בארוחה אחת! חלקו: {meal} בבוקר + {meal} בערב.";L.he.feedWetTray="🍱 חצאי מגש רטוב ליום";L.he.feedTraySize="חצי מגש 1.32 oz";L.he.feedNoteTray="בערך: אוכל יבש ≈ {dryKcal} קלוריות/כוס וכל חצי מגש ≈ {wetKcal} קלוריות ({src}). גודל הגרגרים משנה מעט את ספירת הכפות — אם {n} עולה או יורד במשקל, התאימו במנה אחת ובדקו את המדריך על האריזה או שאלו את הווטרינר.";L.he.warnBodyTray="הכמויות האלה הן בערך בלבד. תמיד בדקו את מדריך ההאכלה על השקית או על אריזת המגש, ושאלו את הווטרינר — כל חתול שונה. גם חטיפים נחשבים: אם נותנים חטיפים, תנו קצת פחות ארוחת ערב.";
+L.es.tray1="mitad de bandeja";L.es.trays="mitades de bandeja";L.es.trayNote="Paquete doble: dos mitades de bandeja de plástico de 1.32 oz unidas — separa una mitad. No es una lata.";L.es.whyTitleTray="💡 Por qué solo húmeda parece tantas mitades de bandeja:";L.es.whyWetTray="Cada mitad de bandeja ({size}) tiene solo unas {canCal} calorías. Dos mitades vienen unidas en un paquete doble. {n} necesita unas {cal} calorías para todo el día, así que comida húmeda SOLA = unas {cans} {canWord} en total todo el día — ¡NO {cans} en una sola comida! Divídelo: {meal} en la mañana + {meal} en la noche.";L.es.feedWetTray="🍱 Mitades de bandeja húmeda por día";L.es.feedTraySize="Mitad de bandeja 1.32 oz";L.es.feedNoteTray="Aproximado: comida seca ≈ {dryKcal} cal/taza y cada mitad de bandeja ≈ {wetKcal} cal ({src}). El tamaño de la croqueta cambia un poco la cuenta de cucharas — si {n} sube o baja de peso, ajusta 1 porción y revisa la guía del paquete o pregunta a tu veterinario.";L.es.warnBodyTray="Estas cantidades son solo aproximadas. Revisa siempre la guía en tu bolsa o paquete de bandejas, y pregunta a tu veterinario — cada gato es diferente. Los premios también cuentan: si das premios, da un poco menos de cena.";
+/* compact auto feeder: short text only — one instruction line,
+   short labels, short result (same math, far less to read) */
+L.en.feedTitle="🤖 Auto Feeder — 1 portion = ?";L.en.feedSub="Every feeder is different. Measure 1 portion once:";L.en.feedSteps=["Cup under feeder → press manual feed <b>once</b> → count level tablespoons (16 = 1 cup), or weigh in grams."];L.en.feedPerDay="🤖 Portions / day";L.en.feedExample="Example — type your measure:";L.en.feedGood="✅ Good — close to what {n} needs!";L.en.feedTooMuch="⚠️ Too much (+{d} cal). Try ≈{p} portions/day.";L.en.feedTooLittle="⚠️ Too little (−{d} cal). Try ≈{p} portions/day.";L.en.feedWetAlone="⚠️ Wet alone is already over — less wet, or 0 dry.";L.en.feedNote="Approx: dry ≈{dryKcal} cal/cup, can ≈{wetKcal} cal ({src}). Check the bag/can guide or your vet.";L.en.feedNoteTray="Approx: dry ≈{dryKcal} cal/cup, tray half ≈{wetKcal} cal ({src}). Check the package guide or your vet.";L.en.feedTypical="typical food — tap your brand in the Brands tab";L.en.feedJump="🥄 1 portion = ? Calculate →";
+L.tr.feedTitle="🤖 Otomatik Mama — 1 porsiyon = ?";L.tr.feedSub="Her mama kabı farklıdır. 1 porsiyonu bir kez ölçün:";L.tr.feedSteps=["Altına kap koyun → manuel beslemeye <b>bir kez</b> basın → silme yemek kaşığı sayın (16 = 1 su bardağı) veya gramla tartın."];L.tr.feedPerDay="🤖 Porsiyon / gün";L.tr.feedExample="Örnek — kendi ölçünüzü yazın:";L.tr.feedGood="✅ İyi — {n} ihtiyacına yakın!";L.tr.feedTooMuch="⚠️ Fazla (+{d} kalori). ≈{p} porsiyon/gün deneyin.";L.tr.feedTooLittle="⚠️ Az (−{d} kalori). ≈{p} porsiyon/gün deneyin.";L.tr.feedWetAlone="⚠️ Yaş mama tek başına fazla — daha az yaş veya 0 kuru.";L.tr.feedNote="Yaklaşık: kuru ≈{dryKcal} kalori/su bardağı, kutu ≈{wetKcal} kalori ({src}). Torba/kutu rehberine bakın veya veterinerinize sorun.";L.tr.feedNoteTray="Yaklaşık: kuru ≈{dryKcal} kalori/su bardağı, tepsi yarısı ≈{wetKcal} kalori ({src}). Paket rehberine bakın veya veterinerinize sorun.";L.tr.feedTypical="tipik mama — Markalar sekmesinden markanızı seçin";L.tr.feedJump="🥄 1 porsiyon = ? Hesapla →";
+L.he.feedTitle="🤖 מאכיל אוטומטי — מנה אחת = ?";L.he.feedSub="כל מאכיל שונה. מדדו מנה אחת פעם אחת:";L.he.feedSteps=["כוס מתחת למאכיל ← לחצו האכלה ידנית <b>פעם אחת</b> ← ספרו כפות שטוחות (16 = כוס אחת), או שקלו בגרמים."];L.he.feedPerDay="🤖 מנות / יום";L.he.feedExample="דוגמה — כתבו את המדידה שלכם:";L.he.feedGood="✅ טוב — קרוב למה ש{n} צריך!";L.he.feedTooMuch="⚠️ יותר מדי (+{d} קלוריות). נסו ≈{p} מנות/יום.";L.he.feedTooLittle="⚠️ מעט מדי (−{d} קלוריות). נסו ≈{p} מנות/יום.";L.he.feedWetAlone="⚠️ הרטוב לבדו כבר מעל — פחות רטוב, או 0 יבש.";L.he.feedNote="בערך: יבש ≈{dryKcal} קלוריות/כוס, קופסה ≈{wetKcal} קלוריות ({src}). בדקו את המדריך על השקית/קופסה או שאלו את הווטרינר.";L.he.feedNoteTray="בערך: יבש ≈{dryKcal} קלוריות/כוס, חצי מגש ≈{wetKcal} קלוריות ({src}). בדקו את המדריך על האריזה או שאלו את הווטרינר.";L.he.feedTypical="אוכל רגיל — הקישו על המותג בלשונית המותגים";L.he.feedJump="🥄 מנה אחת = ? חשבו ←";
+L.es.feedTitle="🤖 Comedero Automático — 1 porción = ?";L.es.feedSub="Cada comedero es diferente. Mide 1 porción una vez:";L.es.feedSteps=["Taza debajo → pulsa alimentación manual <b>una vez</b> → cuenta cucharadas rasas (16 = 1 taza), o pesa en gramos."];L.es.feedPerDay="🤖 Porciones / día";L.es.feedExample="Ejemplo — escribe tu medida:";L.es.feedGood="✅ Bien — cerca de lo que {n} necesita.";L.es.feedTooMuch="⚠️ Demasiado (+{d} cal). Prueba ≈{p} porciones/día.";L.es.feedTooLittle="⚠️ Muy poco (−{d} cal). Prueba ≈{p} porciones/día.";L.es.feedWetAlone="⚠️ La húmeda sola ya es demasiado — menos húmeda, o 0 seca.";L.es.feedNote="Aprox: seca ≈{dryKcal} cal/taza, lata ≈{wetKcal} cal ({src}). Revisa la guía de la bolsa/lata o pregunta a tu veterinario.";L.es.feedNoteTray="Aprox: seca ≈{dryKcal} cal/taza, mitad de bandeja ≈{wetKcal} cal ({src}). Revisa la guía del paquete o pregunta a tu veterinario.";L.es.feedTypical="comida típica — toca tu marca en la pestaña Marcas";L.es.feedJump="🥄 1 porción = ? Calcular →";
+/* brand packaging audit: wet food is not always a can — twin trays
+   (Sheba/Nutro), single trays, pouches, cartons, cups, fresh packs.
+   All brand calories are approximate, rounded — package label wins. */
+L.en.unitWords={can:["can","cans"],twin:["tray half","tray halves"],tray:["tray","trays"],pouch:["pouch","pouches"],carton:["carton","cartons"],cup:["cup","cups"],pack:["pack","packs"]};
+L.tr.unitWords={can:["kutu","kutu"],twin:["tepsi yarısı","tepsi yarısı"],tray:["tepsi","tepsi"],pouch:["poşet","poşet"],carton:["karton","karton"],cup:["kap","kap"],pack:["paket","paket"]};
+L.he.unitWords={can:["קופסה","קופסאות"],twin:["חצי מגש","חצאי מגש"],tray:["מגש","מגשים"],pouch:["שקית","שקיות"],carton:["קרטון","קרטונים"],cup:["גביע","גביעים"],pack:["חבילה","חבילות"]};
+L.es.unitWords={can:["lata","latas"],twin:["mitad de bandeja","mitades de bandeja"],tray:["bandeja","bandejas"],pouch:["bolsita","bolsitas"],carton:["cartón","cartones"],cup:["tarrina","tarrinas"],pack:["paquete","paquetes"]};
+L.en.whyTitleUnit="💡 Why wet only looks like so many {units}:";L.en.whyWetUnit="Each {unit}{size} is only about {canCal} calories. {n} needs about {cal} calories for the whole day, so wet food ONLY = about {cans} {canWord} total all day — NOT {cans} at one meal! Split it: {meal} in the morning + {meal} in the evening.";L.en.fdNote="❄️ Freeze-dried: a cup is light, so more cups. Approx — check the bag.";L.en.brandSub="Tap your brand. ≈ Approx amounts for a {w} lb cat, whole day total — package label wins.";L.en.brandNote="≈ Approx only — every flavor differs. Check the package label. Fresh water always 💧";L.en.warnBody="These amounts are approximate only. Always check the feeding guide on your package, and ask your vet — every cat is different. Some wet foods are complementary/topper only — the label must say complete. Treats count too: if you give treats, give a little less dinner.";L.en.feedWetUnit="🍱 Wet {units} per day";L.en.feedNoteUnit="Approx: dry ≈{dryKcal} cal/cup, each {unit} ≈{wetKcal} cal ({src}). Check the package guide or your vet.";
+L.tr.whyTitleUnit="💡 Sadece yaş neden bu kadar çok {units} görünüyor:";L.tr.whyWetUnit="Her {unit}{size} sadece yaklaşık {canCal} kalori. {n} bütün gün için yaklaşık {cal} kaloriye ihtiyaç duyar, yani SADECE yaş mama = bütün gün toplam yaklaşık {cans} {canWord} — tek öğünde {cans} DEĞİL! Bölün: sabah {meal} + akşam {meal}.";L.tr.fdNote="❄️ Dondurularak kurutulmuş: bir su bardağı hafiftir, o yüzden daha çok bardak. Yaklaşık — torbaya bakın.";L.tr.brandSub="Markanıza dokunun. {w} lb kedi için ≈ yaklaşık miktarlar, bütün gün toplamı — paket etiketi geçerlidir.";L.tr.brandNote="≈ Sadece yaklaşık — her çeşit farklıdır. Paket etiketine bakın. Her zaman taze su 💧";L.tr.warnBody="Bu miktarlar sadece yaklaşıktır. Her zaman paketinizdeki besleme rehberine bakın ve veterinerinize sorun — her kedi farklıdır. Bazı yaş mamalar sadece tamamlayıcıdır — etikette tam mama yazmalıdır. Ödüller de sayılır: ödül verirseniz akşam yemeğini biraz azaltın.";L.tr.feedWetUnit="🍱 Günde yaş mama {units}";L.tr.feedNoteUnit="Yaklaşık: kuru ≈{dryKcal} kalori/su bardağı, her {unit} ≈{wetKcal} kalori ({src}). Paket rehberine bakın veya veterinerinize sorun.";
+L.he.whyTitleUnit="💡 למה רטוב בלבד נראה כמו כל כך הרבה {units}:";L.he.whyWetUnit="כל {unit}{size} הוא רק בערך {canCal} קלוריות. {n} צריך בערך {cal} קלוריות ליום שלם, אז אוכל רטוב בלבד = בערך {cans} {canWord} בסך הכול כל היום — לא {cans} בארוחה אחת! חלקו: {meal} בבוקר + {meal} בערב.";L.he.fdNote="❄️ מיובש בהקפאה: כוס היא קלה, אז יותר כוסות. בערך — בדקו את השקית.";L.he.brandSub="הקישו על המותג שלכם. כמויות ≈ בערך לחתול של {w} lb, סך הכול ליום שלם — התווית על האריזה קובעת.";L.he.brandNote="≈ בערך בלבד — כל טעם שונה. בדקו את התווית על האריזה. תמיד מים טריים 💧";L.he.warnBody="הכמויות האלה הן בערך בלבד. תמיד בדקו את מדריך ההאכלה על האריזה, ושאלו את הווטרינר — כל חתול שונה. חלק מהאוכל הרטוב הוא משלים בלבד — על התווית חייב להיות כתוב מלא. גם חטיפים נחשבים: אם נותנים חטיפים, תנו קצת פחות ארוחת ערב.";L.he.feedWetUnit="🍱 {units} רטוב ליום";L.he.feedNoteUnit="בערך: יבש ≈{dryKcal} קלוריות/כוס, כל {unit} ≈{wetKcal} קלוריות ({src}). בדקו את המדריך על האריזה או שאלו את הווטרינר.";
+L.es.whyTitleUnit="💡 Por qué solo húmeda parece tantas {units}:";L.es.whyWetUnit="Cada {unit}{size} tiene solo unas {canCal} calorías. {n} necesita unas {cal} calorías para todo el día, así que comida húmeda SOLA = unas {cans} {canWord} en total todo el día — ¡NO {cans} en una sola comida! Divídelo: {meal} en la mañana + {meal} en la noche.";L.es.fdNote="❄️ Liofilizado: una taza pesa poco, por eso más tazas. Aprox — revisa la bolsa.";L.es.brandSub="Toca tu marca. Cantidades ≈ aprox. para un gato de {w} lb, total de todo el día — manda la etiqueta del paquete.";L.es.brandNote="≈ Solo aproximado — cada sabor es diferente. Revisa la etiqueta del paquete. Agua fresca siempre 💧";L.es.warnBody="Estas cantidades son solo aproximadas. Revisa siempre la guía en tu paquete, y pregunta a tu veterinario — cada gato es diferente. Algunas comidas húmedas son solo complementarias — la etiqueta debe decir completa. Los premios también cuentan: si das premios, da un poco menos de cena.";L.es.feedWetUnit="🍱 {units} de húmeda por día";L.es.feedNoteUnit="Aprox: seca ≈{dryKcal} cal/taza, cada {unit} ≈{wetKcal} cal ({src}). Revisa la guía del paquete o pregunta a tu veterinario.";
+var lang="en",t=L.en;
+var chipIcons=["🍽️","💧","🧹","🧶","🪮","💊"],chipDone=[0,0,0,0,0,0];
+var foodIcons=["🍗","🦃","🥩","🍖","🍣","🥚","🎃","🥕","🫛","🫐","🍌","🫘","🍠","🍎","🐟","🧀","🥣","🥛","🍿","🍞","🍰","🥑","🥓","🍫","☕","🧅","🍇","🍺","🍬","🌰","🥖","🦴","🌸"];
+var foodStatus=["safe","safe","safe","safe","safe","safe","safe","safe","safe","safe","safe","safe","safe","safe","caution","caution","caution","caution","caution","caution","caution","caution","caution","danger","danger","danger","danger","danger","danger","danger","danger","danger","danger"];
+/* famous brands (100): APPROXIMATE typical kcal per cup of dry / per
+   wet package, rounded — flavors differ, package label wins.
+   Packaging audited like Sheba: unit is the real package (twin tray
+   halves, tray, pouch, carton, cup, fresh pack), not always a can.
+   fd:1 = freeze-dried, a cup is light (~210-230 kcal/cup, not ~500). */
+var brands=[
+ {name:"4health",icon:"🐾",dryKcal:380,wetKcal:170,can:"5.5 oz"},
+ {name:"9Lives",icon:"🐾",dryKcal:330,wetKcal:170,can:"5.5 oz"},
+ {name:"Abound",icon:"🐾",dryKcal:360,wetKcal:90,can:"3 oz"},
+ {name:"Acana",icon:"🌲",dryKcal:460,wetKcal:180,can:"5.5 oz"},
+ {name:"Addiction",icon:"🐾",dryKcal:420,wetKcal:90,can:"3 oz"},
+ {name:"Almo Nature",icon:"🐾",dryKcal:400,wetKcal:70,can:"2.5 oz"},
+ {name:"American Journey",icon:"🐾",dryKcal:410,wetKcal:90,can:"3 oz"},
+ {name:"Annamaet",icon:"🐾",dryKcal:440,wetKcal:0,can:""},
+ {name:"Applaws",icon:"🐾",dryKcal:380,wetKcal:60,can:"2.5 oz"},
+ {name:"Authority",icon:"🐾",dryKcal:380,wetKcal:90,can:"3 oz"},
+ {name:"AvoDerm",icon:"🐾",dryKcal:380,wetKcal:170,can:"5.5 oz"},
+ {name:"BFF (Weruva)",icon:"🐾",dryKcal:0,wetKcal:70,can:"3 oz"},
+ {name:"Beyond (Purina)",icon:"🐾",dryKcal:430,wetKcal:90,can:"3 oz"},
+ {name:"Blackwood",icon:"🐾",dryKcal:430,wetKcal:0,can:""},
+ {name:"Blue Buffalo",icon:"🦬",dryKcal:440,wetKcal:170,can:"5.5 oz"},
+ {name:"Boreal",icon:"🐾",dryKcal:450,wetKcal:90,can:"3 oz"},
+ {name:"Canidae",icon:"🐾",dryKcal:450,wetKcal:90,can:"3 oz"},
+ {name:"Castor & Pollux",icon:"🐾",dryKcal:420,wetKcal:90,can:"3 oz"},
+ {name:"Cat Chow (Purina)",icon:"🐾",dryKcal:350,wetKcal:0,can:""},
+ {name:"Catit",icon:"🐾",dryKcal:400,wetKcal:70,can:"3.4 oz",unit:"carton"},
+ {name:"Crave",icon:"🐾",dryKcal:450,wetKcal:80,can:"2.6 oz"},
+ {name:"Dave's Pet Food",icon:"🐾",dryKcal:400,wetKcal:90,can:"3 oz"},
+ {name:"Diamond Naturals",icon:"🐾",dryKcal:400,wetKcal:170,can:"5.5 oz"},
+ {name:"Dr. Elsey's",icon:"🐾",dryKcal:550,wetKcal:0,can:""},
+ {name:"Dr. Marty",icon:"🐾",dryKcal:220,wetKcal:0,can:"",fd:1},
+ {name:"Earthborn Holistic",icon:"🐾",dryKcal:430,wetKcal:90,can:"3 oz"},
+ {name:"Essence",icon:"🐾",dryKcal:450,wetKcal:90,can:"3 oz"},
+ {name:"Eukanuba",icon:"🐾",dryKcal:430,wetKcal:90,can:"3 oz"},
+ {name:"Fancy Feast",icon:"✨",dryKcal:0,wetKcal:90,can:"3 oz"},
+ {name:"Feline Caviar",icon:"🐾",dryKcal:430,wetKcal:0,can:""},
+ {name:"Feline Natural",icon:"🐾",dryKcal:220,wetKcal:90,can:"3 oz",fd:1},
+ {name:"FirstMate",icon:"🐾",dryKcal:460,wetKcal:90,can:"3 oz"},
+ {name:"Friskies",icon:"🐟",dryKcal:360,wetKcal:170,can:"5.5 oz"},
+ {name:"Fromm",icon:"🐾",dryKcal:430,wetKcal:90,can:"3 oz"},
+ {name:"Fussie Cat",icon:"🐾",dryKcal:400,wetKcal:70,can:"2.8 oz"},
+ {name:"Go! (Petcurean)",icon:"🐾",dryKcal:460,wetKcal:180,can:"6.4 oz",unit:"carton"},
+ {name:"Grandma Mae's",icon:"🐾",dryKcal:420,wetKcal:90,can:"3 oz"},
+ {name:"Halo",icon:"🐾",dryKcal:400,wetKcal:90,can:"3 oz"},
+ {name:"Hill's Science Diet",icon:"🔬",dryKcal:360,wetKcal:170,can:"5.5 oz"},
+ {name:"Hound & Gatos",icon:"🐾",dryKcal:0,wetKcal:170,can:"5.5 oz"},
+ {name:"Iams",icon:"🧡",dryKcal:370,wetKcal:85,can:"3 oz"},
+ {name:"Identity",icon:"🐾",dryKcal:0,wetKcal:90,can:"3 oz"},
+ {name:"Instinct",icon:"🐾",dryKcal:480,wetKcal:90,can:"3 oz"},
+ {name:"Kasiks",icon:"🐾",dryKcal:440,wetKcal:180,can:"5.5 oz"},
+ {name:"Kit & Kaboodle",icon:"🐾",dryKcal:340,wetKcal:0,can:""},
+ {name:"Kitzy",icon:"🐾",dryKcal:380,wetKcal:90,can:"3 oz"},
+ {name:"Koha",icon:"🐾",dryKcal:0,wetKcal:90,can:"3 oz"},
+ {name:"Kirkland Signature",icon:"🐾",dryKcal:380,wetKcal:120,can:"3.5 oz",unit:"tray"},
+ {name:"Lotus",icon:"🐾",dryKcal:400,wetKcal:80,can:"2.75 oz"},
+ {name:"Love, Nala",icon:"🐾",dryKcal:0,wetKcal:80,can:"2.8 oz"},
+ {name:"Meow (NZ Natural)",icon:"🐾",dryKcal:220,wetKcal:0,can:"",fd:1},
+ {name:"Meow Mix",icon:"🎵",dryKcal:340,wetKcal:90,can:"2.75 oz",unit:"cup"},
+ {name:"Member's Mark",icon:"🐾",dryKcal:380,wetKcal:170,can:"5.5 oz"},
+ {name:"Merrick",icon:"🐾",dryKcal:420,wetKcal:90,can:"3 oz"},
+ {name:"Muse (Purina)",icon:"🐾",dryKcal:0,wetKcal:80,can:"3 oz"},
+ {name:"Natural Balance",icon:"🐾",dryKcal:400,wetKcal:170,can:"5.5 oz"},
+ {name:"Nom Nom (fresh)",icon:"🐾",dryKcal:0,wetKcal:220,can:"pack"},
+ {name:"Northwest Naturals",icon:"🐾",dryKcal:230,wetKcal:0,can:"",fd:1},
+ {name:"Nulo",icon:"🐾",dryKcal:450,wetKcal:90,can:"3 oz"},
+ {name:"Nutro",icon:"🐾",dryKcal:390,wetKcal:40,can:"1.32 oz",unit:"twin"},
+ {name:"Open Farm",icon:"🐾",dryKcal:460,wetKcal:150,can:"5.5 oz",unit:"carton"},
+ {name:"Orijen",icon:"🐺",dryKcal:460,wetKcal:180,can:"5.5 oz"},
+ {name:"Petcurean",icon:"🐾",dryKcal:450,wetKcal:180,can:"6.4 oz",unit:"carton"},
+ {name:"Precise",icon:"🐾",dryKcal:420,wetKcal:170,can:"5.5 oz"},
+ {name:"Purina ONE",icon:"🐾",dryKcal:420,wetKcal:90,can:"3 oz"},
+ {name:"Purina Pro Plan",icon:"🐾",dryKcal:460,wetKcal:90,can:"3 oz"},
+ {name:"Rachael Ray Nutrish",icon:"🐾",dryKcal:380,wetKcal:80,can:"2.8 oz",unit:"cup"},
+ {name:"Rawz",icon:"🐾",dryKcal:450,wetKcal:90,can:"3 oz"},
+ {name:"Redbarn",icon:"🐾",dryKcal:450,wetKcal:90,can:"3 oz"},
+ {name:"Redford Naturals",icon:"🐾",dryKcal:400,wetKcal:90,can:"3 oz"},
+ {name:"Reveal",icon:"🐾",dryKcal:0,wetKcal:60,can:"2.5 oz"},
+ {name:"Royal Canin",icon:"👑",dryKcal:330,wetKcal:80,can:"3 oz"},
+ {name:"Now Fresh",icon:"🐾",dryKcal:420,wetKcal:170,can:"6.4 oz",unit:"carton"},
+ {name:"Schesir",icon:"🐾",dryKcal:400,wetKcal:60,can:"2.5 oz"},
+ {name:"Sheba",icon:"💎",dryKcal:0,wetKcal:35,can:"1.32 oz",unit:"twin"},
+ {name:"Simply Nourish",icon:"🐾",dryKcal:390,wetKcal:90,can:"3 oz"},
+ {name:"Smalls (fresh)",icon:"🐾",dryKcal:0,wetKcal:220,can:"pack"},
+ {name:"Solid Gold",icon:"🐾",dryKcal:420,wetKcal:90,can:"3 oz"},
+ {name:"Soulistic",icon:"🐾",dryKcal:0,wetKcal:80,can:"3 oz"},
+ {name:"Special Kitty",icon:"🐾",dryKcal:330,wetKcal:170,can:"5.5 oz"},
+ {name:"Sportmix",icon:"🐾",dryKcal:340,wetKcal:0,can:""},
+ {name:"Stella & Chewy's",icon:"🐾",dryKcal:210,wetKcal:90,can:"3 oz",fd:1},
+ {name:"Summit",icon:"🐾",dryKcal:420,wetKcal:0,can:""},
+ {name:"Taste of the Wild",icon:"🐾",dryKcal:390,wetKcal:90,can:"3 oz"},
+ {name:"Tiki Cat",icon:"🌺",dryKcal:450,wetKcal:70,can:"2.8 oz"},
+ {name:"Tony's",icon:"🐾",dryKcal:350,wetKcal:0,can:""},
+ {name:"Ultra",icon:"🐾",dryKcal:400,wetKcal:90,can:"3 oz"},
+ {name:"Verus",icon:"🐾",dryKcal:420,wetKcal:90,can:"3 oz"},
+ {name:"Victor",icon:"🐾",dryKcal:460,wetKcal:170,can:"5.5 oz"},
+ {name:"Vital Essentials",icon:"🐾",dryKcal:230,wetKcal:0,can:"",fd:1},
+ {name:"Wellness",icon:"🐾",dryKcal:430,wetKcal:170,can:"5.5 oz"},
+ {name:"Weruva",icon:"🐾",dryKcal:0,wetKcal:90,can:"3 oz"},
+ {name:"Whiskas",icon:"😺",dryKcal:330,wetKcal:60,can:"3 oz",unit:"pouch"},
+ {name:"Whole Paws",icon:"🐾",dryKcal:380,wetKcal:90,can:"3 oz"},
+ {name:"WholeHearted",icon:"🐾",dryKcal:400,wetKcal:90,can:"3 oz"},
+ {name:"Wildology",icon:"🐾",dryKcal:400,wetKcal:90,can:"3 oz"},
+ {name:"Wysong",icon:"🐾",dryKcal:470,wetKcal:90,can:"3 oz"},
+ {name:"Young Again",icon:"🐾",dryKcal:600,wetKcal:0,can:""},
+ {name:"Zignature",icon:"🐾",dryKcal:430,wetKcal:90,can:"3 oz"},
+ {name:"Ziwi Peak",icon:"🐾",dryKcal:480,wetKcal:90,can:"3 oz"}
+];
+brands.sort(function(a,b){return a.name.localeCompare(b.name)});
+var treats=[
+ {name:"Delectables Squeeze Up",icon:"🥄",kcal:12,unit:"pouches",cat:0},
+ {name:"Inaba Churu",icon:"🍦",kcal:6,unit:"tubes",cat:0},
+ {name:"Catit Creamy",icon:"🍦",kcal:15,unit:"tubes",cat:0},
+ {name:"Tiki Cat Stix",icon:"🌺",kcal:9,unit:"tubes",cat:0},
+ {name:"Temptations",icon:"🍬",kcal:2,unit:"pieces",cat:1},
+ {name:"Whiskas Temptations",icon:"😺",kcal:2,unit:"pieces",cat:1},
+ {name:"Party Mix",icon:"🎉",kcal:1.3,unit:"pieces",cat:1},
+ {name:"Bonkers",icon:"😻",kcal:2,unit:"pieces",cat:1},
+ {name:"Blue Buffalo Bursts",icon:"🫐",kcal:3,unit:"pieces",cat:1},
+ {name:"Greenies Feline",icon:"🦷",kcal:1.5,unit:"pieces",cat:2},
+ {name:"Feline Greenies",icon:"🦷",kcal:1.5,unit:"pieces",cat:2},
+ {name:"Dental treats",icon:"🦷",kcal:1.5,unit:"pieces",cat:2},
+ {name:"PureBites",icon:"🍗",kcal:3,unit:"pieces",cat:3},
+ {name:"Vital Essentials",icon:"❄️",kcal:3,unit:"pieces",cat:3}
+];
+var selTreat=0;
+
+var selBrand=0,updFwRef=null,brandPicked=false,foodTab="brands";
+/* auto feeder portion helper state (example numbers until measured) */
+var feederAmt=2,feederUnit="tbsp",feederPortions=4,feederWetCans=1,feederCanSize="small",feederTouched=false;
+var careIcons=["🩺","💉","🪲","💊","🏠"],careDates=[null,null,null,null,null];
+var taskDates=[null,null,null,null,null,null];
+var weightLog=[],reminders=[],selFood=-1,openPanel=-1,latestWeight=10,actIdx=0,litterVisits=0,photoUploaded=false;
+var seenWhere="",savedPhoto="";
+
+/* ---- on-phone saving: everything this person enters stays on this
+   phone only (name, photo, today's taps, care dates, weight history,
+   reminders, feeder numbers, brand, language) and is still here when
+   the app is opened again from the home screen. Nothing is sent
+   anywhere. Today's taps and litter visits start fresh each new day. */
+var STORE_KEY="cocoCats.v1";
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function isoOrNull(d){return d?new Date(d).toISOString():null}
+function dateOrNull(v){if(!v)return null;var d=new Date(v);return isNaN(d)?null:d}
+function saveState(){
+ try{
+  localStorage.setItem(STORE_KEY,JSON.stringify({
+   v:1,lang:lang,name:catName(),photo:savedPhoto,day:todayKey(),
+   chipDone:chipDone,litterVisits:litterVisits,
+   careDates:careDates.map(isoOrNull),taskDates:taskDates.map(isoOrNull),
+   seenWhere:seenWhere,
+   weightLog:weightLog.map(function(x){return{lb:x.lb,date:isoOrNull(x.date)}}),
+   latestWeight:latestWeight,
+   reminders:reminders.map(function(r){return{text:r.text,date:isoOrNull(r.date)}}),
+   feederAmt:feederAmt,feederUnit:feederUnit,feederPortions:feederPortions,
+   feederWetCans:feederWetCans,feederCanSize:feederCanSize,feederTouched:feederTouched,
+   selBrand:selBrand,brandPicked:brandPicked,selTreat:selTreat,
+   actIdx:actIdx,foodTab:foodTab
+  }));
+ }catch(e){/* private browsing / full storage: app still works this visit */}
+}
+function loadState(){
+ var raw=null;
+ try{raw=localStorage.getItem(STORE_KEY)}catch(e){}
+ if(!raw)return;
+ var d=null;try{d=JSON.parse(raw)}catch(e){return}
+ if(!d||d.v!==1)return;
+ if(L[d.lang]){lang=d.lang;t=L[lang]}
+ if(d.name)$("catName").value=String(d.name).slice(0,24);
+ if(d.photo&&String(d.photo).indexOf("data:image/")===0){
+  savedPhoto=d.photo;$("catPic").src=savedPhoto;photoUploaded=true;
+ }
+ if(d.day===todayKey()){
+  if(Array.isArray(d.chipDone))chipDone=d.chipDone.slice(0,6).map(function(x){return x?1:0});
+  while(chipDone.length<6)chipDone.push(0);
+  litterVisits=Math.min(50,Math.max(0,+d.litterVisits||0));
+ }
+ if(Array.isArray(d.careDates))careDates=d.careDates.slice(0,5).map(dateOrNull);
+ while(careDates.length<5)careDates.push(null);
+ if(Array.isArray(d.taskDates))taskDates=d.taskDates.slice(0,6).map(dateOrNull);
+ while(taskDates.length<6)taskDates.push(null);
+ seenWhere=String(d.seenWhere||"").slice(0,80);
+ if(Array.isArray(d.weightLog))weightLog=d.weightLog.filter(function(x){
+  return x&&+x.lb>=1&&+x.lb<=40&&dateOrNull(x.date);
+ }).map(function(x){return{lb:+x.lb,date:dateOrNull(x.date)}});
+ latestWeight=weightLog.length?weightLog[weightLog.length-1].lb
+  :(Math.min(25,Math.max(2,+d.latestWeight||10)));
+ if(Array.isArray(d.reminders))reminders=d.reminders.filter(function(r){
+  return r&&r.text;
+ }).map(function(r){return{text:String(r.text).slice(0,60),date:dateOrNull(r.date)}});
+ if(+d.feederAmt>=0)feederAmt=Math.min(200,+d.feederAmt);
+ if(d.feederUnit==="g"||d.feederUnit==="tbsp")feederUnit=d.feederUnit;
+ if(+d.feederPortions>=0)feederPortions=Math.min(30,Math.round(+d.feederPortions));
+ if(+d.feederWetCans>=0)feederWetCans=Math.min(10,Math.round(+d.feederWetCans*2)/2);
+ if(d.feederCanSize==="large"||d.feederCanSize==="small")feederCanSize=d.feederCanSize;
+ feederTouched=!!d.feederTouched;
+ if(+d.selBrand>=0&&+d.selBrand<brands.length)selBrand=Math.round(+d.selBrand);
+ brandPicked=!!d.brandPicked;
+ if(+d.selTreat>=0&&+d.selTreat<treats.length)selTreat=Math.round(+d.selTreat);
+ if(+d.actIdx>=0&&+d.actIdx<=3)actIdx=Math.round(+d.actIdx);
+ if(d.foodTab==="brands"||d.foodTab==="feeder"||d.foodTab==="treats")foodTab=d.foodTab;
+}
+loadState();
+function $(id){return document.getElementById(id)}
+function catName(){return $("catName").value.trim()||"Coco"}
+function fmt(s){return s.split("{n}").join(catName())}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+/* search key: case, spaces and punctuation don't matter — "S H E B A",
+   "sheba" and "Sheba" all find Sheba; "purina" finds every Purina brand */
+function brandKey(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+function fmtH(s){return s.split("{n}").join(esc(catName()))}
+function dstr(d){return d.toLocaleDateString(lang==="he"?"he-IL":lang==="tr"?"tr-TR":lang==="es"?"es-ES":"en-US",{month:"short",day:"numeric"})}
+function dueTxt(date,interval){
+ if(!date)return t.notYet;
+ var next=new Date(date);next.setDate(next.getDate()+interval);
+ var days=Math.round((next-new Date(new Date().toDateString()))/864e5);
+ var when=days<0?t.overdue:days===0?t.today:days===1?t.tomorrow:t.inDays.replace("{d}",days);
+ return t.lastDone+": "+dstr(date)+" · "+t.nextDue+": "+when;
+}
+function buildChips(){
+ var c=$("chips");c.innerHTML="";
+ t.chips.forEach(function(lbl,i){
+  var b=document.createElement("button");b.className="chip"+(chipDone[i]?" done":"");
+  b.innerHTML='<span class="ic">'+chipIcons[i]+'</span><span class="lbl">'+lbl+"</span>";
+  b.onclick=function(){chipDone[i]=chipDone[i]?0:1;saveState();buildChips();ring()};
+  c.appendChild(b);
+ });
+}
+function ring(){
+ var n=chipDone.reduce(function(a,b){return a+b},0);
+ $("ring").style.setProperty("--p",Math.round(n/6*100));
+ $("ringTxt").textContent=n+"/6";
+ $("ringMsg").textContent=fmt(n===0?t.ring0:n===6?t.ringAll:t.ringMid);
+ $("todayTitle").textContent=fmt(t.todayTitle);
+ $("greet").textContent=t.hello+" "+catName()+"! 😻";
+}
+/* ---- big-button accordion menu: only one section open at a time ---- */
+var menu=[
+ {icon:"🏠",cls:"mStation",label:function(){return t.stationTitle.replace("🏠 ","")},panel:function(){
+   return "<h2>"+t.stationTitle+"</h2><p>"+t.stationSub+'</p><div class="devices" id="devices"></div>';}},
+ {icon:"🔊",cls:"t1",label:function(){return t.tools[0]},panel:function(){
+   return "<h2>"+t.sndT+"</h2><p>"+t.sndP+'</p><div class="bigBtns">'
+   +'<button class="bigBtn bPink" id="sPurr"><span class="ic">😌</span>'+t.purr+'</button>'
+   +'<button class="bigBtn bTeal" id="sMeow"><span class="ic">😺</span>'+t.meow+'</button>'
+   +'<button class="bigBtn bBlue" id="sChirp"><span class="ic">🎵</span>'+t.chirp+'</button></div>'
+   +'<button class="stopBtn" id="sStop">'+t.stop+'</button><p id="sndStatus" aria-live="polite" style="margin:14px 0 0;font-weight:900;font-size:20px;color:var(--teal);min-height:28px"></p><p class="sndNote" style="margin-top:10px"><span id="sndNoteTxt">'+fmtH(t.sndNote)+'</span><br><small>Purr: Insanejeff, public domain (Wikimedia Commons) · Meow: freemaster2, CC0 · Chirp: dreamstobecome, CC0 (Freesound)</small></p>';}},
+ {icon:"🎮",cls:"t2",label:function(){return t.tools[1]},panel:function(){
+   var icons=["🔴","🐭","🐠","🪶","🐞"];
+   return '<h2 id="gamesTitle">'+fmtH(t.gamesT)+'</h2><p id="gamesSub">'+fmtH(t.gamesP)+'</p><div class="gameGrid" id="gameGrid">'
+   +t.games.map(function(g,i){return '<button class="gameBtn'+(i===0?" wide":"")+'" data-game="'+i+'"><span class="ic">'+icons[i]+"</span>"+g+"</button>"}).join("")
+   +'</div><div class="arena laser" id="arena"><button class="target laserDot" id="target" aria-label="game target" style="left:50%;top:50%"></button></div>'
+   +'<div class="scoreRow"><span>⭐ '+t.caught+': <b id="score">0</b></span></div>'
+   +'<p style="margin:0">'+t.tapHint+"</p>";}},
+ {icon:"🎂",cls:"t3",label:function(){return t.tools[2]},panel:function(){
+   return '<h2>'+t.ageT+'</h2><p id="ageSub">'+fmtH(t.ageP)+'</p><div class="row2">'
+   +'<div><label class="f">'+t.years+': <span id="ageYv">3</span></label><input type="range" id="ageY" min="0" max="25" value="3"></div>'
+   +'<div><label class="f">'+t.months+': <span id="ageMv">0</span></label><input type="range" id="ageM" min="0" max="11" value="0"></div></div>'
+   +'<div class="result" id="ageRes"></div>';}},
+ {icon:"🐟",cls:"t4",label:function(){return t.tools[3]},panel:function(){
+   return "<h2>"+t.foodT+"</h2><p>"+t.foodP+'</p><div class="result" id="foodRes" style="display:none;position:sticky;top:8px;z-index:5;margin:0 0 16px;box-shadow:0 8px 20px rgba(23,58,77,.16)"></div><div class="foodGrid" id="foodGrid"></div>';}},
+ {icon:"🥣",cls:"t5",label:function(){return t.tools[4]},panel:function(){
+   return '<h2 id="fwTitleEl">'+fmtH(t.fwT)+"</h2><p>"+t.fwP+"</p>"
+   +'<label class="f">'+t.weight+': <span id="wV">'+latestWeight+'</span> lb (<span id="wKg">'+(latestWeight*0.4536).toFixed(1)+'</span> kg)</label>'
+   +'<input type="range" id="wRange" min="2" max="25" step="any" value="'+Math.min(25,Math.max(2,latestWeight))+'">'
+   +'<label class="f">'+t.activity+'</label><select id="actSel">'+t.act.map(function(a,i){return '<option value="'+i+'"'+(i===actIdx?" selected":"")+'>'+a+"</option>"}).join("")+"</select>"
+   +'<div class="result" id="fwRes"></div>'
+   +'<div class="foodTabs" role="tablist" aria-label="Food categories">'
+   +[["brands","🏷️",0],["feeder","🤖",1],["treats","🍬",2]].map(function(x){return '<button type="button" class="foodTabBtn'+(foodTab===x[0]?" on":"")+'" data-foodtab="'+x[0]+'" role="tab" aria-selected="'+(foodTab===x[0])+'"><span class="ic">'+x[1]+"</span>"+t.foodTabs[x[2]]+"</button>"}).join("")+"</div>"
+   +'<div class="brandBox foodPane" data-pane="brands"'+(foodTab!=="brands"?" hidden":"")+'><h3>'+t.brandTitle+'</h3><p id="brandSub"></p><p class="brandCount">'+t.brandCount.replace("{c}",brands.length)+'</p>'
+   +'<input type="text" class="brandSearch" id="brandSearch" placeholder="'+t.brandSearch+'" aria-label="search brand" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" enterkeyhint="search">'
+   +'<div class="brandSuggest" id="brandSuggest" style="display:none" role="listbox" aria-label="brand suggestions"></div>'
+   +'<div class="brandRes" id="brandRes" aria-live="polite"></div><div class="brandGrid" id="brandGrid"></div><p class="brandNote" id="brandNone" style="display:none">'+t.noBrand+'</p><p class="brandNote">'+t.brandNote+'</p></div>'
+   +'<div class="feederBox foodPane" data-pane="feeder" id="feederBox"'+(foodTab!=="feeder"?" hidden":"")+'><h3>'+t.feedTitle+'</h3><p>'+t.feedSub+'</p>'
+   +'<div class="feedSteps">'+t.feedSteps.map(function(s){return "<div>"+s+"</div>"}).join("")+"</div>"
+   +'<div class="feedFields">'
+   +'<div class="feedField"><label class="f" for="feedAmt">'+t.feedOne+'</label>'
+   +'<div class="feedInputRow"><input type="number" id="feedAmt" min="0" max="200" step="0.5" inputmode="decimal" value="'+feederAmt+'"></div>'
+   +'<div class="segRow"><button type="button" class="segBtn'+(feederUnit==="tbsp"?" on":"")+'" id="feedUnitT">🥄 '+t.feedUnitT+'</button><button type="button" class="segBtn'+(feederUnit==="g"?" on":"")+'" id="feedUnitG">⚖️ '+t.feedUnitG+'</button></div></div>'
+   +'<div class="feedField"><label class="f" for="feedPortions">'+t.feedPerDay+'</label>'
+   +'<div class="feedInputRow"><button type="button" class="feedStepBtn minus" id="feedPortMinus" aria-label="minus">−</button><input type="number" id="feedPortions" min="0" max="30" step="1" inputmode="numeric" value="'+feederPortions+'"><button type="button" class="feedStepBtn" id="feedPortPlus" aria-label="plus">+</button></div></div>'
+   +'<div class="feedField"><label class="f" for="feedWet" id="feedWetLabel">'+t.feedWet+'</label>'
+   +'<div class="feedInputRow"><button type="button" class="feedStepBtn minus" id="feedWetMinus" aria-label="minus">−</button><input type="number" id="feedWet" min="0" max="10" step="0.5" inputmode="decimal" value="'+feederWetCans+'"><button type="button" class="feedStepBtn" id="feedWetPlus" aria-label="plus">+</button></div>'
+   +'<div class="segRow"><button type="button" class="segBtn'+(feederCanSize==="small"?" on":"")+'" id="feedCanSmall">🥫 '+t.feedSmallCan+'</button><button type="button" class="segBtn'+(feederCanSize==="large"?" on":"")+'" id="feedCanLarge">🥫 '+t.feedLargeCan+'</button></div></div>'
+   +'</div><div class="feedRes" id="feedRes" aria-live="polite"></div><p class="feedNote" id="feedNote"></p></div>'
+   +'<div class="brandBox foodPane" data-pane="treats"'+(foodTab!=="treats"?" hidden":"")+'><h3>'+t.treatTitle+'</h3><p id="treatSub"></p>'
+   +'<div class="brandRes" id="treatRes" aria-live="polite"></div><div class="treatGrid" id="treatGrid"></div><p class="brandNote">'+t.treatNote+'</p></div>';}},
+ {icon:"🩺",cls:"t6",label:function(){return t.tools[5]},panel:function(){
+   return '<h2 id="careTitleEl">'+fmtH(t.careTitle)+"</h2><p>"+t.careSub+'</p>'
+   +'<div class="weightCard"><h3 id="wTitle">'+fmtH(t.weightTitle)+'</h3><p id="wSub">'+fmtH(t.weightSub)+"</p>"
+   +'<div class="weightEntry"><input type="number" id="wInput" step="0.01" min="1" max="40" inputmode="decimal" placeholder="10.5" aria-label="weight lb"><span>lb</span></div>'
+   +'<button class="addBtn" id="wSave">'+t.saveWeight+'</button><div id="wSummary"></div>'+visitsHTML("Care")+'</div>'
+   +'<div id="careRows"></div>';}},
+ {icon:"🔔",cls:"t7",label:function(){return t.remTitle},panel:function(){
+   return "<h2>"+t.remTitle+"</h2><p>"+t.remSub+'</p><div class="remForm">'
+   +'<input type="text" id="remText" maxlength="60" placeholder="'+t.remPh+'">'
+   +'<input type="date" id="remDate">'
+   +'<button class="addBtn" id="remAdd">'+t.add+'</button></div><div id="remList"></div>';}}
+];
+/* categories: every category button stays in the grid at the top,
+   only the tapped category opens below it — no scrolling past the
+   other buttons to switch */
+function buildMenu(){
+ var w=$("menu");w.innerHTML="";
+ menu.forEach(function(item,i){
+  var open=openPanel===i;
+  var b=document.createElement("button");
+  b.className="accBtn "+item.cls+(open?" on":"");
+  b.setAttribute("aria-expanded",open?"true":"false");
+  b.innerHTML='<span class="ic">'+item.icon+'</span><span class="lbl">'+esc(fmt(item.label()))+'</span>';
+  b.onclick=function(){
+   stopSounds();stopLaser();
+   openPanel=open?-1:i;
+   buildMenu();
+   if(openPanel>=0){var d=$("catPanel");if(d)d.scrollIntoView({behavior:"smooth",block:"start"});}
+  };
+  w.appendChild(b);
+ });
+ if(openPanel>=0){
+  var d=document.createElement("section");d.className="panel";d.id="catPanel";
+  d.innerHTML=menu[openPanel].panel();
+  w.appendChild(d);wirePanel(openPanel);
+ }
+}
+function visitsHTML(prefix){
+ return '<div class="visitsBox"><h4>'+t.visitsTitle+'</h4><p id="visSub'+prefix+'">'+fmtH(t.visitsSub)+"</p>"
+ +'<div class="visitsRow"><button class="minus" id="visMinus'+prefix+'" aria-label="minus">−</button>'
+ +'<input type="number" id="visInput'+prefix+'" min="0" max="50" inputmode="numeric" value="'+litterVisits+'" aria-label="litter visits">'
+ +'<button id="visPlus'+prefix+'" aria-label="plus">+</button></div></div>';
+}
+function updateVisits(){
+ saveState();
+ ["Care","Station"].forEach(function(prefix){
+  var el=$("visInput"+prefix);if(el)el.value=litterVisits;
+ });
+}
+function wireVisits(prefix){
+ var inp=$("visInput"+prefix);if(!inp)return;
+ $("visPlus"+prefix).onclick=function(){litterVisits=Math.min(50,litterVisits+1);updateVisits()};
+ $("visMinus"+prefix).onclick=function(){litterVisits=Math.max(0,litterVisits-1);updateVisits()};
+ inp.addEventListener("change",function(){
+  var v=parseInt(inp.value,10);
+  litterVisits=isNaN(v)?0:Math.min(50,Math.max(0,v));updateVisits();
+ });
+}
+function buildDevices(){
+ var w=$("devices");if(!w)return;w.innerHTML="";
+ var imgs=["assets/feeder.webp","assets/fountain.webp","assets/litter.webp"];
+ var alts=["Automatic electronic cat feeder illustration","Cat water fountain illustration","Automatic self-cleaning litter box illustration"];
+ t.devices.forEach(function(dev,di){
+  var card=document.createElement("article");card.className="device";
+  card.innerHTML='<img src="'+imgs[di]+'" alt="'+alts[di]+'"><h3>'+dev[0]+'</h3><p class="dsub">'+dev[1]+"</p>";
+  [0,1].forEach(function(k){
+   var ti=di*2+k,task=t.tasks[ti];
+   var row=document.createElement("div");row.className="task";
+   var overdue=taskDates[ti]&&((new Date(taskDates[ti]).getTime()+task[2]*864e5)<Date.now());
+   row.innerHTML='<div class="tt"><b>'+task[0]+"</b><span"+(overdue?' class="due"':"")+">"+task[1]+" · "+dueTxt(taskDates[ti],task[2])+"</span></div>";
+   var b=document.createElement("button");b.className="doneBtn";b.textContent="✓ "+t.doneToday;
+   b.onclick=function(){taskDates[ti]=new Date();saveState();buildDevices()};
+   row.appendChild(b);card.appendChild(row);
+  });
+  if(di===0){
+   var jb=document.createElement("button");jb.className="feedJump";jb.textContent=t.feedJump;
+   jb.onclick=function(){
+    openPanel=5;foodTab="feeder";buildMenu();
+    setTimeout(function(){var fb=$("feederBox");if(fb)fb.scrollIntoView({behavior:"smooth",block:"start"})},80);
+   };
+   card.appendChild(jb);
+  }
+  if(di===2){var vb=document.createElement("div");vb.innerHTML=visitsHTML("Station");card.appendChild(vb.firstChild);}
+  w.appendChild(card);
+ });
+ wireVisits("Station");
+}
+function buildCare(){
+ var w=$("careRows");if(!w)return;w.innerHTML="";
+ t.care.forEach(function(lbl,i){
+  var row=document.createElement("div");row.className="careRow";
+  var extra=i===4?'<input type="text" id="seenWhere" maxlength="80" value="'+esc(seenWhere)+'" placeholder="'+t.lastSeenPh+'">':"";
+  row.innerHTML='<span class="ic">'+careIcons[i]+'</span><div class="tt"><b>'+lbl+"</b><span>"
+   +(careDates[i]?t.lastDone+": "+dstr(careDates[i]):t.notYet)+"</span>"+extra+"</div>";
+  var b=document.createElement("button");b.className="doneBtn";b.textContent="✓ "+t.doneToday;
+  b.onclick=function(){careDates[i]=new Date();saveState();buildCare()};
+  row.appendChild(b);w.appendChild(row);
+ });
+ var sw=$("seenWhere");
+ if(sw)sw.oninput=function(){seenWhere=sw.value;saveState()};
+}
+function buildReminders(){
+ var w=$("remList");if(!w)return;w.innerHTML="";
+ reminders.forEach(function(r,i){
+  var d=document.createElement("div");d.className="remItem";
+  var sp=document.createElement("span");sp.textContent="🔔 "+r.text;
+  if(r.date){var sm=document.createElement("small");sm.textContent=dstr(r.date);sp.appendChild(sm)}
+  d.appendChild(sp);
+  var b=document.createElement("button");b.className="del";b.textContent="✕";b.setAttribute("aria-label","delete");
+  b.onclick=function(){reminders.splice(i,1);saveState();buildReminders()};
+  d.appendChild(b);w.appendChild(d);
+ });
+}
+/* cat sounds: real recordings bundled in assets/ (free / public-domain,
+   credits in the Sounds panel). Played through Web Audio (fetch +
+   decodeAudioData): a plain <audio>/new Audio() element stayed silent
+   inside the app webview on iPhone, while Web Audio sounds were heard. */
+var AC=null,soundNodes=[],master=null,catAudio=null,catTimer=null;
+var catSource=null,catBuffers={},catPlayId=0;
+function audio(){
+ if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();
+  var comp=AC.createDynamicsCompressor();
+  comp.threshold.value=-18;comp.ratio.value=6;comp.connect(AC.destination);
+  master=AC.createGain();master.gain.value=.9;master.connect(comp);}
+ if(AC.state==="suspended")AC.resume();return AC;
+}
+function sndStatus(txt){var el=$("sndStatus");if(el)el.textContent=txt||""}
+function stopSounds(){
+ catPlayId++;
+ clearTimeout(catTimer);catTimer=null;
+ if(catSource){try{catSource.onended=null;catSource.stop()}catch(e){}catSource=null}
+ if(catAudio){try{catAudio.pause();catAudio.remove()}catch(e){}catAudio=null}
+ sndStatus("");
+ if(AC&&master){var now=AC.currentTime;try{master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.04)}catch(e){}}
+ var nodes=soundNodes;soundNodes=[];
+ setTimeout(function(){nodes.forEach(function(n){try{n.stop()}catch(e){}})},180);
+}
+function freshMaster(){
+ var ac=audio(),now=ac.currentTime;
+ master.gain.cancelScheduledValues(now);master.gain.setValueAtTime(.9,now);
+ return ac;
+}
+function loadCatBuffer(ac,file){
+ if(catBuffers[file])return Promise.resolve(catBuffers[file]);
+ return fetch(file).then(function(r){
+  if(!r.ok)throw new Error("http "+r.status);
+  return r.arrayBuffer();
+ }).then(function(ab){return ac.decodeAudioData(ab)}).then(function(buf){
+  catBuffers[file]=buf;return buf;
+ });
+}
+function preloadCatSounds(){
+ try{var ac=audio();
+  ["assets/purr.wav?v=3","assets/meow.mp3?v=3","assets/chirp.mp3?v=3"].forEach(function(f){
+   loadCatBuffer(ac,f).catch(function(){});
+  });
+ }catch(e){}
+}
+function playCat(file,label,loop,gainVal){
+ stopSounds();
+ var myId=catPlayId;
+ var ac=freshMaster(); /* resume inside the tap, before any async work */
+ sndStatus("\u25B6 "+label);
+ loadCatBuffer(ac,file).then(function(buf){
+  if(myId!==catPlayId)return;
+  var src=ac.createBufferSource();src.buffer=buf;src.loop=!!loop;
+  var g=ac.createGain(),target=gainVal||1,now=ac.currentTime;
+  /* gentle fade-in so no sound startles: purr rises slowly, others just de-click */
+  g.gain.setValueAtTime(0.0001,now);
+  g.gain.exponentialRampToValueAtTime(target,now+(loop?0.7:0.03));
+  src.connect(g);g.connect(master);
+  src.onended=function(){if(catSource===src){catSource=null;if(!loop)sndStatus("")}};
+  catSource=src;src.start();
+  if(loop)catTimer=setTimeout(stopSounds,30000);
+ }).catch(function(){
+  if(myId!==catPlayId)return;
+  /* fallback: a real <audio> element in the page */
+  catAudio=document.createElement("audio");
+  catAudio.src=file;catAudio.loop=!!loop;catAudio.preload="auto";
+  catAudio.style.display="none";
+  catAudio.onended=function(){if(!loop){catAudio=null;sndStatus("")}};
+  document.body.appendChild(catAudio);
+  var mine=catAudio,pr=catAudio.play();
+  if(pr&&pr.catch)pr.catch(function(){if(catAudio===mine)sndStatus("")});
+  if(loop)catTimer=setTimeout(stopSounds,30000);
+ });
+}
+/* recordings are loudness-balanced in the files themselves, so gains stay near 1 */
+function purr(){playCat("assets/purr.wav?v=3",t.purr,true,0.95)}
+function meow(){playCat("assets/meow.mp3?v=3",t.meow,false,1)}
+function chirp(){playCat("assets/chirp.mp3?v=3",t.chirp,false,1.05)}
+function softPop(freq){
+ try{var ac=freshMaster(),now=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+ o.type="sine";o.frequency.setValueAtTime(freq,now);
+ o.frequency.exponentialRampToValueAtTime(freq*1.7,now+.12);
+ g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.16,now+.02);
+ g.gain.exponentialRampToValueAtTime(.001,now+.16);
+ o.connect(g);g.connect(master);o.start(now);o.stop(now+.2);soundNodes.push(o);}catch(e){}
+}
+/* games for the cat: big paw targets, each animal moves its own way */
+var gameKinds=["laser","mouse","fish","feather","bug"];
+var gameEmoji=["","🐭","🐠","🪶","🐞"];
+var gamePop=[880,1250,520,760,980];
+var curGame=-1,score=0,gameRAF=null,gameT0=0,tx=50,ty=50,vx=1,vy=1,pauseUntil=0;
+function stopLaser(){if(gameRAF)cancelAnimationFrame(gameRAF);gameRAF=null;curGame=-1}
+function placeTarget(x,y,rot,flip){
+ var el=$("target");if(!el)return;
+ tx=Math.max(12,Math.min(88,x));ty=Math.max(14,Math.min(86,y));
+ el.style.left=tx+"%";el.style.top=ty+"%";
+ el.style.transform="rotate("+(rot||0)+"deg) scaleX("+(flip?-1:1)+")";
+}
+function dartAway(){
+ var nx=14+Math.random()*72,ny=16+Math.random()*68;
+ if(Math.abs(nx-tx)<25)nx=tx<50?78:22;
+ placeTarget(nx,ny,(Math.random()*30-15),nx<tx);
+}
+function gameLoop(ts){
+ if(curGame<0)return;
+ var el=$("target");if(!el){stopLaser();return}
+ var s=(ts-gameT0)/1000;
+ if(curGame===1){ /* mouse: scurry along the floor, pause, dash */
+  if(ts>pauseUntil){
+   tx+=vx*0.55;ty=72+Math.sin(s*14)*2.5;
+   if(tx>86||tx<14){vx=-vx;pauseUntil=ts+350+Math.random()*700}
+   if(Math.random()<.006)pauseUntil=ts+500+Math.random()*900;
+   placeTarget(tx,ty,Math.sin(s*16)*6,vx<0);
+  }
+ }else if(curGame===2){ /* fish: smooth swimming sine */
+  var fx=50+Math.sin(s*.55)*34,fy=48+Math.sin(s*1.7)*20;
+  placeTarget(fx,fy,Math.cos(s*1.7)*14,Math.cos(s*.55)<0);
+ }else if(curGame===3){ /* feather: drifts down, swaying, floats back up */
+  var fy2=18+((s*7)%64),fx2=50+Math.sin(s*1.3)*30;
+  placeTarget(fx2,fy2,Math.sin(s*2.2)*38,Math.cos(s*1.3)<0);
+ }else if(curGame===4){ /* bug: slow zigzag crawl */
+  tx+=vx*0.22;ty+=vy*0.16;
+  if(tx>86||tx<14)vx=-vx;
+  if(ty>84||ty<16)vy=-vy;
+  if(Math.random()<.01)vy=(Math.random()<.5?-1:1);
+  placeTarget(tx,ty,Math.atan2(vy,vx)*28,vx<0);
+ }
+ gameRAF=requestAnimationFrame(gameLoop);
+}
+function startGame(i){
+ stopLaser();curGame=i;gameT0=performance.now();vx=Math.random()<.5?-1:1;vy=1;pauseUntil=0;
+ var arena=$("arena"),el=$("target");if(!arena||!el)return;
+ arena.className="arena "+gameKinds[i];
+ arena.querySelectorAll(".bubble").forEach(function(b){b.remove()});
+ if(i===2){for(var k=0;k<9;k++){var b=document.createElement("span");b.className="bubble";
+  var sz=10+Math.random()*22;b.style.width=sz+"px";b.style.height=sz+"px";
+  b.style.left=(4+Math.random()*90)+"%";b.style.bottom="-30px";b.style.animationDelay=(Math.random()*3)+"s";
+  arena.appendChild(b)}}
+ el.className="target"+(i===0?" laserDot":"");
+ el.textContent=gameEmoji[i];
+ el.setAttribute("aria-label",t.games[i]);
+ document.querySelectorAll(".gameBtn").forEach(function(b,bi){b.classList.toggle("on",bi===i)});
+ placeTarget(50,50,0,false);
+ if(i===0){dartAway();(function hop(){if(curGame!==0)return;dartAway();setTimeout(hop,1100+Math.random()*900)})()}
+ else gameRAF=requestAnimationFrame(gameLoop);
+}
+function catchTarget(){
+ if(curGame<0)return;
+ score++;var sc=$("score");if(sc)sc.textContent=score;
+ softPop(gamePop[curGame]);
+ var arena=$("arena");
+ if(arena){var st=document.createElement("span");st.className="burst";st.textContent="⭐";
+  st.style.left=tx+"%";st.style.top=ty+"%";arena.appendChild(st);
+  setTimeout(function(){st.remove()},850)}
+ if(curGame===0||curGame===1||curGame===4)dartAway();
+ else{gameT0=performance.now()-Math.random()*4000}
+}
+function wirePanel(i){
+ if(i===0){buildDevices();return}
+ if(i===1){$("sPurr").onclick=purr;$("sMeow").onclick=meow;$("sChirp").onclick=chirp;$("sStop").onclick=stopSounds;preloadCatSounds();return}
+ if(i===2){
+  score=0;
+  document.querySelectorAll(".gameBtn").forEach(function(b){
+   b.onclick=function(){startGame(+b.dataset.game)};
+  });
+  $("target").onclick=function(e){e.stopPropagation();catchTarget()};
+  $("arena").onclick=function(e){
+   /* a paw tap near the animal still catches it */
+   if(curGame<0)return;
+   var r=this.getBoundingClientRect();
+   var px=(e.clientX-r.left)/r.width*100,py=(e.clientY-r.top)/r.height*100;
+   if(Math.abs(px-tx)<17&&Math.abs(py-ty)<20)catchTarget();
+  };
+  startGame(0);
+  return;
+ }
+ if(i===3){
+  var ay=$("ageY"),updAge=function(){
+   var y=+ay.value,m=+$("ageM").value;$("ageYv").textContent=y;$("ageMv").textContent=m;
+   var total=y+m/12,human;
+   if(total<=1)human=Math.round(total*15);
+   else if(total<=2)human=Math.round(15+(total-1)*9);
+   else human=Math.round(24+(total-2)*4);
+   var stage=total<1?0:total<3?1:total<7?2:total<11?3:4;
+   $("ageRes").innerHTML=t.ageRes+'<span class="huge">'+human+" "+t.humanYears+"</span>"+t.lifeStages[stage];
+  };
+  ay.oninput=updAge;$("ageM").oninput=updAge;updAge();return;
+ }
+ if(i===4){
+  var fg=$("foodGrid"),showFood=function(){
+   if(selFood<0)return;
+   var r=$("foodRes");r.style.display="block";
+   r.className="result"+(foodStatus[selFood]==="danger"?" bad":foodStatus[selFood]==="caution"?" warn":"");
+   r.textContent=foodIcons[selFood]+" "+t.foods[selFood]+" — "+t[foodStatus[selFood]];
+  };
+  t.foods.forEach(function(name,fi){
+   var b=document.createElement("button");b.className="food"+(selFood===fi?" sel":"");
+   b.innerHTML='<span class="ic">'+foodIcons[fi]+"</span>"+name;
+   b.onclick=function(){
+    selFood=fi;
+    fg.querySelectorAll(".food").forEach(function(x,xi){x.classList.toggle("sel",xi===fi)});
+    showFood();
+   };
+   fg.appendChild(b);
+  });
+  showFood();return;
+ }
+ if(i===5){
+  document.querySelectorAll(".foodTabBtn").forEach(function(b){
+   b.onclick=function(){
+    foodTab=b.dataset.foodtab;
+    document.querySelectorAll(".foodTabBtn").forEach(function(x){
+     var on=x.dataset.foodtab===foodTab;
+     x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false");
+    });
+    document.querySelectorAll(".foodPane").forEach(function(p){p.hidden=p.dataset.pane!==foodTab});
+    saveState();
+    var tabs=document.querySelector(".foodTabs");
+    if(tabs)tabs.scrollIntoView({behavior:"smooth",block:"start"});
+   };
+  });
+  var bg=$("brandGrid"),bs=$("brandSearch"),sug=$("brandSuggest");
+  var pickBrand=function(bi){
+   selBrand=bi;brandPicked=true;
+   bg.querySelectorAll(".brandBtn").forEach(function(x,xi){x.classList.toggle("sel",xi===bi)});
+   sug.style.display="none";
+   updFw();
+   $("brandRes").scrollIntoView({behavior:"auto",block:"start"});
+  };
+  brands.forEach(function(br,bi){
+   var b=document.createElement("button");
+   b.className="brandBtn"+(selBrand===bi?" sel":"");
+   b.dataset.name=brandKey(br.name);
+   b.innerHTML='<span class="ic">'+br.icon+"</span>"+esc(br.name);
+   b.onclick=function(){pickBrand(bi)};
+   bg.appendChild(b);
+  });
+  /* live suggestions right under the search box as you type — the full
+     brand grid sits below the big feeding result, so filtering it alone
+     looked like nothing happened (Sheba was off-screen). Tap a
+     suggestion to pick that brand. */
+  var runSearch=function(){
+   var q=brandKey(bs.value),shown=0,matches=[];
+   brands.forEach(function(br,bi){
+    var key=brandKey(br.name),at=key.indexOf(q);
+    if(!q||at>-1){shown++;if(q)matches.push({br:br,bi:bi,rank:at===0?0:1});}
+   });
+   bg.querySelectorAll(".brandBtn").forEach(function(b){
+    b.style.display=(!q||b.dataset.name.indexOf(q)>-1)?"":"none";
+   });
+   bg.scrollTop=0;
+   $("brandNone").style.display=shown?"none":"block";
+   sug.innerHTML="";
+   if(!q){sug.style.display="none";return}
+   if(!matches.length){
+    var d=document.createElement("div");d.className="none";d.textContent=t.noBrand;
+    sug.appendChild(d);
+   }else{
+    matches.sort(function(a,b){return a.rank-b.rank||a.br.name.localeCompare(b.br.name)});
+    var raw=bs.value.trim().toLowerCase();
+    matches.slice(0,8).forEach(function(m){
+     var b=document.createElement("button");b.type="button";
+     b.setAttribute("role","option");
+     var name=m.br.name,at=name.toLowerCase().indexOf(raw);
+     var label=at>-1?esc(name.slice(0,at))+"<mark>"+esc(name.slice(at,at+raw.length))+"</mark>"+esc(name.slice(at+raw.length)):esc(name);
+     b.innerHTML='<span class="ic">'+m.br.icon+"</span><span>"+label+"</span>";
+     b.onclick=function(){bs.value=m.br.name;pickBrand(m.bi)};
+     sug.appendChild(b);
+    });
+   }
+   sug.style.display="block";
+  };
+  bs.addEventListener("input",runSearch);
+  bs.addEventListener("focus",function(){
+   if(bs.value.trim())runSearch();
+   /* bring the box to the top so the suggestions under it stay visible
+      above the phone keyboard while typing */
+   setTimeout(function(){bs.scrollIntoView({behavior:"smooth",block:"start"})},60);
+  });
+  bs.addEventListener("keydown",function(e){
+   if(e.key==="Enter"){e.preventDefault();var first=sug.querySelector("button");if(first)first.click()}
+   if(e.key==="Escape")sug.style.display="none";
+  });
+  var tg=$("treatGrid"),lastCat=-1;
+  treats.forEach(function(tr,ti){
+   if(tr.cat!==lastCat){
+    lastCat=tr.cat;
+    var h=document.createElement("div");h.className="treatCat";h.textContent=t.treatCats[tr.cat];
+    tg.appendChild(h);
+   }
+   var b=document.createElement("button");
+   b.className="brandBtn"+(selTreat===ti?" sel":"");
+   b.dataset.treat=ti;
+   b.innerHTML='<span class="ic">'+tr.icon+"</span>"+esc(tr.name);
+   b.onclick=function(){
+    selTreat=ti;
+    tg.querySelectorAll(".brandBtn").forEach(function(x){x.classList.toggle("sel",+x.dataset.treat===ti)});
+    updFw();
+   };
+   tg.appendChild(b);
+  });
+  var wr=$("wRange"),updFw=function(){
+   var lb=Math.round(+wr.value*100)/100;$("wV").textContent=lb;$("wKg").textContent=(lb*0.4536).toFixed(1);
+   var fc=foodCalc(lb);
+   $("fwRes").innerHTML='<span class="huge">'+fc.cal+" "+t.cal+"</span>"+t.wholeDay+"<br>"+t.pickBrand+"<br><small>"+t.guide+"</small>";
+   var br=brands[selBrand];
+   $("brandSub").textContent=t.brandSub.replace("{w}",lb);
+   /* 3 clear choices from the saved weight's calories + this brand.
+      Brands with no dry/wet of their own use a typical food, labeled so. */
+   var dryKcal=br.dryKcal||400,wetKcal=br.wetKcal||85,canSize=br.can||"3 oz",isPack=canSize==="pack",unit=br.unit||(isPack?"pack":"can"),isTray=unit==="twin";
+   var unitW=t.unitWords[unit]||t.unitWords.can;
+   var dryTotal=Math.max(.25,Math.round(fc.cal/dryKcal*4)/4);
+   var wetTotal=Math.max(.5,Math.round(fc.cal/wetKcal*2)/2);
+   /* typical day: 1 small can + measured dry for the rest of the calories;
+      for a tray twin-pack that is 2 halves — 1 half morning, 1 half evening */
+   var halfWet=isTray?(2*wetKcal<=fc.cal?2:1):(wetKcal>fc.cal/2?.5:(wetKcal<=fc.cal?1:Math.max(.5,Math.round(fc.cal/2/wetKcal*2)/2)));
+   var halfTbsp=Math.max(0,Math.round((fc.cal-halfWet*wetKcal)/dryKcal*16));
+   var halfDry=halfTbsp/16;
+   var cupW=function(a){return a<=1?t.cup1:t.cups};
+   var canW=function(a){return a<=1?unitW[0]:unitW[1]};
+   var dryTxt=function(a){return frac(a)+" "+cupW(a)+" "+t.dryWord};
+   var wetTxt=function(a){return frac(a)+" "+canW(a)+(isPack?"":" ("+canSize+")")};
+   var split=function(txt){return '<div class="split"><div><span>'+t.morning+"</span>"+txt+'</div><div><span>'+t.evening+"</span>"+txt+"</div></div>"};
+   var card=function(cls,title,badge,total,meal,note){
+    return '<div class="feedCard '+cls+'"><h4>'+title+(badge?' <span class="badge">'+badge+"</span>":"")+'</h4>'
+     +'<div class="feedTotal">≈ '+total+"<small>"+t.totalWhole+"</small></div>"
+     +split(meal)+(note?'<div class="feedNote">'+note+"</div>":"")+"</div>";
+   };
+   var name=esc(catName());
+   var why=(isTray?t.whyWetTray:t.whyWetUnit).replace("{unit}",unitW[0]).replace("{size}",isTray?canSize:(isPack?"":" ("+canSize+")")).replace("{canCal}",wetKcal).split("{n}").join(name)
+    .replace("{cal}",fc.cal).split("{cans}").join(frac(wetTotal)).replace("{canWord}",canW(wetTotal))
+    .split("{meal}").join(frac(wetTotal/2)+" "+canW(wetTotal/2));
+   var whyHalf=(halfTbsp?t.whyHalf:t.whyHalf2).replace("{halfCans}",frac(halfWet)).replace("{halfCanWord}",canW(halfWet))
+    .replace("{tbsp}",halfTbsp).replace("{tbspWord}",halfTbsp===1?t.tbsp1:t.tbsp);
+   $("brandRes").innerHTML='<span class="bname">'+br.icon+" "+esc(br.name)+"</span>"
+    +'<div class="feedMeta">'+t.metaLine.split("{n}").join(name).replace("{w}",lb).replace("{cal}",fc.cal)+"</div>"
+    +'<div class="feedIntro">'+t.feedIntro+'</div><div class="feedCards">'
+    +card("dry","🥣 "+t.brandDry,"",dryTxt(dryTotal),dryTxt(dryTotal/2),br.fd?t.fdNote:(br.dryKcal?"":t.typicalDry))
+    +card("half","🍽️ "+t.brandHalf,t.mostCats,wetTxt(halfWet)+(halfTbsp?" + "+halfTbsp+" "+(halfTbsp===1?t.tbsp1:t.tbsp)+" "+t.dryWord+" ("+frac(halfDry)+" "+cupW(halfDry)+")":""),frac(halfWet/2)+" "+canW(halfWet/2)+(halfTbsp?" + "+frac(halfTbsp/2)+" "+(halfTbsp/2===1?t.tbsp1:t.tbsp)+" "+t.dryWord:""),isTray?t.trayNote:"")
+    +card("wet",((unit==="twin"||unit==="tray")?"🍱 ":(unit==="carton"||unit==="pack")?"📦 ":(unit==="pouch"||unit==="cup")?"🍮 ":"🥫 ")+t.brandWet,"",wetTxt(wetTotal),frac(wetTotal/2)+" "+canW(wetTotal/2),br.wetKcal?(isTray?t.trayNote:""):t.typicalWet)
+    +'</div><div class="whyBox"><b>'+(isTray?t.whyTitleTray:t.whyTitleUnit.replace("{units}",unitW[1]))+"</b><p>"+why+"</p><p>"+whyHalf+'</p></div><div class="warnBox"><b>'+t.warnTitle+"</b><p>"+(isTray?t.warnBodyTray:t.warnBody)+"</p></div>";
+   var tr=treats[selTreat],budget=Math.round(fc.cal*0.10);
+   var n=Math.max(1,Math.floor(budget/tr.kcal));
+   $("treatSub").textContent=t.treatSub.replace("{k}",budget).split("{n}").join(catName());
+   $("treatRes").innerHTML='<span class="bname">'+tr.icon+" "+esc(tr.name)+"</span>"
+    +t.treatCats[tr.cat]+"<br>"+t.treatMax+' <span class="amt">'+n+"</span> "+t[tr.unit]+" "+t.treatDay
+    +" <small>(≈"+tr.kcal+" "+t.cal+" / "+t[tr.unit].replace(/s$/,"")+")</small>";
+   /* auto feeder portion helper: 1 measured portion x portions/day
+      + wet cans, vs the calories this cat needs. Uses the picked
+      brand's kcal when one is picked, typical food otherwise.
+      16 tbsp = 1 cup; a cup of kibble weighs about 110 g. */
+   var fDryKcal=(brandPicked&&br.dryKcal)?br.dryKcal:380;
+   /* picked brand: wet amount counts that brand's real package
+      (can, tray half, pouch, carton, cup, pack), not a generic can */
+   var feedBrandUnit=brandPicked&&!!br.wetKcal;
+   var fWetKcal=feedBrandUnit?wetKcal:(feederCanSize==="large"?170:85);
+   var fSrc=brandPicked?t.feedBrandSrc:t.feedTypical;
+   $("feedWetLabel").textContent=feedBrandUnit?t.feedWetUnit.replace("{units}",unitW[1]):t.feedWet;
+   $("feedCanSmall").textContent=feedBrandUnit?"🍱 "+(isPack?unitW[0]:canSize+" "+unitW[0]):"🥫 "+t.feedSmallCan;
+   $("feedCanLarge").style.display=feedBrandUnit?"none":"";
+   $("feedCanSmall").classList.toggle("on",feedBrandUnit||feederCanSize==="small");
+   $("feedCanLarge").classList.toggle("on",!feedBrandUnit&&feederCanSize==="large");
+   $("feedNote").textContent=(feedBrandUnit?t.feedNoteUnit:t.feedNote).replace("{unit}",unitW[0]).replace("{dryKcal}",fDryKcal).replace("{wetKcal}",fWetKcal)
+    .replace("{src}",fSrc).split("{n}").join(catName());
+   var num=function(v){return parseFloat(v.toFixed(2)).toString()};
+   if(!feederAmt||feederAmt<=0){
+    $("feedRes").innerHTML='<span class="one">🥄</span>'+t.feedMeasureFirst;
+   }else{
+    var tbspPer=feederUnit==="g"?feederAmt/7:feederAmt;
+    var gramsPer=feederUnit==="g"?feederAmt:feederAmt*7;
+    var cupsPer=tbspPer/16;
+    var calPer=cupsPer*fDryKcal;
+    var dryCups=cupsPer*feederPortions,dryCal=calPer*feederPortions;
+    var wetCal=feederWetCans*fWetKcal;
+    var total=Math.round(dryCal+wetCal),diff=total-fc.cal;
+    var pct=fc.cal?diff/fc.cal:0;
+    var target=calPer>0?(fc.cal-wetCal)/calPer:0;
+    var suggest=Math.max(0,Math.round(target));
+    if(pct>0.10&&suggest>=feederPortions)suggest=Math.max(0,feederPortions-1);
+    if(pct<-0.10&&suggest<=feederPortions)suggest=feederPortions+1;
+    var verdict,cls;
+    if(wetCal>fc.cal*1.10){verdict=t.feedWetAlone;cls="over"}
+    else if(Math.abs(pct)<=0.10){verdict=t.feedGood.split("{n}").join(esc(catName()));cls="good"}
+    else if(pct>0.10){verdict=t.feedTooMuch.replace("{d}",Math.abs(diff)).replace("{p}",suggest);cls="over"}
+    else{verdict=t.feedTooLittle.replace("{d}",Math.abs(diff)).replace("{p}",suggest);cls="under"}
+    var canWord=feedBrandUnit?(feederWetCans===1?unitW[0]:unitW[1]):(feederWetCans===1?t.can1:t.cans);
+    $("feedRes").innerHTML=(feederTouched?t.feedYours:t.feedExample)
+     +'<span class="one">'+t.feedPortionWord+" ≈ "+num(tbspPer)+" "+(tbspPer===1?t.tbsp1:t.tbsp)+" ≈ "+Math.round(gramsPer)+" g · ≈ "+Math.round(calPer)+" "+t.cal+"</span>"
+     +feederPortions+" "+t.feedPortionsWord+" "+t.feedDryCal+" ≈ "+Math.round(dryCal)+" "+t.cal
+     +(feederWetCans>0?" + "+frac(feederWetCans)+" "+canWord+" ≈ "+Math.round(wetCal)+" "+t.cal:"")
+     +'<span class="tot">'+t.feedTotalDay.replace("{cal}",total)+"</span>"
+     +t.feedNeeds.split("{n}").join(esc(catName())).replace("{cal}",fc.cal)
+     +'<div class="feedVerdict '+cls+'">'+verdict+"</div>";
+   }
+   saveState();
+  };
+  wr.oninput=updFw;
+  $("actSel").onchange=function(){actIdx=+$("actSel").value;updFw()};
+  /* feeder helper inputs: any change marks the numbers as the user's
+     own measure (not the example) and recalculates live */
+  var clampFeed=function(){
+   feederAmt=Math.min(200,Math.max(0,feederAmt||0));
+   feederPortions=Math.min(30,Math.max(0,Math.round(feederPortions||0)));
+   feederWetCans=Math.min(10,Math.max(0,Math.round((feederWetCans||0)*2)/2));
+  };
+  var syncFeedInputs=function(){
+   $("feedAmt").value=feederAmt;$("feedPortions").value=feederPortions;$("feedWet").value=feederWetCans;
+   $("feedUnitT").classList.toggle("on",feederUnit==="tbsp");
+   $("feedUnitG").classList.toggle("on",feederUnit==="g");
+   $("feedCanSmall").classList.toggle("on",feederCanSize==="small");
+   $("feedCanLarge").classList.toggle("on",feederCanSize==="large");
+  };
+  var feedChanged=function(){feederTouched=true;clampFeed();syncFeedInputs();updFw()};
+  $("feedAmt").addEventListener("input",function(){feederAmt=parseFloat(this.value);feederTouched=true;updFw()});
+  $("feedAmt").addEventListener("change",feedChanged);
+  $("feedPortions").addEventListener("input",function(){feederPortions=parseFloat(this.value);feederTouched=true;updFw()});
+  $("feedPortions").addEventListener("change",feedChanged);
+  $("feedWet").addEventListener("input",function(){feederWetCans=parseFloat(this.value);feederTouched=true;updFw()});
+  $("feedWet").addEventListener("change",feedChanged);
+  $("feedPortPlus").onclick=function(){feederPortions=(feederPortions||0)+1;feedChanged()};
+  $("feedPortMinus").onclick=function(){feederPortions=(feederPortions||0)-1;feedChanged()};
+  $("feedWetPlus").onclick=function(){feederWetCans=(feederWetCans||0)+0.5;feedChanged()};
+  $("feedWetMinus").onclick=function(){feederWetCans=(feederWetCans||0)-0.5;feedChanged()};
+  $("feedUnitT").onclick=function(){
+   if(feederUnit!=="tbsp"){feederUnit="tbsp";feederAmt=Math.round((feederAmt||0)/7*2)/2}
+   feedChanged();
+  };
+  $("feedUnitG").onclick=function(){
+   if(feederUnit!=="g"){feederUnit="g";feederAmt=Math.round((feederAmt||0)*7)}
+   feedChanged();
+  };
+  $("feedCanSmall").onclick=function(){feederCanSize="small";feedChanged()};
+  $("feedCanLarge").onclick=function(){feederCanSize="large";feedChanged()};
+  updFwRef=updFw;
+  updFw();
+  return;
+ }
+ if(i===6){
+  buildCare();renderWeightSummary();wireVisits("Care");
+  var wi=$("wInput");
+  if(weightLog.length)wi.value=latestWeight;
+  var doSave=function(){
+   var lb=parseFloat(wi.value);
+   if(!lb||lb<1||lb>40){wi.focus();wi.select();return}
+   saveWeight(Math.round(lb*100)/100);
+   wi.value=latestWeight;renderWeightSummary();
+   var btn=$("wSave");btn.textContent=t.saved;
+   setTimeout(function(){btn.textContent=t.saveWeight},1500);
+  };
+  $("wSave").onclick=doSave;
+  wi.addEventListener("keydown",function(e){if(e.key==="Enter")doSave()});
+  return;
+ }
+ if(i===7){
+  buildReminders();
+  $("remAdd").onclick=function(){
+   var txt=$("remText").value.trim();if(!txt)return;
+   var dv=$("remDate").value;
+   reminders.push({text:txt,date:dv?new Date(dv+"T12:00:00"):null});
+   reminders.sort(function(a,b){return (a.date||9e15)-(b.date||9e15)});
+   $("remText").value="";$("remDate").value="";saveState();buildReminders();
+  };
+ }
+}
+function frac(v){
+ var whole=Math.floor(v),part=Math.round((v-whole)*8);
+ var sym={0:"",1:"⅛",2:"¼",3:"⅜",4:"½",5:"⅝",6:"¾",7:"⅞",8:""}[part];
+ if(part===8)whole+=1;
+ if(whole===0)return sym||"0";
+ return whole+sym;
+}
+function foodCalc(lb){
+ var kg=lb*0.4536,factors=[1.2,1.5,2.0,1.0];
+ var cal=Math.round(70*Math.pow(kg,0.75)*factors[actIdx]);
+ return {cal:cal,cups:(cal/350).toFixed(2).replace(/0$/,""),grams:Math.round(cal/3.5)};
+}
+function saveWeight(lb){
+ weightLog.push({lb:lb,date:new Date()});latestWeight=lb;saveState();
+}
+function renderWeightSummary(){
+ var w=$("wSummary");if(!w)return;w.innerHTML="";
+ if(!weightLog.length){w.innerHTML='<p style="margin:16px 0 0">'+t.noWeight+"</p>";return}
+ var last=weightLog[weightLog.length-1];
+ var trend;
+ if(weightLog.length<2)trend=t.firstWeight;
+ else{
+  var diff=last.lb-weightLog[weightLog.length-2].lb;
+  var arrow=diff>0.05?"▲":diff<-0.05?"▼":"➖";
+  trend=arrow+" "+parseFloat(Math.abs(diff).toFixed(2))+" lb "+t.sinceLast;
+ }
+ var fc=foodCalc(last.lb);
+ var html='<div class="wLatest"><small>'+t.latestW+" · "+dstr(last.date)+"</small>"+last.lb+' lb <span style="font-size:26px;color:var(--mut)">('+(last.lb*0.4536).toFixed(1)+' kg)</span></div>'
+  +'<div class="wTrend">'+trend+"</div>"
+  +'<div class="wFood">🍽️ '+t.foodForWeight+": <b>"+fc.cal+" "+t.cal+"</b> "+t.wholeDay+"</div>"
+  +'<div class="wHistTitle">📈 '+t.weightHistory+'</div><div class="bars" id="wBars"></div><div id="wHist"></div>';
+ w.innerHTML=html;
+ var bars=$("wBars"),hist=$("wHist");
+ var max=Math.max.apply(null,weightLog.map(function(x){return x.lb}).concat([1]));
+ weightLog.slice(-8).forEach(function(x){
+  var i=document.createElement("i");i.style.height=Math.max(16,x.lb/max*84)+"px";bars.appendChild(i);
+ });
+ weightLog.map(function(x,idx){return {x:x,idx:idx}}).reverse().slice(0,8).forEach(function(o){
+  var row=document.createElement("div");row.className="wRow";
+  row.innerHTML="<span>"+dstr(o.x.date)+"</span><b>"+o.x.lb+" lb</b>";
+  var b=document.createElement("button");b.className="wDel";b.textContent="✕";b.setAttribute("aria-label","delete");
+  b.onclick=function(){
+   weightLog.splice(o.idx,1);
+   latestWeight=weightLog.length?weightLog[weightLog.length-1].lb:10;
+   saveState();renderWeightSummary();
+  };
+  row.appendChild(b);hist.appendChild(row);
+ });
+}
+/* personal cat name: the main title always stays Coco & Cats;
+   each person's own name/photo fill the personal sections inside */
+function updateName(){
+ if(photoUploaded)$("catPic").alt=catName();
+ ring();
+ document.querySelectorAll("#menu .accBtn .lbl").forEach(function(el,i){
+  if(menu[i])el.textContent=fmt(menu[i].label());
+ });
+ [["sndNoteTxt",t.sndNote],["gamesTitle",t.gamesT],["gamesSub",t.gamesP],
+  ["ageSub",t.ageP],["fwTitleEl",t.fwT],["careTitleEl",t.careTitle],
+  ["wTitle",t.weightTitle],["wSub",t.weightSub],
+  ["visSubCare",t.visitsSub],["visSubStation",t.visitsSub]].forEach(function(p){
+  var el=$(p[0]);if(el)el.textContent=fmt(p[1]);
+ });
+ /* Food & Portion explanation ("{name} needs about … calories", treat
+    budget) is built inside updFw — re-run it so a name change updates
+    it live too, not only when the panel is reopened */
+ if(openPanel===5&&updFwRef)updFwRef();
+}
+/* language */
+function setLang(code){
+ lang=code;t=L[code];
+ document.documentElement.lang=code;
+ document.documentElement.dir=code==="he"?"rtl":"ltr";
+ document.querySelectorAll(".langs button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===code)});
+ document.querySelectorAll("[data-i]").forEach(function(el){el.textContent=t[el.dataset.i]||""});
+ $("menuHint").textContent=t.menuHint;
+ buildChips();ring();buildMenu();updateName();saveState();
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+$("catName").addEventListener("input",function(){updateName();saveState()});
+$("photoBtn").onclick=function(){$("photoFile").click()};
+$("photoFile").addEventListener("change",function(){
+ var f=this.files[0];if(!f)return;
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onload=function(){
+  URL.revokeObjectURL(url);
+  var max=900,sc=Math.min(1,max/Math.max(img.width,img.height));
+  var c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(img.width*sc));
+  c.height=Math.max(1,Math.round(img.height*sc));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  savedPhoto=c.toDataURL("image/jpeg",0.85);
+  $("catPic").src=savedPhoto;photoUploaded=true;updateName();saveState();
+ };
+ img.onerror=function(){URL.revokeObjectURL(url)};
+ img.src=url;
+ this.value="";
+});
+setLang(lang);
+/* Standalone site (GitHub): register the root sw.js so Android can
+   install the app and it works offline. Inside the Muse shell the
+   page runs in a frame and the shell owns the root, so skip it there
+   instead of logging a failed registration. */
+var standaloneTop=false;
+try{standaloneTop=window.top===window.self}catch(e){}
+if(standaloneTop&&"serviceWorker" in navigator&&location.protocol==="https:"){
+ navigator.serviceWorker.register("sw.js").catch(function(){
+  return navigator.serviceWorker.register("assets/sw.js");
+ }).catch(function(){});
+}
+</script>
+</body>
+</html>

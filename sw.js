@@ -4,7 +4,7 @@
    install the app to the home screen. Inside Muse it is served from
    assets/sw.js as a fallback; BASE below makes the cache list correct
    from either place. */
-var CACHE = "coco-cats-v4";
+var CACHE = "coco-cats-v5";
 var BASE = self.location.pathname.replace(/assets\/sw\.js$/, "").replace(/sw\.js$/, "");
 var CORE = ["", "index.html", "assets/coco-black.webp", "assets/feeder.webp",
   "assets/fountain.webp", "assets/litter.webp",

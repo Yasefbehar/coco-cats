@@ -61,7 +61,7 @@ button{font-family:inherit;cursor:pointer;border:0;min-height:56px}
 .chip.done{background:var(--mint);border-color:var(--teal2);color:#07685c}
 .chip.done .lbl::after{content:" ✓"}
 .menuHint{font-size:21px;font-weight:900;margin:26px 8px 14px}
-#menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 #menu .panel{grid-column:1/-1}
 .accBtn{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px 8px;font-size:21px;font-weight:900;color:var(--ink);border-radius:26px;margin:0;min-height:108px;box-shadow:0 8px 20px rgba(23,58,77,.11);border:2px solid #fff;line-height:1.2}
 .accBtn .ic{font-size:40px;flex:none;line-height:1.1}
@@ -70,7 +70,7 @@ button{font-family:inherit;cursor:pointer;border:0;min-height:56px}
 .accBtn.on .chev{transform:rotate(180deg)}
 .accBtn.on{outline:4px solid var(--ink);outline-offset:-4px}
 .mStation{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff}
-.t1{background:#ffe3ec}.t2{background:#ffe9d6}.t3{background:var(--lav)}.t4{background:var(--mint)}.t5{background:var(--sun)}.t6{background:var(--sky)}.t7{background:#ffe9d6}
+.t1{background:#ffe3ec}.t2{background:#ffe9d6}.t3{background:var(--lav)}.t4{background:var(--mint)}.t5{background:var(--sun)}.t6{background:var(--sky)}.t7{background:#ffe9d6}.t8{background:#ffe0f0}
 .panel{scroll-margin-top:10px;margin:-4px 0 18px;background:#fff;border-radius:28px;padding:24px 20px;box-shadow:0 10px 26px rgba(23,58,77,.10);text-align:center;animation:pop .25s ease}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}.dot,.accBtn .chev{transition:none!important}}
@@ -228,6 +228,70 @@ select{width:100%}
 .feedVerdict.under{background:#fff0d6;color:#8a5a00}
 .feedNote{margin:10px 2px 0!important;font-size:15px!important}
 .feedJump{width:calc(100% - 28px);margin:0 14px 12px;background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;font-size:18px;font-weight:900;border-radius:16px;padding:13px 12px;min-height:56px;line-height:1.3;box-shadow:0 8px 18px rgba(255,93,143,.30)}
+
+/* ---- grooming + shots: tap a small button, detail opens below it,
+   so nothing needs long scrolling ---- */
+.subTabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.subTabBtn{border-radius:20px;padding:12px 4px;font-size:20px;font-weight:900;background:#eef6f8;color:var(--ink);border:3px solid var(--line);min-height:66px;line-height:1.2}
+.subTabBtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.groomGrid,.shotGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.groomBtn,.shotBtn{border-radius:20px;background:#f2f9fb;padding:13px 3px 11px;font-size:17px;font-weight:900;color:var(--ink);line-height:1.25;border:3px solid transparent;min-height:92px}
+.groomBtn .ic,.shotBtn .ic{display:block;font-size:34px;margin-bottom:3px;line-height:1.15}
+.groomBtn small,.shotBtn small{display:block;font-size:13.5px;color:var(--mut);font-weight:800;margin-top:2px}
+.groomBtn.sel,.shotBtn.sel{border-color:var(--teal);background:var(--mint);color:#07685c}
+.groomBtn .dueDot,.shotBtn .dueDot{color:#c2410c}
+.groomDetail,.shotDetail{margin-top:14px;background:#f2f9fb;border-radius:22px;padding:18px 14px;text-align:center}
+.groomDetail h3,.shotDetail h3{margin:0 0 4px;font-size:25px;font-weight:900}
+.groomDetail .every{color:var(--teal);font-weight:900;font-size:18px;margin:0 0 8px}
+.groomDetail .gtip,.shotDetail .gtip{color:var(--ink);font-size:18px;font-weight:700;line-height:1.45;margin:0 0 12px}
+.groomDetail .gstatus,.shotDetail .gstatus{font-size:18px;font-weight:900;margin:0 0 12px}
+.groomDetail .gstatus.due,.shotDetail .gstatus.due{color:#c2410c}
+.dateGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.dateGrid label{font-size:16px;font-weight:900;display:block;text-align:center;min-width:0}
+.dateGrid input{width:100%;min-width:0;margin-top:6px;text-align:center;font-size:17px;padding:11px 2px;min-height:56px}
+.groomDetail .doneBtn,.shotDetail .doneBtn{width:100%}
+.clearBtn{margin-top:10px;background:#fff;color:#c2410c;font-weight:900;font-size:16px;border-radius:999px;padding:11px 22px;min-height:50px}
+.groomerName{width:100%;text-align:center;margin-bottom:12px}
+.shotsCard{background:linear-gradient(180deg,#fff8e6,var(--sky));border:3px solid var(--teal2);border-radius:26px;padding:20px 14px;margin-bottom:18px}
+.shotsCard h3{margin:0 0 4px;font-size:28px;font-weight:900}
+.shotsCard>p{margin:0 0 14px;font-size:17px}
+.shotsCard .shotBtn{background:#fff}
+.shotsCard .shotDetail{background:#fff}
+.shotsNote{margin:12px 2px 0!important;font-size:15.5px!important}
+.legacyShot{background:#fff;border-radius:14px;padding:9px 12px;font-weight:800;font-size:16px;margin:0 0 12px!important;color:var(--ink)!important}
+/* animated nail guide */
+.nailGuide{margin-top:16px;background:#fff;border-radius:22px;padding:16px 12px 14px}
+.nailGuide h4{margin:0 0 8px;font-size:23px;font-weight:900}
+.nailStage{position:relative;background:linear-gradient(180deg,#eaf7fd,#fff6e8);border-radius:18px;padding:6px 4px 0;overflow:hidden}
+.nailStage svg{width:100%;max-width:370px;height:auto;display:block;margin:0 auto}
+.nailStage .stageEmoji{position:absolute;top:8px;inset-inline-start:12px;font-size:36px;line-height:1}
+.nailStage .pawG,.nailStage .quick,.nailStage .scissors,.nailStage .cutline,.nailStage .nailTip{transform-box:fill-box;transform-origin:center}
+.nailStage.step1 .pawG{animation:pawPress 1.5s ease-in-out infinite}
+.nailStage.step1 .nailG{animation:nailOut 1.5s ease-in-out infinite}
+.nailStage.step2 .quick{animation:quickPulse .95s ease-in-out infinite}
+.nailStage.step3 .scissors{animation:snip 1.15s ease-in-out infinite}
+.nailStage.step3 .cutline{animation:cutDash 1s linear infinite}
+.nailStage.step3 .nailTip{animation:tipFall 1.15s ease-in infinite}
+.nailStage.step0 .stageEmoji,.nailStage.step4 .stageEmoji{animation:bob 1.3s ease-in-out infinite}
+@keyframes pawPress{0%,100%{transform:scale(1)}50%{transform:scale(.93)}}
+@keyframes nailOut{0%,100%{transform:translate(0,0)}50%{transform:translate(7px,-4px)}}
+@keyframes quickPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.13);opacity:.75}}
+@keyframes snip{0%,100%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(-13deg) translate(-5px,4px)}}
+@keyframes cutDash{to{stroke-dashoffset:-14}}
+@keyframes tipFall{0%,55%{transform:translate(0,0);opacity:1}85%,100%{transform:translate(16px,34px) rotate(35deg);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.nailStage *{animation:none!important}}
+.nailCap{margin-top:12px;min-height:104px}
+.nailCap .stepNo{color:var(--teal);font-weight:900;font-size:16px}
+.nailCap b{display:block;font-size:22px;font-weight:900;margin:2px 0 5px}
+.nailCap p{margin:0!important;font-size:18px!important;color:var(--ink)!important}
+.nailDots{display:flex;gap:8px;justify-content:center;margin:10px 0 12px}
+.nailDots i{width:13px;height:13px;border-radius:50%;background:#cfe8f0}
+.nailDots i.on{background:var(--teal);transform:scale(1.3)}
+.nailNav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.nailNav button{border-radius:999px;font-size:19px;font-weight:900;padding:14px 8px;min-height:60px;background:#eef6f8;color:var(--ink)}
+.nailNav button.next{background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff}
+.nailNav button:disabled{opacity:.4}
 .made{margin:28px 0 6px;font-size:21px;font-weight:900;color:var(--mut)}
 .tip{font-size:17px;color:var(--mut);font-weight:600;margin:0 12px;line-height:1.45}
 .sndNote{font-size:16px!important;background:#f2f9fb;border-radius:16px;padding:12px 14px}
@@ -254,7 +318,7 @@ select{width:100%}
  .gameBtn.wide{grid-column:auto}
  .arena{height:430px}
  .wrap{max-width:920px}
- #menu{grid-template-columns:repeat(4,1fr)}
+ #menu{grid-template-columns:repeat(3,1fr)}
  .hero img.main{height:380px}
  .hero h1{font-size:56px}
  .chips{grid-template-columns:repeat(3,1fr)}
@@ -272,43 +336,43 @@ select{width:100%}
    height goes away. ---- */
 @media(max-width:759px){
  .wrap{padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:16px}
- .langs{gap:7px;margin:0 0 9px}
- .langs button{min-height:44px;padding:8px 2px;font-size:15px}
+ .langs{gap:7px;margin:0 0 8px}
+ .langs button{min-height:40px;padding:6px 2px;font-size:15px}
  .hero{border-radius:26px}
- .hero img.main{width:126px;height:140px}
+ .hero img.main{width:118px;height:106px}
  .heroTxt{padding:10px 10px 6px}
- .hero h1{font-size:33px;margin-bottom:4px}
- .sub{font-size:15px;line-height:1.3;margin-bottom:6px}
- .greet{font-size:18px}
- .profile{gap:9px;padding:10px 12px 12px}
- .profile input{font-size:19px;min-height:52px;padding:9px 6px;border-radius:15px}
- .photoBtn{font-size:16px;min-height:52px;padding:9px 4px;border-radius:15px}
- .today{margin-top:11px;padding:13px 12px;border-radius:26px}
- .todayHead{gap:13px;margin-bottom:11px}
- .today h2{font-size:24px}
+ .hero h1{font-size:30px;margin-bottom:3px}
+ .sub{font-size:14px;line-height:1.25;margin-bottom:4px}
+ .greet{font-size:17px}
+ .profile{gap:9px;padding:8px 12px 10px}
+ .profile input{font-size:19px;min-height:47px;padding:7px 6px;border-radius:15px}
+ .photoBtn{font-size:16px;min-height:47px;padding:7px 4px;border-radius:15px}
+ .today{margin-top:10px;padding:11px 12px;border-radius:26px}
+ .todayHead{gap:13px;margin-bottom:9px}
+ .today h2{font-size:23px}
  .today .hint{font-size:15px;margin-bottom:3px}
- .ring{width:76px;height:76px}
- .ring b{width:59px;height:59px;font-size:19px}
+ .ring{width:62px;height:62px}
+ .ring b{width:49px;height:49px;font-size:17px}
  .ringTxt{font-size:17px}
  .chips{grid-template-columns:repeat(3,1fr);gap:8px}
- .chip{min-height:67px;padding:9px 2px 7px;font-size:16px;border-radius:18px}
- .chip .ic{font-size:28px;margin-bottom:2px}
- .menuHint{font-size:18px;margin:14px 4px 9px}
- #menu{grid-template-columns:repeat(4,1fr);gap:8px}
- .accBtn{min-height:87px;padding:9px 3px;font-size:14.5px;border-radius:20px;gap:4px}
- .accBtn .ic{font-size:31px}
+ .chip{min-height:55px;padding:5px 2px 5px;font-size:15.5px;border-radius:17px}
+ .chip .ic{font-size:23px;margin-bottom:0}
+ .menuHint{font-size:17px;margin:9px 4px 7px}
+ #menu{grid-template-columns:repeat(3,1fr);gap:8px}
+ .accBtn{min-height:70px;padding:5px 3px;font-size:14.5px;border-radius:19px;gap:2px}
+ .accBtn .ic{font-size:25px}
  .panel{padding:20px 14px;border-radius:24px}
- .made{margin:15px 0 2px;font-size:18px}
+ .made{margin:11px 0 2px;font-size:17px}
  .tip{font-size:14.5px;margin:0 6px}
  .arena{height:330px}
  .device img{height:240px}
 }
 @media(max-width:759px) and (max-height:740px){
- .hero img.main{height:126px}
+ .hero img.main{height:112px}
  .hero h1{font-size:30px}
  .sub{display:none}
- .chip{min-height:64px}
- .accBtn{min-height:82px}
+ .chip{min-height:58px}
+ .accBtn{min-height:71px}
  .ring{width:68px;height:68px}.ring b{width:53px;height:53px}
 }
 </style>
@@ -452,6 +516,51 @@ L.en.whyTitleUnit="💡 Why wet only looks like so many {units}:";L.en.whyWetUni
 L.tr.whyTitleUnit="💡 Sadece yaş neden bu kadar çok {units} görünüyor:";L.tr.whyWetUnit="Her {unit}{size} sadece yaklaşık {canCal} kalori. {n} bütün gün için yaklaşık {cal} kaloriye ihtiyaç duyar, yani SADECE yaş mama = bütün gün toplam yaklaşık {cans} {canWord} — tek öğünde {cans} DEĞİL! Bölün: sabah {meal} + akşam {meal}.";L.tr.fdNote="❄️ Dondurularak kurutulmuş: bir su bardağı hafiftir, o yüzden daha çok bardak. Yaklaşık — torbaya bakın.";L.tr.brandSub="Markanıza dokunun. {w} lb kedi için ≈ yaklaşık miktarlar, bütün gün toplamı — paket etiketi geçerlidir.";L.tr.brandNote="≈ Sadece yaklaşık — her çeşit farklıdır. Paket etiketine bakın. Her zaman taze su 💧";L.tr.warnBody="Bu miktarlar sadece yaklaşıktır. Her zaman paketinizdeki besleme rehberine bakın ve veterinerinize sorun — her kedi farklıdır. Bazı yaş mamalar sadece tamamlayıcıdır — etikette tam mama yazmalıdır. Ödüller de sayılır: ödül verirseniz akşam yemeğini biraz azaltın.";L.tr.feedWetUnit="🍱 Günde yaş mama {units}";L.tr.feedNoteUnit="Yaklaşık: kuru ≈{dryKcal} kalori/su bardağı, her {unit} ≈{wetKcal} kalori ({src}). Paket rehberine bakın veya veterinerinize sorun.";
 L.he.whyTitleUnit="💡 למה רטוב בלבד נראה כמו כל כך הרבה {units}:";L.he.whyWetUnit="כל {unit}{size} הוא רק בערך {canCal} קלוריות. {n} צריך בערך {cal} קלוריות ליום שלם, אז אוכל רטוב בלבד = בערך {cans} {canWord} בסך הכול כל היום — לא {cans} בארוחה אחת! חלקו: {meal} בבוקר + {meal} בערב.";L.he.fdNote="❄️ מיובש בהקפאה: כוס היא קלה, אז יותר כוסות. בערך — בדקו את השקית.";L.he.brandSub="הקישו על המותג שלכם. כמויות ≈ בערך לחתול של {w} lb, סך הכול ליום שלם — התווית על האריזה קובעת.";L.he.brandNote="≈ בערך בלבד — כל טעם שונה. בדקו את התווית על האריזה. תמיד מים טריים 💧";L.he.warnBody="הכמויות האלה הן בערך בלבד. תמיד בדקו את מדריך ההאכלה על האריזה, ושאלו את הווטרינר — כל חתול שונה. חלק מהאוכל הרטוב הוא משלים בלבד — על התווית חייב להיות כתוב מלא. גם חטיפים נחשבים: אם נותנים חטיפים, תנו קצת פחות ארוחת ערב.";L.he.feedWetUnit="🍱 {units} רטוב ליום";L.he.feedNoteUnit="בערך: יבש ≈{dryKcal} קלוריות/כוס, כל {unit} ≈{wetKcal} קלוריות ({src}). בדקו את המדריך על האריזה או שאלו את הווטרינר.";
 L.es.whyTitleUnit="💡 Por qué solo húmeda parece tantas {units}:";L.es.whyWetUnit="Cada {unit}{size} tiene solo unas {canCal} calorías. {n} necesita unas {cal} calorías para todo el día, así que comida húmeda SOLA = unas {cans} {canWord} en total todo el día — ¡NO {cans} en una sola comida! Divídelo: {meal} en la mañana + {meal} en la noche.";L.es.fdNote="❄️ Liofilizado: una taza pesa poco, por eso más tazas. Aprox — revisa la bolsa.";L.es.brandSub="Toca tu marca. Cantidades ≈ aprox. para un gato de {w} lb, total de todo el día — manda la etiqueta del paquete.";L.es.brandNote="≈ Solo aproximado — cada sabor es diferente. Revisa la etiqueta del paquete. Agua fresca siempre 💧";L.es.warnBody="Estas cantidades son solo aproximadas. Revisa siempre la guía en tu paquete, y pregunta a tu veterinario — cada gato es diferente. Algunas comidas húmedas son solo complementarias — la etiqueta debe decir completa. Los premios también cuentan: si das premios, da un poco menos de cena.";L.es.feedWetUnit="🍱 {units} de húmeda por día";L.es.feedNoteUnit="Aprox: seca ≈{dryKcal} cal/taza, cada {unit} ≈{wetKcal} cal ({src}). Revisa la guía del paquete o pregunta a tu veterinario.";
+
+/* ---- grooming (full category) + shots/vaccines, 4 languages ---- */
+L.en.tools[5]="Care & Shots";L.tr.tools[5]="Bakım & Aşı";L.he.tools[5]="טיפול וחיסונים";L.es.tools[5]="Cuidado y Vacunas";
+L.en.careTitle="Care, Vet & Shots for {n}";L.tr.careTitle="{n} için Bakım, Veteriner & Aşı";L.he.careTitle="טיפול, וטרינר וחיסונים ל{n}";L.es.careTitle="Cuidado, Vet y Vacunas de {n}";
+L.en.shotsTitle="💉 Shots / Vaccines for {n}";L.en.shotsSub="Tap a shot — save the date it was given and the next due date your vet gave you.";L.en.lastGiven="Last given";L.en.nextDueDate="Next due";L.en.clearDates="Clear dates";L.en.earlierVaccines="Earlier record — Vaccines: {d}";L.en.shotsNote="Schedules are different for every cat — your vet's date wins. Take the vaccine record to vet visits.";
+L.en.shots=[["Rabies","Required by law in many places. Ask your vet if {n} needs it every 1 year or every 3 years."],["FVRCP","Protects against cat flu viruses and panleukopenia (cat distemper)."],["FeLV","Feline leukemia — mainly for cats who go outdoors or live with other cats. Ask your vet if {n} needs it."]];
+L.tr.shotsTitle="💉 {n} için Aşılar";L.tr.shotsSub="Bir aşıya dokunun — yapıldığı tarihi ve veterinerinizin verdiği sonraki tarihi kaydedin.";L.tr.lastGiven="Son yapılış";L.tr.nextDueDate="Sonraki tarih";L.tr.clearDates="Tarihleri sil";L.tr.earlierVaccines="Eski kayıt — Aşılar: {d}";L.tr.shotsNote="Takvim her kedi için farklıdır — veterinerinizin tarihi geçerlidir. Aşı karnesini veteriner ziyaretlerine götürün.";
+L.tr.shots=[["Kuduz","Birçok yerde yasa gereğidir. {n} için her yıl mı 3 yılda bir mi gerektiğini veterinerinize sorun."],["FVRCP","Kedi gribi virüslerine ve panlökopeniye (kedi gençlik hastalığı) karşı korur."],["FeLV","Kedi lösemisi — çoğunlukla dışarı çıkan veya başka kedilerle yaşayan kediler için. {n} için gerekip gerekmediğini veterinerinize sorun."]];
+L.he.shotsTitle="💉 חיסונים ל{n}";L.he.shotsSub="הקישו על חיסון — שמרו את תאריך החיסון ואת התאריך הבא שהווטרינר נתן.";L.he.lastGiven="ניתן לאחרונה";L.he.nextDueDate="הבא בתור";L.he.clearDates="מחק תאריכים";L.he.earlierVaccines="רישום קודם — חיסונים: {d}";L.he.shotsNote="הלו״ז שונה לכל חתול — התאריך של הווטרינר קובע. קחו את פנקס החיסונים לביקורי וטרינר.";
+L.he.shots=[["כלבת","נדרש בחוק במקומות רבים. שאלו את הווטרינר אם {n} צריך כל שנה או כל 3 שנים."],["FVRCP","מגן מפני וירוסי שפעת חתולים ופנלוקופניה (חתלתלת)."],["FeLV","לוקמיה של חתולים — בעיקר לחתולים שיוצאים החוצה או חיים עם חתולים אחרים. שאלו את הווטרינר אם {n} צריך את זה."]];
+L.es.shotsTitle="💉 Vacunas de {n}";L.es.shotsSub="Toca una vacuna — guarda la fecha en que se puso y la próxima fecha que te dio el veterinario.";L.es.lastGiven="Última vez";L.es.nextDueDate="Próxima fecha";L.es.clearDates="Borrar fechas";L.es.earlierVaccines="Registro anterior — Vacunas: {d}";L.es.shotsNote="El calendario es diferente para cada gato — manda la fecha de tu veterinario. Lleva el registro de vacunas a las visitas.";
+L.es.shots=[["Rabia","Obligatoria por ley en muchos lugares. Pregunta a tu veterinario si {n} la necesita cada año o cada 3 años."],["FVRCP","Protege contra los virus de la gripe felina y la panleucopenia (moquillo felino)."],["FeLV","Leucemia felina — sobre todo para gatos que salen o viven con otros gatos. Pregunta si {n} la necesita."]];
+
+L.en.groomLabel="Grooming";L.en.groomTitle="✂️ Grooming for {n}";L.en.groomSub="Brush, nails, bath, teeth, ears and shedding at home — or the groomer. Tap one, tap Done, the app remembers.";
+L.en.groomTabs=["🏠 At Home","💈 Groomer"];L.en.groomerWord="Groomer";L.en.groomerTitle="💈 Groomer Visit";L.en.groomerTip="Nails, de-shedding, mats — and a rare bath only if needed. A good groomer does it gently. Many cats go every 6–8 weeks.";
+L.en.groomerNamePh="Groomer name / place…";L.en.lastVisit="Last visit";L.en.nextAppt="Next appointment";L.en.addReminder="🔔 Add reminder";L.en.reminderAdded="🔔 Reminder added ✓";L.en.noAppt="No next appointment yet — pick a date above 👆";
+L.en.stepWord="Step";L.en.back="← Back";L.en.nextStep="Next →";L.en.startAgain="↺ Start again";L.en.quickWord="pink quick — don't cut!";L.en.tipOnly="only this tip ✓";
+L.en.groomItems=[["Brush","every 2–3 days","Gentle strokes with the fur. Long hair needs it more often. Tight mat? Don't pull it — ask a groomer or vet."],["Nails","every ~2 weeks","Cut only the clear tip. Follow the picture guide below — one paw at a time, treats ready."],["Bath","rarely — only when truly needed","Most cats never need a bath — they clean themselves. Only if very dirty or sticky, or your vet says so: lukewarm water, cat shampoo only, keep water out of ears and eyes."],["Teeth","every day if you can","Cat toothpaste only — never human toothpaste. Start with a finger brush and a tiny amount."],["Ears","check every week","Look and wipe the outer ear only. Never put anything deep inside. Smell, redness or scratching → vet."],["Shedding","comb every week","A de-shedding comb takes loose fur before it lands on the sofa. More combing in spring and fall."]];
+L.en.nailTitle="🐾 How to cut nails — step by step";
+L.en.nailSteps=[["Get ready","Calm place, good light, cat nail clippers and treats ready. One paw at a time — no rush."],["Press the paw","Hold the paw gently and press the soft pad. The nail comes out."],["See the pink quick","Inside the nail is a pink part — that's the quick, with blood in it. Never cut the pink part."],["Cut only the tip","Cut only the clear tip, a tiny bit, well away from the pink. Not sure? Cut less."],["Treat & praise","A treat after each paw. If {n} is stressed, or you are not sure, stop — a vet or groomer can do it."]];
+
+L.tr.groomLabel="Tüy Bakımı";L.tr.groomTitle="✂️ {n} için Tüy Bakımı";L.tr.groomSub="Evde tarama, tırnak, banyo, diş, kulak ve tüy dökme — veya kuaför. Birine dokunun, Yapıldı'ya dokunun, uygulama hatırlar.";
+L.tr.groomTabs=["🏠 Evde","💈 Kuaför"];L.tr.groomerWord="Kuaför";L.tr.groomerTitle="💈 Kuaför Ziyareti";L.tr.groomerTip="Tırnak, tüy dökme bakımı, keçeleşmiş tüy — ve gerekirse nadiren banyo. İyi bir kuaför nazikçe yapar. Birçok kedi 6–8 haftada bir gider.";
+L.tr.groomerNamePh="Kuaför adı / yeri…";L.tr.lastVisit="Son ziyaret";L.tr.nextAppt="Sonraki randevu";L.tr.addReminder="🔔 Hatırlatma ekle";L.tr.reminderAdded="🔔 Hatırlatma eklendi ✓";L.tr.noAppt="Henüz sonraki randevu yok — yukarıdan tarih seçin 👆";
+L.tr.stepWord="Adım";L.tr.back="← Geri";L.tr.nextStep="İleri →";L.tr.startAgain="↺ Baştan başla";L.tr.quickWord="pembe kısım — kesmeyin!";L.tr.tipOnly="sadece bu uç ✓";
+L.tr.groomItems=[["Tarama","2–3 günde bir","Tüy yönünde nazikçe tarayın. Uzun tüy daha sık ister. Sıkı keçe mi var? Çekmeyin — kuaföre veya veterinere sorun."],["Tırnaklar","~2 haftada bir","Sadece şeffaf ucu kesin. Aşağıdaki resimli rehberi izleyin — her seferinde bir pati, ödüller hazır."],["Banyo","nadiren — sadece gerçekten gerekirse","Çoğu kedinin banyoya hiç ihtiyacı olmaz — kendilerini temizlerler. Sadece çok kirli veya yapışkan ise, ya da veterineriniz söylerse: ılık su, sadece kedi şampuanı, kulaklara ve gözlere su kaçırmayın."],["Dişler","yapabilirseniz her gün","Sadece kedi diş macunu — asla insan diş macunu değil. Parmak fırçası ve azıcık macunla başlayın."],["Kulaklar","her hafta kontrol","Bakın ve sadece dış kulağı silin. Asla derine bir şey sokmayın. Koku, kızarıklık veya kaşıma → veteriner."],["Tüy Dökme","her hafta tarayın","Tüy dökme tarağı, gevşek tüyü kanepeye düşmeden alır. İlkbahar ve sonbaharda daha çok tarayın."]];
+L.tr.nailTitle="🐾 Tırnak nasıl kesilir — adım adım";
+L.tr.nailSteps=[["Hazırlanın","Sakin yer, iyi ışık, kedi tırnak makası ve ödüller hazır. Her seferinde bir pati — acele yok."],["Patiyi sıkın","Patiyi nazikçe tutun ve yumuşak yastığa basın. Tırnak dışarı çıkar."],["Pembe kısmı görün","Tırnağın içinde pembe bir kısım var — içinde kan olan canlı kısımdır. Pembe kısmı asla kesmeyin."],["Sadece ucu kesin","Sadece şeffaf ucu, azıcık, pembeden iyice uzakta kesin. Emin değil misiniz? Daha az kesin."],["Ödül & övgü","Her patiden sonra ödül. {n} stresliyse veya emin değilseniz durun — veteriner veya kuaför yapabilir."]];
+
+L.he.groomLabel="טיפוח";L.he.groomTitle="✂️ טיפוח ל{n}";L.he.groomSub="הברשה, ציפורניים, אמבטיה, שיניים, אוזניים ונשירה בבית — או מספרה. הקישו על אחד, הקישו נעשה, והאפליקציה זוכרת.";
+L.he.groomTabs=["🏠 בבית","💈 מספרה"];L.he.groomerWord="מספרה";L.he.groomerTitle="💈 ביקור במספרה";L.he.groomerTip="ציפורניים, נשירה, קשרים — ואמבטיה נדירה רק אם צריך. ספר טוב עושה את זה בעדינות. חתולים רבים הולכים כל 6–8 שבועות.";
+L.he.groomerNamePh="שם המספרה / מקום…";L.he.lastVisit="ביקור אחרון";L.he.nextAppt="התור הבא";L.he.addReminder="🔔 הוסף תזכורת";L.he.reminderAdded="🔔 התזכורת נוספה ✓";L.he.noAppt="עדיין אין תור הבא — בחרו תאריך למעלה 👆";
+L.he.stepWord="שלב";L.he.back="חזרה →";L.he.nextStep="← הבא";L.he.startAgain="↺ להתחיל שוב";L.he.quickWord="החלק הוורוד — לא לחתוך!";L.he.tipOnly="רק הקצה הזה ✓";
+L.he.groomItems=[["הברשה","כל 2–3 ימים","משיכות עדינות עם כיוון הפרווה. פרווה ארוכה צריכה יותר. קשר צמוד? לא למשוך — שאלו ספר או וטרינר."],["ציפורניים","כל ~שבועיים","חותכים רק את הקצה השקוף. עקבו אחרי המדריך המצויר למטה — כפה אחת בכל פעם, חטיפים מוכנים."],["אמבטיה","לעתים רחוקות — רק כשממש צריך","רוב החתולים לא צריכים אמבטיה אף פעם — הם מנקים את עצמם. רק אם החתול מאוד מלוכלך או דביק, או שהווטרינר אומר: מים פושרים, שמפו לחתולים בלבד, בלי מים באוזניים ובעיניים."],["שיניים","כל יום אם אפשר","משחת שיניים לחתולים בלבד — לעולם לא משחה של בני אדם. התחילו עם מברשת אצבע ומעט מאוד."],["אוזניים","בדיקה כל שבוע","מסתכלים ומנגבים רק את האוזן החיצונית. לעולם לא להכניס שום דבר עמוק. ריח, אדמומיות או גירוד ← וטרינר."],["נשירה","סירוק כל שבוע","מסרק נשירה לוקח פרווה רופפת לפני שהיא נוחתת על הספה. יותר סירוק באביב ובסתיו."]];
+L.he.nailTitle="🐾 איך גוזרים ציפורניים — שלב אחרי שלב";
+L.he.nailSteps=[["מתכוננים","מקום רגוע, אור טוב, קוצץ ציפורניים לחתולים וחטיפים מוכנים. כפה אחת בכל פעם — בלי לחץ."],["לוחצים על הכפה","מחזיקים את הכפה בעדינות ולוחצים על הכרית הרכה. הציפורן יוצאת החוצה."],["רואים את החלק הוורוד","בתוך הציפורן יש חלק ורוד — שם יש דם. לעולם לא לחתוך את החלק הוורוד."],["חותכים רק את הקצה","חותכים רק את הקצה השקוף, מעט מאוד, רחוק מהוורוד. לא בטוחים? חותכים פחות."],["חטיף ושבח","חטיף אחרי כל כפה. אם {n} לחוץ, או שאינכם בטוחים, עוצרים — וטרינר או ספר יכולים לעשות את זה."]];
+
+L.es.groomLabel="Aseo";L.es.groomTitle="✂️ Aseo de {n}";L.es.groomSub="Cepillo, uñas, baño, dientes, oídos y muda en casa — o la peluquería. Toca uno, toca Hecho, y la app lo recuerda.";
+L.es.groomTabs=["🏠 En Casa","💈 Peluquería"];L.es.groomerWord="Peluquería";L.es.groomerTitle="💈 Visita a la Peluquería";L.es.groomerTip="Uñas, muda, nudos — y un baño raro solo si hace falta. Un buen peluquero lo hace con suavidad. Muchos gatos van cada 6–8 semanas.";
+L.es.groomerNamePh="Nombre / lugar de la peluquería…";L.es.lastVisit="Última visita";L.es.nextAppt="Próxima cita";L.es.addReminder="🔔 Añadir recordatorio";L.es.reminderAdded="🔔 Recordatorio añadido ✓";L.es.noAppt="Aún no hay próxima cita — elige una fecha arriba 👆";
+L.es.stepWord="Paso";L.es.back="← Atrás";L.es.nextStep="Siguiente →";L.es.startAgain="↺ Empezar otra vez";L.es.quickWord="parte rosa — ¡no cortar!";L.es.tipOnly="solo esta punta ✓";
+L.es.groomItems=[["Cepillo","cada 2–3 días","Pasadas suaves con el pelo. El pelo largo lo necesita más. ¿Un nudo apretado? No tires — pregunta a un peluquero o veterinario."],["Uñas","cada ~2 semanas","Corta solo la punta transparente. Sigue la guía con dibujos de abajo — una pata cada vez, premios listos."],["Baño","rara vez — solo cuando de verdad haga falta","La mayoría de los gatos nunca necesitan un baño — se limpian solos. Solo si está muy sucio o pegajoso, o tu veterinario lo dice: agua tibia, champú para gatos solamente, sin agua en oídos ni ojos."],["Dientes","cada día si puedes","Pasta de dientes para gatos solamente — nunca pasta humana. Empieza con cepillo de dedo y muy poca cantidad."],["Oídos","revisar cada semana","Mira y limpia solo el oído externo. Nunca metas nada profundo. Olor, enrojecimiento o rascado → veterinario."],["Muda","peinar cada semana","Un peine de muda quita el pelo suelto antes de que caiga en el sofá. Más peinado en primavera y otoño."]];
+L.es.nailTitle="🐾 Cómo cortar las uñas — paso a paso";
+L.es.nailSteps=[["Prepárate","Lugar tranquilo, buena luz, cortauñas para gatos y premios listos. Una pata cada vez — sin prisa."],["Aprieta la pata","Sostén la pata con suavidad y aprieta la almohadilla blanda. La uña sale."],["Ve la parte rosa","Dentro de la uña hay una parte rosa — ahí hay sangre. Nunca cortes la parte rosa."],["Corta solo la punta","Corta solo la punta transparente, muy poquito, lejos de lo rosa. ¿No estás seguro? Corta menos."],["Premio y elogio","Un premio después de cada pata. Si {n} está estresado, o no estás seguro, para — un veterinario o peluquero puede hacerlo."]];
+
 var lang="en",t=L.en;
 var chipIcons=["🍽️","💧","🧹","🧶","🪮","💊"],chipDone=[0,0,0,0,0,0];
 var foodIcons=["🍗","🦃","🥩","🍖","🍣","🥚","🎃","🥕","🫛","🫐","🍌","🫘","🍠","🍎","🐟","🧀","🥣","🥛","🍿","🍞","🍰","🥑","🥓","🍫","☕","🧅","🍇","🍺","🍬","🌰","🥖","🦴","🌸"];
@@ -586,6 +695,9 @@ var selBrand=0,updFwRef=null,brandPicked=false,foodTab="brands";
 /* auto feeder portion helper state (example numbers until measured) */
 var feederAmt=2,feederUnit="tbsp",feederPortions=4,feederWetCans=1,feederCanSize="small",feederTouched=false;
 var careIcons=["🩺","💉","🪲","💊","🏠"],careDates=[null,null,null,null,null];
+var groomIcons=["🪮","✂️","🛁","🦷","👂","✨"],groomEvery=[3,14,365,2,7,7,42],groomDates=[null,null,null,null,null,null,null];
+var groomNext=null,groomerName="",groomTab="home",selGroom=0,nailStep=0;
+var shotDates=[null,null,null],shotNext=[null,null,null],selShot=0;
 var taskDates=[null,null,null,null,null,null];
 var weightLog=[],reminders=[],selFood=-1,openPanel=-1,latestWeight=10,actIdx=0,litterVisits=0,photoUploaded=false;
 var seenWhere="",savedPhoto="";
@@ -605,6 +717,9 @@ function saveState(){
    v:1,lang:lang,name:catName(),photo:savedPhoto,day:todayKey(),
    chipDone:chipDone,litterVisits:litterVisits,
    careDates:careDates.map(isoOrNull),taskDates:taskDates.map(isoOrNull),
+   groomDates:groomDates.map(isoOrNull),groomNext:isoOrNull(groomNext),groomerName:groomerName,
+   groomTab:groomTab,selGroom:selGroom,
+   shotDates:shotDates.map(isoOrNull),shotNext:shotNext.map(isoOrNull),selShot:selShot,
    seenWhere:seenWhere,
    weightLog:weightLog.map(function(x){return{lb:x.lb,date:isoOrNull(x.date)}}),
    latestWeight:latestWeight,
@@ -636,6 +751,16 @@ function loadState(){
  while(careDates.length<5)careDates.push(null);
  if(Array.isArray(d.taskDates))taskDates=d.taskDates.slice(0,6).map(dateOrNull);
  while(taskDates.length<6)taskDates.push(null);
+ if(Array.isArray(d.groomDates))groomDates=d.groomDates.slice(0,7).map(dateOrNull);
+ while(groomDates.length<7)groomDates.push(null);
+ groomNext=dateOrNull(d.groomNext);groomerName=String(d.groomerName||"").slice(0,60);
+ if(d.groomTab==="home"||d.groomTab==="groomer")groomTab=d.groomTab;
+ if(+d.selGroom>=0&&+d.selGroom<=5)selGroom=Math.round(+d.selGroom);
+ if(Array.isArray(d.shotDates))shotDates=d.shotDates.slice(0,3).map(dateOrNull);
+ while(shotDates.length<3)shotDates.push(null);
+ if(Array.isArray(d.shotNext))shotNext=d.shotNext.slice(0,3).map(dateOrNull);
+ while(shotNext.length<3)shotNext.push(null);
+ if(+d.selShot>=0&&+d.selShot<=2)selShot=Math.round(+d.selShot);
  seenWhere=String(d.seenWhere||"").slice(0,80);
  if(Array.isArray(d.weightLog))weightLog=d.weightLog.filter(function(x){
   return x&&+x.lb>=1&&+x.lb<=40&&dateOrNull(x.date);
@@ -674,6 +799,13 @@ function dueTxt(date,interval){
  var when=days<0?t.overdue:days===0?t.today:days===1?t.tomorrow:t.inDays.replace("{d}",days);
  return t.lastDone+": "+dstr(date)+" · "+t.nextDue+": "+when;
 }
+
+function dateInputVal(d){if(!d)return"";var x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
+function parseDateInput(v){return v?new Date(v+"T12:00:00"):null}
+function daysUntil(d){return Math.round((new Date(new Date(d).toDateString())-new Date(new Date().toDateString()))/864e5)}
+function whenTxt(d){var days=daysUntil(d);return days<0?t.overdue:days===0?t.today:days===1?t.tomorrow:t.inDays.replace("{d}",days)}
+function isDue(date,interval){return !!date&&(daysUntil(date)+interval)<=0}
+function doneTodayTxt(date){return date&&daysUntil(date)===0}
 function buildChips(){
  var c=$("chips");c.innerHTML="";
  t.chips.forEach(function(lbl,i){
@@ -743,10 +875,16 @@ var menu=[
    +'<div class="brandRes" id="treatRes" aria-live="polite"></div><div class="treatGrid" id="treatGrid"></div><p class="brandNote">'+t.treatNote+'</p></div>';}},
  {icon:"🩺",cls:"t6",label:function(){return t.tools[5]},panel:function(){
    return '<h2 id="careTitleEl">'+fmtH(t.careTitle)+"</h2><p>"+t.careSub+'</p>'
+   +'<div class="shotsCard" id="shotsBox"></div>'
    +'<div class="weightCard"><h3 id="wTitle">'+fmtH(t.weightTitle)+'</h3><p id="wSub">'+fmtH(t.weightSub)+"</p>"
    +'<div class="weightEntry"><input type="number" id="wInput" step="0.01" min="1" max="40" inputmode="decimal" placeholder="10.5" aria-label="weight lb"><span>lb</span></div>'
    +'<button class="addBtn" id="wSave">'+t.saveWeight+'</button><div id="wSummary"></div>'+visitsHTML("Care")+'</div>'
    +'<div id="careRows"></div>';}},
+ {icon:"✂️",cls:"t8",label:function(){return t.groomLabel},panel:function(){
+   return '<h2 id="groomTitleEl">'+fmtH(t.groomTitle)+'</h2><p id="groomSubEl">'+fmtH(t.groomSub)+'</p>'
+   +'<div class="subTabs" role="tablist" aria-label="Grooming">'
+   +[["home",0],["groomer",1]].map(function(x){return '<button type="button" class="subTabBtn'+(groomTab===x[0]?" on":"")+'" data-groomtab="'+x[0]+'" role="tab" aria-selected="'+(groomTab===x[0])+'">'+t.groomTabs[x[1]]+"</button>"}).join("")+"</div>"
+   +'<div id="groomBody"></div>';}},
  {icon:"🔔",cls:"t7",label:function(){return t.remTitle},panel:function(){
    return "<h2>"+t.remTitle+"</h2><p>"+t.remSub+'</p><div class="remForm">'
    +'<input type="text" id="remText" maxlength="60" placeholder="'+t.remPh+'">'
@@ -828,9 +966,142 @@ function buildDevices(){
  });
  wireVisits("Station");
 }
+
+/* ---- shots / vaccines: big visible card at the top of Care & Shots.
+   Tap a shot, its dates open below. Dates are the user's / vet's own —
+   the app does not guess a schedule. ---- */
+function buildShots(){
+ var w=$("shotsBox");if(!w)return;
+ var legacy=careDates[1]?'<p class="legacyShot">💉 '+t.earlierVaccines.replace("{d}",dstr(careDates[1]))+"</p>":"";
+ var grid=t.shots.map(function(sh,i){
+  var small=shotDates[i]?dstr(shotDates[i]):"—";
+  var due=shotNext[i]&&daysUntil(shotNext[i])<=0;
+  return '<button type="button" class="shotBtn'+(selShot===i?" sel":"")+'" data-shot="'+i+'"><span class="ic">💉</span>'+sh[0]
+   +"<small"+(due?' class="dueDot"':"")+">"+(due?"⚠️ ":"")+small+"</small></button>";
+ }).join("");
+ var sh=t.shots[selShot];
+ var status=(shotDates[selShot]?t.lastGiven+": "+dstr(shotDates[selShot]):t.notYet)
+  +(shotNext[selShot]?" · "+t.nextDueDate+": "+dstr(shotNext[selShot])+" ("+whenTxt(shotNext[selShot])+")":"");
+ var dueNow=shotNext[selShot]&&daysUntil(shotNext[selShot])<=0;
+ w.innerHTML='<h3 id="shotsTitleEl">'+fmtH(t.shotsTitle)+"</h3><p>"+t.shotsSub+"</p>"+legacy
+  +'<div class="shotGrid">'+grid+"</div>"
+  +'<div class="shotDetail"><h3>💉 '+sh[0]+'</h3><p class="gtip">'+fmtH(sh[1])+'</p>'
+  +'<p class="gstatus'+(dueNow?" due":"")+'">'+status+"</p>"
+  +'<div class="dateGrid"><label>'+t.lastGiven+'<input type="date" id="shotLast" aria-label="'+t.lastGiven+'" value="'+dateInputVal(shotDates[selShot])+'"></label>'
+  +'<label>'+t.nextDueDate+'<input type="date" id="shotNextIn" aria-label="'+t.nextDueDate+'" value="'+dateInputVal(shotNext[selShot])+'"></label></div>'
+  +'<button class="doneBtn" id="shotDone">✓ '+t.doneToday+"</button>"
+  +((shotDates[selShot]||shotNext[selShot])?'<br><button class="clearBtn" id="shotClear">'+t.clearDates+"</button>":"")
+  +"</div>"
+  +'<p class="shotsNote">'+t.shotsNote+"</p>";
+ w.querySelectorAll("[data-shot]").forEach(function(b){
+  b.onclick=function(){selShot=+b.dataset.shot;saveState();buildShots()};
+ });
+ $("shotLast").addEventListener("change",function(){
+  shotDates[selShot]=parseDateInput(this.value);
+  if(shotDates[selShot])careDates[1]=shotDates[selShot];
+  saveState();buildShots();
+ });
+ $("shotNextIn").addEventListener("change",function(){
+  shotNext[selShot]=parseDateInput(this.value);saveState();buildShots();
+ });
+ $("shotDone").onclick=function(){
+  shotDates[selShot]=new Date();careDates[1]=shotDates[selShot];
+  saveState();buildShots();
+ };
+ var cl=$("shotClear");
+ if(cl)cl.onclick=function(){shotDates[selShot]=null;shotNext[selShot]=null;saveState();buildShots()};
+}
+/* ---- grooming: At Home (brush/nails/bath/teeth/ears/shedding) and
+   Groomer (last visit, next appointment, reminder) ---- */
+function nailGuideHTML(){
+ var emojis=["😺🍬","🐾👆","🩷⚠️","✂️","🍬💛"];
+ var step=t.nailSteps[nailStep];
+ var label=nailStep===2?'<text x="158" y="34" font-size="16" font-weight="900" fill="#c2410c" text-anchor="middle">'+t.quickWord+"</text>"
+  :nailStep===3?'<text x="250" y="168" font-size="16" font-weight="900" fill="#07685c" text-anchor="middle">'+t.tipOnly+"</text>":"";
+ return '<div class="nailGuide"><h4>'+t.nailTitle+'</h4>'
+  +'<div class="nailStage step'+nailStep+'"><span class="stageEmoji">'+emojis[nailStep]+'</span>'
+  +'<svg viewBox="0 0 320 185" role="img" aria-label="cat paw and nail diagram">'
+  +'<g class="pawG"><ellipse cx="128" cy="112" rx="82" ry="60" fill="#33333d"/>'
+  +'<ellipse cx="72" cy="66" rx="21" ry="17" fill="#33333d"/><ellipse cx="116" cy="52" rx="22" ry="18" fill="#33333d"/><ellipse cx="162" cy="54" rx="22" ry="18" fill="#33333d"/>'
+  +'<ellipse cx="128" cy="128" rx="36" ry="27" fill="#ff9db4"/>'
+  +'<ellipse cx="72" cy="70" rx="11" ry="9" fill="#ff9db4"/><ellipse cx="116" cy="56" rx="12" ry="10" fill="#ff9db4"/><ellipse cx="162" cy="58" rx="12" ry="10" fill="#ff9db4"/></g>'
+  +'<g class="nailG"><path d="M186 66 Q238 34 282 66 Q244 84 196 90 Q186 78 186 66 Z" fill="#f7ecd4" stroke="#c9b48a" stroke-width="3"/>'
+  +'<path class="quick" d="M198 70 Q230 52 252 64 Q228 76 204 80 Q198 76 198 70 Z" fill="#ff7d9c"/>'
+  +'<path class="nailTip" d="M262 54 Q276 58 282 66 Q272 72 260 76 Q258 64 262 54 Z" fill="#fff7e6" stroke="#c9b48a" stroke-width="2"/>'
+  +'<line class="cutline" x1="259" y1="42" x2="259" y2="88" stroke="#0e8a7b" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/></g>'
+  +'<text class="scissors" x="272" y="40" font-size="34" text-anchor="middle">✂️</text>'
+  +label+"</svg></div>"
+  +'<div class="nailCap"><span class="stepNo">'+t.stepWord+" "+(nailStep+1)+" / 5</span><b>"+step[0]+"</b><p>"+fmtH(step[1])+"</p></div>"
+  +'<div class="nailDots">'+t.nailSteps.map(function(_,i){return '<i class="'+(i===nailStep?"on":"")+'"></i>'}).join("")+"</div>"
+  +'<div class="nailNav"><button type="button" id="nailBack"'+(nailStep===0?" disabled":"")+">"+t.back+'</button>'
+  +'<button type="button" class="next" id="nailNext">'+(nailStep===4?t.startAgain:t.nextStep)+"</button></div></div>";
+}
+function buildGrooming(){
+ var body=$("groomBody");if(!body)return;
+ document.querySelectorAll("[data-groomtab]").forEach(function(b){
+  var on=b.dataset.groomtab===groomTab;
+  b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");
+ });
+ if(groomTab==="home"){
+  var grid=t.groomItems.map(function(it,i){
+   var due=isDue(groomDates[i],groomEvery[i]);
+   var small=doneTodayTxt(groomDates[i])?"✓ "+t.today:groomDates[i]?dstr(groomDates[i]):"—";
+   return '<button type="button" class="groomBtn'+(selGroom===i?" sel":"")+'" data-groom="'+i+'"><span class="ic">'+groomIcons[i]+"</span>"+it[0]
+    +"<small"+(due?' class="dueDot"':"")+">"+(due?"⚠️ ":"")+small+"</small></button>";
+  }).join("");
+  var it=t.groomItems[selGroom];
+  body.innerHTML='<div class="groomGrid">'+grid+"</div>"
+   +'<div class="groomDetail"><h3>'+groomIcons[selGroom]+" "+it[0]+'</h3><p class="every">'+it[1]+'</p><p class="gtip">'+it[2]+"</p>"
+   +'<p class="gstatus'+(isDue(groomDates[selGroom],groomEvery[selGroom])?" due":"")+'">'+dueTxt(groomDates[selGroom],groomEvery[selGroom])+"</p>"
+   +'<div class="dateGrid"><label>'+t.lastDone+'<input type="date" id="groomLast" aria-label="'+t.lastDone+'" value="'+dateInputVal(groomDates[selGroom])+'"></label>'
+   +'<label>&nbsp;<button class="doneBtn" id="groomDone" style="width:100%">✓ '+t.doneToday+"</button></label></div>"
+   +(selGroom===1?nailGuideHTML():"")
+   +"</div>";
+  body.querySelectorAll("[data-groom]").forEach(function(b){
+   b.onclick=function(){selGroom=+b.dataset.groom;if(selGroom!==1)nailStep=0;saveState();buildGrooming()};
+  });
+  $("groomLast").addEventListener("change",function(){
+   groomDates[selGroom]=parseDateInput(this.value);saveState();buildGrooming();
+  });
+  $("groomDone").onclick=function(){
+   groomDates[selGroom]=new Date();
+   if(selGroom===0){chipDone[4]=1;buildChips();ring()}
+   saveState();buildGrooming();
+  };
+  var nb=$("nailBack"),nn=$("nailNext");
+  if(nb)nb.onclick=function(){nailStep=Math.max(0,nailStep-1);buildGrooming()};
+  if(nn)nn.onclick=function(){nailStep=nailStep===4?0:nailStep+1;buildGrooming()};
+  return;
+ }
+ /* groomer tab */
+ var remText="✂️ "+t.groomerWord+" — "+catName()+(groomerName?" ("+groomerName+")":"");
+ var already=groomNext&&reminders.some(function(r){return r.text===remText&&r.date&&daysUntil(r.date)===daysUntil(groomNext)});
+ body.innerHTML='<div class="groomDetail" style="margin-top:0"><h3>'+t.groomerTitle+'</h3><p class="gtip">'+t.groomerTip+"</p>"
+  +'<input type="text" class="groomerName" id="groomerName" maxlength="60" value="'+esc(groomerName)+'" placeholder="'+t.groomerNamePh+'">'
+  +'<p class="gstatus'+(isDue(groomDates[6],groomEvery[6])?" due":"")+'">'+t.lastVisit+": "+dueTxt(groomDates[6],groomEvery[6])+"</p>"
+  +'<div class="dateGrid"><label>'+t.lastVisit+'<input type="date" id="groomerLast" aria-label="'+t.lastVisit+'" value="'+dateInputVal(groomDates[6])+'"></label>'
+  +'<label>'+t.nextAppt+'<input type="date" id="groomerNext" aria-label="'+t.nextAppt+'" value="'+dateInputVal(groomNext)+'"></label></div>'
+  +'<p class="gstatus'+(groomNext&&daysUntil(groomNext)<=0?" due":"")+'">'
+  +(groomNext?"📅 "+t.nextAppt+": "+dstr(groomNext)+" ("+whenTxt(groomNext)+")":t.noAppt)+"</p>"
+  +'<button class="doneBtn" id="groomerDone">✓ '+t.doneToday+"</button>"
+  +(groomNext?'<br><button class="clearBtn" id="groomerRem" style="color:var(--teal)"'+(already?" disabled":"")+">"+(already?t.reminderAdded:t.addReminder)+"</button>":"")
+  +"</div>";
+ $("groomerName").addEventListener("input",function(){groomerName=this.value;saveState()});
+ $("groomerName").addEventListener("change",function(){buildGrooming()});
+ $("groomerLast").addEventListener("change",function(){groomDates[6]=parseDateInput(this.value);saveState();buildGrooming()});
+ $("groomerNext").addEventListener("change",function(){groomNext=parseDateInput(this.value);saveState();buildGrooming()});
+ $("groomerDone").onclick=function(){groomDates[6]=new Date();saveState();buildGrooming()};
+ var gr=$("groomerRem");
+ if(gr)gr.onclick=function(){
+  reminders.push({text:remText,date:groomNext});
+  reminders.sort(function(a,b){return (a.date||9e15)-(b.date||9e15)});
+  saveState();buildGrooming();
+ };
+}
 function buildCare(){
  var w=$("careRows");if(!w)return;w.innerHTML="";
  t.care.forEach(function(lbl,i){
+  if(i===1)return; /* vaccines live in the shots card above */
   var row=document.createElement("div");row.className="careRow";
   var extra=i===4?'<input type="text" id="seenWhere" maxlength="80" value="'+esc(seenWhere)+'" placeholder="'+t.lastSeenPh+'">':"";
   row.innerHTML='<span class="ic">'+careIcons[i]+'</span><div class="tt"><b>'+lbl+"</b><span>"
@@ -1292,7 +1563,7 @@ function wirePanel(i){
   return;
  }
  if(i===6){
-  buildCare();renderWeightSummary();wireVisits("Care");
+  buildShots();buildCare();renderWeightSummary();wireVisits("Care");
   var wi=$("wInput");
   if(weightLog.length)wi.value=latestWeight;
   var doSave=function(){
@@ -1308,6 +1579,13 @@ function wirePanel(i){
   return;
  }
  if(i===7){
+  document.querySelectorAll("[data-groomtab]").forEach(function(b){
+   b.onclick=function(){groomTab=b.dataset.groomtab;saveState();buildGrooming()};
+  });
+  buildGrooming();
+  return;
+ }
+ if(i===8){
   buildReminders();
   $("remAdd").onclick=function(){
    var txt=$("remText").value.trim();if(!txt)return;
@@ -1378,13 +1656,16 @@ function updateName(){
  [["sndNoteTxt",t.sndNote],["gamesTitle",t.gamesT],["gamesSub",t.gamesP],
   ["ageSub",t.ageP],["fwTitleEl",t.fwT],["careTitleEl",t.careTitle],
   ["wTitle",t.weightTitle],["wSub",t.weightSub],
-  ["visSubCare",t.visitsSub],["visSubStation",t.visitsSub]].forEach(function(p){
+  ["visSubCare",t.visitsSub],["visSubStation",t.visitsSub],
+  ["groomTitleEl",t.groomTitle],["groomSubEl",t.groomSub]].forEach(function(p){
   var el=$(p[0]);if(el)el.textContent=fmt(p[1]);
  });
  /* Food & Portion explanation ("{name} needs about … calories", treat
     budget) is built inside updFw — re-run it so a name change updates
     it live too, not only when the panel is reopened */
  if(openPanel===5&&updFwRef)updFwRef();
+ if(openPanel===6)buildShots();
+ if(openPanel===7)buildGrooming();
 }
 /* language */
 function setLang(code){

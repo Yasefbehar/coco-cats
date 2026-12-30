@@ -1,0 +1,17 @@
+{
+  "name": "Coco & Cats",
+  "short_name": "Coco & Cats",
+  "description": "Your cat's happy home — care, play and useful tools in one place.",
+  "lang": "en",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e8f7fd",
+  "theme_color": "#0e8a7b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

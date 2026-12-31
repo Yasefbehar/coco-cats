@@ -849,7 +849,7 @@ var menu=[
    +'<div class="result" id="ageRes"></div>';}},
  {icon:"🐟",cls:"t4",label:function(){return t.tools[3]},panel:function(){
    return "<h2>"+t.foodT+"</h2><p>"+t.foodP+'</p><div class="result" id="foodRes" style="display:none;position:sticky;top:8px;z-index:5;margin:0 0 16px;box-shadow:0 8px 20px rgba(23,58,77,.16)"></div><div class="foodGrid" id="foodGrid"></div>';}},
- {icon:"🥣",cls:"t5",label:function(){return t.tools[4]},panel:function(){
+ {icon:"🥣📷",cls:"t5",label:function(){return t.tools[4]},panel:function(){
    return '<h2 id="fwTitleEl">'+fmtH(t.fwT)+"</h2><p>"+t.fwP+"</p>"
    +'<label class="f">'+t.weight+': <span id="wV">'+latestWeight+'</span> lb (<span id="wKg">'+(latestWeight*0.4536).toFixed(1)+'</span> kg)</label>'
    +'<input type="range" id="wRange" min="2" max="25" step="any" value="'+Math.min(25,Math.max(2,latestWeight))+'">'
@@ -902,6 +902,7 @@ function buildMenu(){
   var open=openPanel===i;
   var b=document.createElement("button");
   b.className="accBtn "+item.cls+(open?" on":"");
+  if(i===5)b.style.order="-1";
   b.setAttribute("aria-expanded",open?"true":"false");
   b.innerHTML='<span class="ic">'+item.icon+'</span><span class="lbl">'+esc(fmt(item.label()))+'</span>';
   b.onclick=function(){
